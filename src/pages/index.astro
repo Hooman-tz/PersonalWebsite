@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+---
+<Base>
+  <!-- Hero: the pitch -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PhD candidate · Physical analytical chemistry · UBC</p>
+      <h1>Photons in. <span class="spark">Patterns out.</span></h1>
+      <p class="lead">
+        I'm Hooman. I build the optics, measure the light, and train the models that turn a noisy
+        spectrum into a chemical answer, including when fluorescence is burying the Raman signal.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/work/">See the work</a>
+        <a class="btn btn--ghost" href="/contact/">Let's talk research</a>
+      </div>
+
+      <!-- Visual: a fluorescence hump hides the sharp Raman peaks. SERDS removes the hump. -->
+      <svg class="spectrum" viewBox="0 0 800 200" role="img" aria-label="A broad fluorescence background with sharp Raman peaks on top of it">
+        <path d="M0 175 C 150 110, 400 70, 620 120 S 780 165, 800 170 L800 200 L0 200 Z" fill="#efeae0"/>
+        <path d="M0 175 C 150 110, 400 70, 620 120 S 780 165, 800 170" fill="none" stroke="#b9b2a2" stroke-width="2"/>
+        <g fill="none" stroke="#14142b" stroke-width="3" stroke-linecap="round">
+          <path d="M120 104 V 70"/>
+          <path d="M210 84 V 36"/>
+          <path d="M300 74 V 14"/>
+          <path d="M395 80 V 40"/>
+          <path d="M480 98 V 62"/>
+          <path d="M560 112 V 90"/>
+        </g>
+        <g fill="#ff6b35">
+          <circle cx="300" cy="14" r="5"/>
+          <circle cx="210" cy="36" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- The method: three things I do -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What I do</p>
+      <h2>Build it. Measure it. Model it.</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="num">01 · Build</span>
+          <h3>Optical instruments</h3>
+          <p>Dual-laser Raman setups, custom optics for label-free imaging of nanoscale particles (iSCAT), and the hardware that makes a measurement possible.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 · Measure</span>
+          <h3>Raman, without the glow</h3>
+          <p>Fluorescence-free Raman with SERDS, developed in the Grant Lab. The lab has measured real samples including soil, milk, wood pulp, red wine and plastics.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 · Model</span>
+          <h3>Machine learning on spectra</h3>
+          <p>XGBoost, PLS and PCA models that predict material properties from spectra, with the tuning, feature selection and preprocessing that make them trustworthy.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof: featured work -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>Three things I'm building right now</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>PulpBrain</h3>
+          <p>Raman plus machine learning to read the structure and chemistry of pulp fibers non-destructively, for rapid pulp-quality assessment in process optimization.</p>
+          <ul class="tags"><li>Raman</li><li>ML</li><li>Pulp &amp; paper</li></ul>
+        </article>
+        <article class="card">
+          <h3>EPD-iSCAT</h3>
+          <p>Electrophoretic deposition interferometric scattering microscopy. An electric field pulls charged nanoparticles onto the imaging surface so single particles can be watched in real time, label-free.</p>
+          <ul class="tags"><li>iSCAT</li><li>Instrumentation</li></ul>
+        </article>
+        <article class="card">
+          <h3>Entangled photon pairs</h3>
+          <p>Generating correlated Stokes and anti-Stokes photon pairs through Raman scattering, aimed at quantum optics and quantum information.</p>
+          <ul class="tags"><li>Quantum optics</li><li>Raman</li></ul>
+        </article>
+      </div>
+      <p style="margin-top: 1.75rem;"><a class="btn btn--ghost" href="/work/">Full list, papers and lab work →</a></p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="callout">
+        <h2>Got a signal that won't behave?</h2>
+        <p>Fluorescence, a messy sample set, a spectrum you can't explain, or a question about instrument design. I like those problems. Tell me what you're measuring.</p>
+        <p>
+          <a class="btn" href="/contact/">Get in touch</a>
+          &nbsp;<a href={site.links.linkedin} rel="noopener">or connect on LinkedIn →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

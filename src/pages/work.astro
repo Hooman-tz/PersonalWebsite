@@ -1,0 +1,106 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+
+const projects = [
+  {
+    name: "PulpBrain",
+    summary:
+      "Integrates Raman spectroscopy with machine learning to analyze the structural and chemical properties of pulp fibers non-destructively, for rapid pulp-quality assessment and process optimization in pulp and paper.",
+    tags: ["Raman", "Machine learning", "Pulp & paper"],
+    status: "Active project",
+  },
+  {
+    name: "EPD-iSCAT",
+    summary:
+      "Electrophoretic deposition interferometric scattering microscopy. An electric potential on an ITO-coated coverslip drives charged nanoparticles to the imaging surface, giving real-time, label-free views of individual particles.",
+    tags: ["iSCAT", "Microscopy", "Instrumentation"],
+    status: "Active project",
+  },
+  {
+    name: "Entangled photon pairs",
+    summary:
+      "Generating correlated Stokes and anti-Stokes photon pairs through Raman scattering, with possible use in quantum optics and quantum information processing.",
+    tags: ["Quantum optics", "Raman"],
+    status: "Active project",
+  },
+];
+
+// TODO before publishing: the paper titles below are paraphrased from topic summaries.
+// Replace each with the exact title from its DOI page, and drop the `note` field.
+const ownPapers = [
+  {
+    title: "Non-protein nitrogen milk adulterant detection with Raman spectroscopy and machine learning",
+    venue: "Food Control, 2026",
+    doi: "10.1016/j.foodcont.2025.111737",
+    authors: "Poursorkh, Solomatova, Tavakolizadeh, Cole, Shokatian, Grant",
+    note: "Summary paraphrased from the Grant Lab site; replace with the exact published title.",
+  },
+];
+
+const labPapers = [
+  {
+    title: "Soil organic carbon quantification with SERDS, machine learning, and common mode rejection",
+    venue: "Analytical Chemistry, 2026",
+    doi: "10.1021/acs.analchem.5c06692",
+  },
+  {
+    title: "CMR-SERDS preserving broad spectral structure predictive of soil organic carbon",
+    venue: "Journal of Raman Spectroscopy, 2026",
+    doi: "10.1002/jrs.70183",
+  },
+];
+---
+<Base title="Work" description="Projects, publications and lab work by Hooman Tavakolizadeh: Raman spectroscopy, SERDS, machine learning, and optical instrumentation.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h1>Projects that start with light</h1>
+      <p class="lead muted" style="font-size:1.15rem;max-width:60ch;">Instruments I'm building, the Raman work I contribute to, and the papers that came out of it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <div class="grid">
+        {projects.map((p) => (
+          <article class="card">
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Publications</p>
+      <h2>Peer-reviewed</h2>
+      {ownPapers.map((paper) => (
+        <div class="pub">
+          <h3>
+            <a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a>
+          </h3>
+          <p class="meta">{paper.authors}</p>
+          <p class="meta">{paper.venue} · DOI {paper.doi}</p>
+          <p class="meta"><em>{paper.note}</em></p>
+        </div>
+      ))}
+
+      <h2 style="margin-top:2.5rem;">Grant Lab research</h2>
+      <p class="muted">Published by the Grant Lab, UBC, where I am a PhD candidate. The lab's SERDS work is at <a href={site.links.serds} rel="noopener">serds.ca</a>.</p>
+      {labPapers.map((paper) => (
+        <div class="pub">
+          <h3>
+            <a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a>
+          </h3>
+          <p class="meta">{paper.venue} · DOI {paper.doi}</p>
+        </div>
+      ))}
+      <p><a class="btn btn--ghost" href={site.links.scholar} rel="noopener">Full list on Google Scholar →</a></p>
+    </div>
+  </section>
+</Base>

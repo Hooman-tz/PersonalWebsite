@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const posts = (await getCollection("writing", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const fmt = (d: Date) => d.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+---
+<Base title="Writing" description="Notes on Raman spectroscopy, fluorescence, chemometrics and the instruments behind them.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Writing</p>
+      <h1>Notes from the bench and the model</h1>
+      <p class="muted" style="font-size:1.15rem;max-width:58ch;">Short explanations of Raman, fluorescence, and machine learning on spectra. Written for people who measure things.</p>
+      <ul class="rows post-list" style="margin-top:2.5rem;">
+        {posts.map((post) => (
+          <li>
+            <span class="when">{fmt(post.data.date)}</span>
+            <div>
+              <strong><a href={`/writing/${post.id}/`}>{post.data.title}</a></strong>
+              <p>{post.data.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

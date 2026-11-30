@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+
+const timeline = [
+  {
+    when: "2021 – now",
+    title: "PhD, Physical Analytical Chemistry · University of British Columbia",
+    body: "In Prof. Edward Grant's group. Multivariate analysis of Raman spectra of wood pulp to predict paper product features, plus fluorescence-free Raman (SERDS) and the instruments behind it.",
+  },
+  {
+    when: "2020 – 2021",
+    title: "Research assistant · Chemometrics research group",
+    body: "Metabolomics on ¹H-NMR spectra of human blood samples, under Dr. H. Parastar at Sharif University of Technology.",
+  },
+  {
+    when: "2016 – 2021",
+    title: "B.Sc. Chemistry · Sharif University of Technology",
+    body: "Thesis: chemometrics on serum ¹H-NMR spectra for breast cancer discrimination and biomarker discovery. Final two years at 3.92/4.",
+  },
+  {
+    when: "2020",
+    title: "Teaching assistant · Fundamentals of Analytical Chemistry",
+    body: "Taught the Excel applications in analytical chemistry course.",
+  },
+  {
+    when: "2018 – 2019",
+    title: "Scientific association leadership · Kavosh, Sharif",
+    body: "Organized scientific presentations and industrial visits for students.",
+  },
+];
+
+const skills = [
+  "Raman spectroscopy",
+  "Fluorescence-free Raman (SERDS)",
+  "Optical instrument design",
+  "iSCAT microscopy",
+  "XGBoost · PLS · PCA",
+  "Model tuning and feature selection",
+  "Spectral preprocessing pipelines",
+  "Chemometrics",
+];
+---
+<Base title="About" description="About Hooman Tavakolizadeh: PhD candidate in physical analytical chemistry at UBC, working across Raman spectroscopy, machine learning and optical instruments.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>Chemist, optics person, and model builder</h1>
+      <div style="max-width:64ch;" class="prose">
+        <p class="lead" style="font-size:1.2rem;color:var(--ink-soft);">
+          My work sits where spectroscopy, machine learning and instrument design meet. I build the optical setup, collect the light, and then teach a model to read what it measured.
+        </p>
+        <p>
+          I'm originally from Iran. I studied chemistry there, spent time in Armenia for high school, and now live in Vancouver, where I'm doing a PhD in physical analytical chemistry at the University of British Columbia.
+        </p>
+        <p>
+          Outside the lab I hike, read philosophy, and experiment with coffee blends. Ask me about any of them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Path</p>
+      <h2>Where it's been</h2>
+      <ol class="rows" style="list-style:none;padding:0;">
+        {timeline.map((t) => (
+          <li>
+            <span class="when">{t.when}</span>
+            <div>
+              <strong>{t.title}</strong>
+              <p>{t.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Toolkit</p>
+      <h2>What I bring</h2>
+      <ul class="tags" style="font-size:0.95rem;">
+        {skills.map((s) => <li style="font-size:0.9rem;padding:0.4rem 0.8rem;">{s}</li>)}
+      </ul>
+      <p style="margin-top:2rem;">
+        <a class="btn btn--ghost" href="/contact/">Work together →</a>
+        &nbsp;<a class="btn btn--ghost" href={site.links.linkedin} rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,66 @@
+---
+import "../styles/global.css";
+import { site } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined);
+const nav = [
+  { href: "/work/", label: "Work" },
+  { href: "/about/", label: "About" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/contact/", label: "Contact" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#14142b" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+          <img src="/logo.svg" alt="" width="34" height="34" />
+          <span>{site.shortName}</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <nav aria-label="Elsewhere">
+          <a href={site.links.linkedin} rel="me noopener">LinkedIn</a>
+          <a href={site.links.scholar} rel="noopener">Google Scholar</a>
+          <a href={site.links.serds} rel="noopener">SERDS</a>
+          <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

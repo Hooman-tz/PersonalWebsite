@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+---
+<Base title="Contact" description="Get in touch with Hooman Tavakolizadeh about Raman spectroscopy, machine learning on spectra, or optical instrument projects.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Bring me the signal that won't behave</h1>
+      <p class="muted" style="font-size:1.15rem;max-width:58ch;">
+        Fluorescence, messy sample sets, a spectrum you can't explain, or an instrument that needs building. Tell me what you're measuring and what you need to decide.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <article class="card">
+        <h3>Ways to reach me</h3>
+        {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+        <p><a href={site.links.linkedin} rel="me noopener">LinkedIn</a>: the fastest way to start a conversation.</p>
+        <p><a href={site.links.scholar} rel="noopener">Google Scholar</a>: papers and citations.</p>
+      </article>
+      <article class="card">
+        <h3>Where I work</h3>
+        <p>
+          <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a>, University of British Columbia, Vancouver, Canada.
+        </p>
+        <p>The lab's SERDS Raman work and tools are at <a href={site.links.serds} rel="noopener">serds.ca</a>.</p>
+      </article>
+      <article class="card">
+        <h3>What to reach out about</h3>
+        <ul style="margin:0;padding-left:1.1rem;color:var(--ink-soft);">
+          <li>Raman or SERDS measurements on difficult samples</li>
+          <li>Machine learning and preprocessing for spectral data</li>
+          <li>Custom optical instruments and imaging setups</li>
+          <li>Research roles, collaborations, and talks</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</Base>
