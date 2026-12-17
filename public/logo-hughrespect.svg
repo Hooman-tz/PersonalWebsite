@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" role="img" aria-label="hugh re·spect">
+  <title>hugh re·spect</title>
+  <!-- Lockup on transparent background: grid + SERDS signal mark, then stacked wordmark. -->
+  <g fill="none" stroke="#14142b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 78 V122 M46 78 V122 M62 78 V122" opacity="0.4"/>
+    <path d="M22 108 H70" opacity="0.4"/>
+    <path d="M22 93 H72 C80 93 82 30 90 30 C98 30 99 134 108 134 C117 134 118 93 126 93 H140"/>
+  </g>
+  <circle cx="90" cy="27" r="10" fill="#ff6b35"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" letter-spacing="-2">
+    <text x="172" y="72" font-size="62" fill="#14142b">hugh</text>
+    <text x="172" y="134" font-size="62" fill="#b8400f">re<tspan fill="#ff6b35">·</tspan>spect</text>
+  </g>
+</svg>

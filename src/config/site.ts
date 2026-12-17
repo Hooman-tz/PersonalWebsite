@@ -1,12 +1,20 @@
 // Single source of truth for name, copy and links. Edit here, not in the pages.
 
 export const site = {
-  name: "Hooman Tavakolizadeh",
-  shortName: "HTZ",
-  tagline: "Photons in. Patterns out.",
+  name: "Hugh Tavakolizadeh",
+  // Legal name, shown beside the preferred one so searches for either find the site.
+  legalName: "Hooman Tavakolizadeh",
+  shortName: "hugh re·spect",
+  tagline: "Analytical chemist, Raman spectroscopy",
+  role: "Analytical chemist · Raman spectroscopy · Vancouver",
+  location: "Vancouver, BC, Canada",
+  // The roles this site is pitching for. Shown on the home, CV and contact pages.
+  targetRoles: ["Field application scientist", "Technical sales", "Service engineer"],
+  // Huge respect (heard) / Hugh re-spect (read): Hugh re-working spectroscopy.
+  motto: "Huge respect. Hugh re-spect.",
   description:
-    "Hooman Tavakolizadeh builds Raman instruments and machine-learning pipelines that turn noisy light measurements into chemistry. PhD candidate in physical analytical chemistry, UBC.",
-  // Leave empty to hide the email button. Add it once you want inbound mail.
+    "Hugh (Hooman) Tavakolizadeh: analytical chemist in Vancouver who builds, runs and explains Raman instruments. PhD candidate at UBC, looking for field application scientist, technical sales and service engineer roles.",
+  // Leave empty to hide the email button. Add it once inbound mail works.
   email: "",
   links: {
     linkedin: "https://www.linkedin.com/in/hoomantz/",
@@ -16,3 +24,14 @@ export const site = {
     serds: "https://serds.ca",
   },
 } as const;
+
+// Peer-reviewed papers I'm an author on. Titles match the DOI records.
+export const papers = [
+  {
+    title: "Detection of non-protein nitrogen (NPN) milk adulterants using Raman spectroscopy with machine learning",
+    authors: "Poursorkh, Solomatova, Tavakolizadeh, Cole, Shokatian, Grant",
+    venue: "Food Control",
+    year: 2026,
+    doi: "10.1016/j.foodcont.2025.111737",
+  },
+] as const;

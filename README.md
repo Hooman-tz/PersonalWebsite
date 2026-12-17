@@ -1,16 +1,16 @@
-# HTZ: personal site
+# hugh re·spect: personal site
 
-Static site (Astro) for Hooman Tavakolizadeh: pitch, work, publications, about, writing, contact.
+Static site (Astro) for Hugh (Hooman) Tavakolizadeh: pitch, work, publications, about, writing, contact.
 The build is plain HTML, CSS and a few SVGs, so any web server can host it.
 
 ## Edit the content
 
-- `src/config/site.ts`: name, tagline, email (leave blank to hide), and all external links.
-- `src/pages/index.astro`: the home pitch and featured work.
-- `src/pages/work.astro`: projects and publications. Paper titles marked TODO are paraphrased; replace them with the exact titles from the DOI pages.
-- `src/pages/about.astro`: bio and timeline.
+- `src/config/site.ts`: name, tagline, target roles, email (leave blank to hide), links, and my own papers.
+- `src/config/projects.ts`: featured projects (Spectra Insight, serds.ca, PulpBrain) and the skills list.
+- `src/pages/index.astro`: the home pitch. `work.astro`: projects, methods, publications. `cv.astro`: printable CV. `about.astro`: bio and timeline.
 - `src/content/writing/*.md`: blog posts. Front matter: `title`, `summary`, `date`, `draft`.
-- `public/logo.svg`: the mark.
+- `src/components/Mark.astro` and `public/logo-hughrespect-mark.svg`: the mark (detector grid + SERDS difference signal). `public/logo-hughrespect.svg`: the stacked lockup.
+- `public/og.png` (1200×630 share card) and `public/apple-touch-icon.png` were rendered from HTML with headless Chrome; re-render them if the name or roles change.
 
 ## Run locally
 
@@ -29,42 +29,29 @@ SITE_URL=https://your-domain.example npm run build
 
 Output goes to `dist/`. Copy that folder to any web server.
 
-## Host it on an old Linux machine
+## Hosting (current)
 
-These steps assume Debian or Ubuntu, nginx, and a domain you control.
+Live at https://hughrespect.com, served from the VPS at 77.216.220.103.
 
-1. Install nginx on the old box:
+- DNS is on Cloudflare (domain registered at Hostinger): `@` A record to the VPS, `www` CNAME to the apex, both DNS only.
+- The shared `ramanhub-caddy-1` Docker container owns ports 80/443 and gets the TLS certificates. Its config is `/root/Caddyfile.server` on the VPS; the `hughrespect.com` block serves `/var/www/htz` (mounted at `/srv/htz`) and redirects `www` to the apex. nginx on the VPS is installed but disabled.
+- To change Caddy: edit the file in place, then `docker exec ramanhub-caddy-1 caddy validate --config /etc/caddy/Caddyfile` and `caddy reload`. It's shared with other sites, so leave their blocks alone.
 
-   ```bash
-   sudo apt update && sudo apt install -y nginx rsync
-   sudo mkdir -p /var/www/htz && sudo chown "$USER":"$USER" /var/www/htz
-   ```
+Deploy from the laptop:
 
-2. Copy `deploy/nginx-site.conf` to `/etc/nginx/sites-available/htz`, change `server_name` to your domain, then:
+```bash
+HOST=root@77.216.220.103 SITE_URL=https://hughrespect.com ./deploy/deploy.sh
+```
 
-   ```bash
-   sudo ln -s /etc/nginx/sites-available/htz /etc/nginx/sites-enabled/
-   sudo rm -f /etc/nginx/sites-enabled/default
-   sudo nginx -t && sudo systemctl reload nginx
-   ```
-
-3. Build on your laptop and push the files to the box:
-
-   ```bash
-   HOST=hooman@old-box.local SITE_URL=https://your-domain.example ./deploy/deploy.sh
-   ```
-
-   `deploy.sh` runs `npm ci` and the build, then `rsync`s `dist/` to `/var/www/htz`.
-
-4. HTTPS and public access:
-   - Point your domain's A record at your home IP.
-   - Forward ports 80 and 443 on your router to the old box.
-   - Easiest HTTPS: swap nginx for Caddy and use `deploy/Caddyfile`. Caddy obtains and renews certificates automatically. Install it from the official Caddy docs for your distro.
-   - A home connection with a changing IP needs dynamic DNS, or a tunnel such as Cloudflare Tunnel, which avoids opening ports.
-
-The site is static, so the old box only serves files. It does not need Node running on it.
+`deploy.sh` runs `npm ci` and the build, then `rsync`s `dist/` to `/var/www/htz`. The site is static, so nothing else runs on the server for it. `deploy/nginx-site.conf`, `deploy/Caddyfile` and `deploy/setup-server.sh` are from the earlier old-Linux-box plan and are kept only for reference.
 
 ## Notes
 
 - No web fonts, analytics or third-party scripts are loaded. Add analytics only if you decide you want them.
 - The contact page has no form. Set `email` in `site.ts` to show a mailto link, or add a form service later.
+
+## Images
+
+- `public/images/` holds graphics taken from the Grant Lab site (serds.ca) and the old Wix site, both yours or the lab's, with credit in the captions.
+- Publisher figures (graphical abstracts, journal figures) are deliberately not used. Their reuse terms differ from the lab's own figures, so link to the paper instead.
+- The portrait had its EXIF metadata removed before being added.

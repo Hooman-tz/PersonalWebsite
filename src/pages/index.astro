@@ -1,90 +1,138 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site } from "../config/site";
+import { site, papers } from "../config/site";
+import { featured } from "../config/projects";
 ---
 <Base>
-  <!-- Hero: the pitch -->
+  <!-- Hero: who, what role, and proof within one screen -->
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">PhD candidate · Physical analytical chemistry · UBC</p>
-      <h1>Photons in. <span class="spark">Patterns out.</span></h1>
-      <p class="lead">
-        I'm Hooman. I build the optics, measure the light, and train the models that turn a noisy
-        spectrum into a chemical answer, including when fluorescence is burying the Raman signal.
-      </p>
-      <div class="actions">
-        <a class="btn" href="/work/">See the work</a>
-        <a class="btn btn--ghost" href="/contact/">Let's talk research</a>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{site.role}</p>
+        <h1>Hugh Tavakolizadeh</h1>
+        <p class="muted aka">Also known as {site.legalName}.</p>
+        <p class="spark-line">Huge respect. Hugh <span class="spark">re-spect.</span></p>
+        <p class="lead">
+          I build, run and fix Raman instruments, and I explain what the spectra are saying. PhD candidate at UBC, with hands-on optics, machine learning on spectra, and the software that ties them together.
+        </p>
+        <div class="seeking" aria-label="Roles I'm looking for">
+          <span class="seeking-label">Looking for</span>
+          <ul class="role-chips">{site.targetRoles.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/cv/">View my CV</a>
+          <a class="btn btn--ghost" href="/contact/">Get in touch</a>
+        </div>
+        <p class="proof">
+          PhD candidate, UBC · <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a> · <a href={site.links.serds} rel="noopener">serds.ca</a> · <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a> · <a href={site.links.linkedin} rel="me noopener">LinkedIn</a>
+        </p>
       </div>
-
-      <!-- Visual: a fluorescence hump hides the sharp Raman peaks. SERDS removes the hump. -->
-      <svg class="spectrum" viewBox="0 0 800 200" role="img" aria-label="A broad fluorescence background with sharp Raman peaks on top of it">
-        <path d="M0 175 C 150 110, 400 70, 620 120 S 780 165, 800 170 L800 200 L0 200 Z" fill="#efeae0"/>
-        <path d="M0 175 C 150 110, 400 70, 620 120 S 780 165, 800 170" fill="none" stroke="#b9b2a2" stroke-width="2"/>
-        <g fill="none" stroke="#14142b" stroke-width="3" stroke-linecap="round">
-          <path d="M120 104 V 70"/>
-          <path d="M210 84 V 36"/>
-          <path d="M300 74 V 14"/>
-          <path d="M395 80 V 40"/>
-          <path d="M480 98 V 62"/>
-          <path d="M560 112 V 90"/>
-        </g>
-        <g fill="#ff6b35">
-          <circle cx="300" cy="14" r="5"/>
-          <circle cx="210" cy="36" r="4"/>
-        </g>
-      </svg>
+      <figure class="figure" style="margin:0;">
+        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1800" height="1200" />
+      </figure>
     </div>
   </section>
 
-  <!-- The method: three things I do -->
+  <!-- What I bring to a field role -->
   <section>
     <div class="wrap">
-      <p class="eyebrow">What I do</p>
-      <h2>Build it. Measure it. Model it.</h2>
-      <div class="grid">
+      <p class="eyebrow">What I bring</p>
+      <h2>From the bench to the customer's bench</h2>
+      <div class="grid grid--4">
         <article class="card">
-          <span class="num">01 · Build</span>
-          <h3>Optical instruments</h3>
-          <p>Dual-laser Raman setups, custom optics for label-free imaging of nanoscale particles (iSCAT), and the hardware that makes a measurement possible.</p>
+          <span class="num">01 · Instruments</span>
+          <h3>Hands on the hardware</h3>
+          <p>Raman, SERDS and iSCAT setups in the Grant Lab: aligning, measuring, and finding out why a spectrum looks wrong.</p>
         </article>
         <article class="card">
-          <span class="num">02 · Measure</span>
-          <h3>Raman, without the glow</h3>
-          <p>Fluorescence-free Raman with SERDS, developed in the Grant Lab. The lab has measured real samples including soil, milk, wood pulp, red wine and plastics.</p>
+          <span class="num">02 · Applications</span>
+          <h3>Real samples, real questions</h3>
+          <p>Milk adulterants, wood pulp, soil, wine and plastics. Each one starts as someone's problem and ends as a method.</p>
         </article>
         <article class="card">
-          <span class="num">03 · Model</span>
-          <h3>Machine learning on spectra</h3>
-          <p>XGBoost, PLS and PCA models that predict material properties from spectra, with the tuning, feature selection and preprocessing that make them trustworthy.</p>
+          <span class="num">03 · Data</span>
+          <h3>Models that hold up</h3>
+          <p>Preprocessing, chemometrics and machine learning that turn noisy spectra into numbers a customer can act on.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 · Explaining</span>
+          <h3>Clear to non-specialists</h3>
+          <p>I write explainers and build sites like serds.ca so the people buying an instrument can see what it does.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Proof: featured work -->
+  <!-- Featured projects -->
   <section>
     <div class="wrap">
-      <p class="eyebrow">Selected work</p>
-      <h2>Three things I'm building right now</h2>
+      <p class="eyebrow">Featured work</p>
+      <h2>Things I've built</h2>
       <div class="grid">
-        <article class="card">
-          <h3>PulpBrain</h3>
-          <p>Raman plus machine learning to read the structure and chemistry of pulp fibers non-destructively, for rapid pulp-quality assessment in process optimization.</p>
-          <ul class="tags"><li>Raman</li><li>ML</li><li>Pulp &amp; paper</li></ul>
-        </article>
-        <article class="card">
-          <h3>EPD-iSCAT</h3>
-          <p>Electrophoretic deposition interferometric scattering microscopy. An electric field pulls charged nanoparticles onto the imaging surface so single particles can be watched in real time, label-free.</p>
-          <ul class="tags"><li>iSCAT</li><li>Instrumentation</li></ul>
-        </article>
-        <article class="card">
-          <h3>Entangled photon pairs</h3>
-          <p>Generating correlated Stokes and anti-Stokes photon pairs through Raman scattering, aimed at quantum optics and quantum information.</p>
-          <ul class="tags"><li>Quantum optics</li><li>Raman</li></ul>
-        </article>
+        {featured.map((p) => (
+          <article class="card feature">
+            <span class="num">{p.kind}</span>
+            <h3>{p.url ? <a href={p.url} rel="noopener">{p.name}</a> : p.name}</h3>
+            <p>{p.summary}</p>
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+            {p.url ? <a class="more" href={p.url} rel="noopener">Visit {p.host} →</a> : <a class="more" href="/work/">Read more on Work →</a>}
+          </article>
+        ))}
       </div>
-      <p style="margin-top: 1.75rem;"><a class="btn btn--ghost" href="/work/">Full list, papers and lab work →</a></p>
+    </div>
+  </section>
+
+  <!-- Proof: the signature technique, plain language -->
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The technique I know best</p>
+        <h2>Shift the laser, cancel the glow</h2>
+        <p class="muted">
+          Fluorescence is often far stronger than the Raman signal, so it swamps the peaks. SERDS records two spectra with the laser shifted by about one Raman linewidth. Raman peaks move with the laser; fluorescence does not. Subtract the two and the background cancels. The difference signal, a peak beside a trough, is the line in my logo.
+        </p>
+        <p><a class="btn btn--ghost" href="/writing/why-raman-needs-help/">Read the explainer →</a></p>
+      </div>
+      <figure class="figure">
+        <img src="/images/serds-principle.png" alt="Conventional Raman spectra from two lasers, next to the SERDS difference spectrum with the background removed" width="1600" height="1330" loading="lazy" />
+        <figcaption><strong>SERDS in one figure.</strong> Figure from the Grant Lab, <a href={site.links.serds} rel="noopener">serds.ca</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Publications teaser -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Publications</p>
+      <h2>Peer-reviewed</h2>
+      {papers.map((paper) => (
+        <div class="pub">
+          <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
+          <p class="meta">{paper.authors}</p>
+          <p class="meta"><em>{paper.venue}</em>, {paper.year} · DOI {paper.doi}</p>
+        </div>
+      ))}
+      <p><a class="btn btn--ghost" href="/work/#publications">All publications and lab papers →</a></p>
+    </div>
+  </section>
+
+  <!-- Now -->
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Now · updated December 2026</p>
+        <h2>What I'm working on</h2>
+        <ul class="now-list">
+          <li><strong>PhD research</strong> in the Grant Lab: fluorescence-free Raman, hyperspectral imaging and machine learning on spectra.</li>
+          <li><strong>Spectra Insight</strong>: an open home for spectral data at <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>.</li>
+          <li><strong>A live-data app</strong> for my classic BMW, reading and analyzing its data.</li>
+          <li><strong>The next step</strong>: a field application, technical sales or service role with an instrument company.</li>
+        </ul>
+      </div>
+      <figure class="figure">
+        <img src="/images/pulp-raman-preprocessed.png" alt="Preprocessed Raman spectra of pulp fibers" width="1600" height="1102" loading="lazy" />
+        <figcaption><strong>From the bench.</strong> Preprocessed Raman spectra from the PulpBrain project.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -92,8 +140,8 @@ import { site } from "../config/site";
   <section>
     <div class="wrap">
       <div class="callout">
-        <h2>Got a signal that won't behave?</h2>
-        <p>Fluorescence, a messy sample set, a spectrum you can't explain, or a question about instrument design. I like those problems. Tell me what you're measuring.</p>
+        <h2>Hiring for a field role?</h2>
+        <p>If your team sells, supports or services spectroscopy instruments, I'd like to talk. I'm also happy to compare notes on a hard sample.</p>
         <p>
           <a class="btn" href="/contact/">Get in touch</a>
           &nbsp;<a href={site.links.linkedin} rel="noopener">or connect on LinkedIn →</a>

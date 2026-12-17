@@ -4,66 +4,66 @@ import { site } from "../config/site";
 
 const timeline = [
   {
-    when: "2021 – now",
-    title: "PhD, Physical Analytical Chemistry · University of British Columbia",
-    body: "In Prof. Edward Grant's group. Multivariate analysis of Raman spectra of wood pulp to predict paper product features, plus fluorescence-free Raman (SERDS) and the instruments behind it.",
+    when: "Early years",
+    title: "Iran",
+    body: "Grew up in Iran, where I first got hooked on chemistry.",
   },
   {
-    when: "2020 – 2021",
-    title: "Research assistant · Chemometrics research group",
-    body: "Metabolomics on ¹H-NMR spectra of human blood samples, under Dr. H. Parastar at Sharif University of Technology.",
+    when: "17",
+    title: "Armenia",
+    body: "Moved to Yerevan for high school and finished it in the sciences.",
   },
   {
     when: "2016 – 2021",
-    title: "B.Sc. Chemistry · Sharif University of Technology",
-    body: "Thesis: chemometrics on serum ¹H-NMR spectra for breast cancer discrimination and biomarker discovery. Final two years at 3.92/4.",
+    title: "B.Sc. in Chemistry",
+    body: "Sharif University of Technology. My thesis looked at serum spectra and cancer biomarkers, using chemometrics.",
   },
   {
-    when: "2020",
-    title: "Teaching assistant · Fundamentals of Analytical Chemistry",
-    body: "Taught the Excel applications in analytical chemistry course.",
+    when: "2021 – now",
+    title: "PhD in Vancouver",
+    body: "Physical analytical chemistry at UBC, in Prof. Edward Grant's Raman spectroscopy group. Along the way I built Spectra Insight and serds.ca.",
   },
   {
-    when: "2018 – 2019",
-    title: "Scientific association leadership · Kavosh, Sharif",
-    body: "Organized scientific presentations and industrial visits for students.",
+    when: "Next",
+    title: "Into the field",
+    body: "A field application, technical sales or service role, putting instruments to work for the people who use them.",
   },
-];
-
-const skills = [
-  "Raman spectroscopy",
-  "Fluorescence-free Raman (SERDS)",
-  "Optical instrument design",
-  "iSCAT microscopy",
-  "XGBoost · PLS · PCA",
-  "Model tuning and feature selection",
-  "Spectral preprocessing pipelines",
-  "Chemometrics",
 ];
 ---
-<Base title="About" description="About Hooman Tavakolizadeh: PhD candidate in physical analytical chemistry at UBC, working across Raman spectroscopy, machine learning and optical instruments.">
+<Base title="About" description="About Hugh (Hooman) Tavakolizadeh: where I come from, where I am, and what I do outside the lab.">
   <section>
-    <div class="wrap">
-      <p class="eyebrow">About</p>
-      <h1>Chemist, optics person, and model builder</h1>
-      <div style="max-width:64ch;" class="prose">
-        <p class="lead" style="font-size:1.2rem;color:var(--ink-soft);">
-          My work sits where spectroscopy, machine learning and instrument design meet. I build the optical setup, collect the light, and then teach a model to read what it measured.
-        </p>
-        <p>
-          I'm originally from Iran. I studied chemistry there, spent time in Armenia for high school, and now live in Vancouver, where I'm doing a PhD in physical analytical chemistry at the University of British Columbia.
-        </p>
-        <p>
-          Outside the lab I hike, read philosophy, and experiment with coffee blends. Ask me about any of them.
-        </p>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">About me</p>
+        <h1>Hi, I'm Hugh.</h1>
+        <div class="prose" style="max-width:60ch;">
+          <p class="lead" style="font-size:1.2rem;color:var(--ink-soft);">
+            I'm a chemist who likes building things, and I live in Vancouver now.
+          </p>
+          <p>
+            I grew up in Iran. I studied chemistry there, spent my last years of high school in Armenia, and then came to Vancouver to do a PhD at the University of British Columbia.
+          </p>
+          <p>
+            I'm curious about how things work, and I'd rather build a tool to find out than guess. Most of my time goes to analytical chemistry, advanced data analysis and automation. Outside the lab I tinker with my classic BMW, print parts in 3D, build apps, and I'm trying to get back to reading philosophy.
+          </p>
+          <p>
+            What I enjoy most is the moment a measurement finally makes sense to the person who needed it. That's why I'm aiming for field application, sales and service work: I get to live in that moment, with the instrument and the customer in the same room.
+          </p>
+          <p>
+            A line I keep coming back to, from Emerson: <em>"Do not go where the path may lead, go instead where there is no path and leave a trail."</em>
+          </p>
+        </div>
       </div>
+      <figure class="figure" style="margin:0;">
+        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1800" height="1200" loading="lazy" />
+      </figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <p class="eyebrow">Path</p>
-      <h2>Where it's been</h2>
+      <h2>How I got here</h2>
       <ol class="rows" style="list-style:none;padding:0;">
         {timeline.map((t) => (
           <li>
@@ -80,15 +80,16 @@ const skills = [
 
   <section>
     <div class="wrap">
-      <p class="eyebrow">Toolkit</p>
-      <h2>What I bring</h2>
-      <ul class="tags" style="font-size:0.95rem;">
-        {skills.map((s) => <li style="font-size:0.9rem;padding:0.4rem 0.8rem;">{s}</li>)}
-      </ul>
-      <p style="margin-top:2rem;">
-        <a class="btn btn--ghost" href="/contact/">Work together →</a>
-        &nbsp;<a class="btn btn--ghost" href={site.links.linkedin} rel="noopener">LinkedIn</a>
-      </p>
+      <div class="callout">
+        <h2>Want to know more?</h2>
+        <p>Read my writing, look at the work, or just say hello.</p>
+        <p>
+          <a class="btn" href="/contact/">Say hello</a>
+          &nbsp;<a href="/cv/">View my CV →</a>
+          &nbsp;<a href="/work/">See the work →</a>
+          &nbsp;<a href={site.links.linkedin} rel="noopener">LinkedIn →</a>
+        </p>
+      </div>
     </div>
   </section>
 </Base>

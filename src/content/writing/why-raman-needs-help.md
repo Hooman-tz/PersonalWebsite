@@ -19,6 +19,10 @@ The trouble is that the signal is weak. Many real samples also fluoresce when th
 
 Shifted-excitation Raman difference spectroscopy (SERDS) records two spectra with the laser a little apart in wavelength. Raman peaks move with the laser. Fluorescence does not. Subtracting the two spectra cancels the background and leaves a difference signal that can be reconstructed into a usable Raman spectrum.
 
+![Conventional Raman spectra from two lasers next to the SERDS difference spectrum](/images/serds-principle.png)
+
+*Top: two conventional spectra with the laser shifted slightly. The peaks move, and the broad background stays put. Bottom: the difference, with the background gone. Figure from the Grant Lab, [serds.ca](https://serds.ca).*
+
 The method comes from the Grant Lab at UBC, where I do my PhD. Later posts will cover the instruments and the models built around it.
 
 *Next: how the difference signal is turned back into a spectrum, and why the reconstruction step matters.*
