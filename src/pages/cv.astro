@@ -1,92 +1,71 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, papers } from "../config/site";
-import { skills } from "../config/projects";
+import Pub from "../components/Pub.astro";
+import { site } from "../config/site";
+import {
+  summary, highlights, experience, leadership, education, publications, preprints,
+  talks, awards, skills, languages, training, interests,
+} from "../config/cv";
 ---
-<Base title="CV" description="CV of Hugh (Hooman) Tavakolizadeh: analytical chemist and Raman spectroscopist looking for field application scientist, technical sales and service engineer roles.">
+<Base title="CV" description="CV of Hugh (Hooman) Tavakolizadeh: analytical chemist and Raman spectroscopist, PhD at UBC (expected 2027), looking for field application scientist, technical sales and service engineer roles.">
   <section class="cv">
     <div class="wrap cv-wrap">
       <header class="cv-head">
         <div>
-          <p class="eyebrow">Curriculum vitae</p>
-          <h1>Hugh Tavakolizadeh</h1>
-          <p class="muted cv-sub">{site.legalName} · {site.location}</p>
+          <p class="eyebrow no-print">Curriculum vitae</p>
+          <h1>Hugh (Hooman) Tavakolizadeh</h1>
+          <p class="cv-role">Analytical chemist · Raman spectroscopy and machine learning · PhD, UBC (2027)</p>
           <p class="cv-links">
+            {site.location} ·
+            <a href={`mailto:${site.email}`}>{site.email}</a> ·
+            <a href={`mailto:${site.workEmail}`}>{site.workEmail}</a><br />
             <a href="https://hughrespect.com">hughrespect.com</a> ·
             <a href={site.links.linkedin} rel="noopener">linkedin.com/in/hoomantz</a> ·
             <a href={site.links.scholar} rel="noopener">Google Scholar</a>
-            {site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}
           </p>
         </div>
-        <button class="btn btn--ghost no-print" type="button" onclick="window.print()">Save as PDF</button>
+        <div class="cv-actions no-print">
+          <a class="btn" href="/Hugh-Tavakolizadeh-CV.pdf" download>Download PDF</a>
+          <button class="btn btn--ghost" type="button" onclick="window.print()">Print</button>
+        </div>
       </header>
+
+      <div class="cv-target">
+        <span class="seeking-label">Seeking</span>
+        <ul class="role-chips">{site.targetRoles.map((r) => <li>{r}</li>)}</ul>
+      </div>
 
       <div class="cv-block">
         <h2>Profile</h2>
-        <p>
-          Analytical chemist and PhD candidate at UBC who builds, runs and troubleshoots Raman instruments and the software around them. I work across the whole chain: optics, measurement, preprocessing, machine learning and explaining the result to the person who asked. I'm looking for a <strong>field application scientist</strong>, <strong>technical sales</strong> or <strong>service engineer</strong> role with a spectroscopy or analytical instrument company.
-        </p>
+        <p>{summary}</p>
+        <ul class="cv-highlights">{highlights.map((h) => <li>{h}</li>)}</ul>
+      </div>
+
+      <div class="cv-block">
+        <h2>Experience</h2>
+        {experience.map((j) => (
+          <article class="job">
+            <div class="job-head">
+              <h3>{j.title}</h3>
+              <span class="when">{j.when}</span>
+            </div>
+            <p class="job-org">{j.org}{j.where && <>, {j.where}</>}</p>
+            <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>
+          </article>
+        ))}
       </div>
 
       <div class="cv-block">
         <h2>Education</h2>
-        <ul class="rows">
-          <li>
-            <span class="when">2021 – present</span>
-            <div>
-              <strong>PhD, Chemistry</strong> (physical analytical), University of British Columbia
-              <p>Prof. Edward Grant's Raman spectroscopy group. Fluorescence-free Raman (SERDS), hyperspectral Raman imaging, optical instrumentation and machine learning on spectra.</p>
+        {education.map((e) => (
+          <article class="job">
+            <div class="job-head">
+              <h3>{e.degree}, {e.org}</h3>
+              <span class="when">{e.when}</span>
             </div>
-          </li>
-          <li>
-            <span class="when">2016 – 2021</span>
-            <div>
-              <strong>B.Sc., Chemistry</strong>, Sharif University of Technology
-              <p>Thesis on serum spectra and cancer biomarkers, using chemometrics.</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="cv-block">
-        <h2>Projects</h2>
-        <ul class="rows">
-          <li>
-            <span class="when">Product</span>
-            <div>
-              <strong>Spectra Insight</strong>, <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>
-              <p>Open commons for spectral data: upload instrument files, process them with every step recorded, match unknowns against an open reference library, and publish with accession numbers.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Lab platform</span>
-            <div>
-              <strong>serds.ca</strong>, Grant Lab
-              <p>The lab's public home for SERDS Raman, hyperspectral imaging and chemometrics, with live comparisons, a chemical-map demo and a spectrum library.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Industry</span>
-            <div>
-              <strong>PulpBrain</strong>
-              <p>Non-destructive assessment of pulp fiber structure and chemistry from Raman spectra with machine learning.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Instrument</span>
-            <div>
-              <strong>EPD-iSCAT</strong>
-              <p>Label-free, real-time imaging of single nanoparticles pulled onto the imaging surface by an electric field.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Optics</span>
-            <div>
-              <strong>Entangled photon pairs</strong>
-              <p>Correlated photon pairs generated through Raman scattering, for quantum optics.</p>
-            </div>
-          </li>
-        </ul>
+            <p class="job-detail">{e.detail}</p>
+          </article>
+        ))}
       </div>
 
       <div class="cv-block">
@@ -95,26 +74,66 @@ import { skills } from "../config/projects";
           {skills.map((s) => (
             <div>
               <h3>{s.group}</h3>
-              <ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul>
+              <p class="skill-line">{s.items.join(" · ")}</p>
             </div>
           ))}
+          <div>
+            <h3>Languages</h3>
+            <p class="skill-line">{languages.join(" · ")}</p>
+          </div>
         </div>
       </div>
 
       <div class="cv-block">
         <h2>Publications</h2>
-        {papers.map((paper) => (
-          <div class="pub">
-            <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
-            <p class="meta">{paper.authors}. <em>{paper.venue}</em>, {paper.year}. DOI {paper.doi}</p>
-          </div>
-        ))}
-        <p class="muted">Full list on <a href={site.links.scholar} rel="noopener">Google Scholar</a>.</p>
+        {publications.map((paper) => <Pub paper={paper} />)}
+        {preprints.length > 0 && <h3 class="cv-sub-h">Preprints</h3>}
+        {preprints.map((paper) => <Pub paper={paper} />)}
       </div>
 
+      {talks.length > 0 && (
+        <div class="cv-block">
+          <h2>Conference presentations</h2>
+          {talks.map((j) => (
+            <article class="job">
+              <div class="job-head"><h3>{j.title}</h3><span class="when">{j.when}</span></div>
+              <p class="job-org">{j.org}</p>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {awards.length > 0 && (
+        <div class="cv-block">
+          <h2>Awards and scholarships</h2>
+          {awards.map((a) => (
+            <article class="job">
+              <div class="job-head"><h3>{a.name}</h3><span class="when">{a.when}</span></div>
+              {a.detail && <p class="job-detail">{a.detail}</p>}
+            </article>
+          ))}
+        </div>
+      )}
+
       <div class="cv-block">
-        <h2>Outside the lab</h2>
-        <p class="muted">A classic BMW with its own live-data app, 3D-printed parts and fixtures, and philosophy on the reading list.</p>
+        <h2>Leadership and service</h2>
+        {leadership.map((j) => (
+          <article class="job">
+            <div class="job-head"><h3>{j.title}</h3><span class="when">{j.when}</span></div>
+            <p class="job-org">{j.org}</p>
+            <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="cv-block no-print">
+        <h2>Training</h2>
+        <ul class="plain">{training.map((t) => <li>{t}</li>)}</ul>
+      </div>
+
+      <div class="cv-block no-print">
+        <h2>Interests</h2>
+        <p class="muted">{interests.join(" · ")}</p>
       </div>
     </div>
   </section>

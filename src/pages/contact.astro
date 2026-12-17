@@ -11,8 +11,8 @@ import { site } from "../config/site";
         I'm looking for a field application, technical sales or service role in spectroscopy and analytical instruments. If you're hiring, or you know someone who is, I'd like to hear from you.
       </p>
       <div class="actions" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
-        {site.email && <a class="btn" href={`mailto:${site.email}`}>Email me</a>}
-        <a class={site.email ? "btn btn--ghost" : "btn"} href={site.links.linkedin} rel="me noopener">Message me on LinkedIn</a>
+        <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn--ghost" href={site.links.linkedin} rel="me noopener">Message me on LinkedIn</a>
         <a class="btn btn--ghost" href="/cv/">View my CV</a>
       </div>
     </div>
@@ -37,8 +37,10 @@ import { site } from "../config/site";
         <p>The lab's SERDS work is at <a href={site.links.serds} rel="noopener">serds.ca</a>. My spectral-data platform is at <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>.</p>
       </article>
       <article class="card">
-        <h3>Elsewhere</h3>
-        <p><a href={site.links.linkedin} rel="me noopener">LinkedIn</a>: the fastest way to reach me.</p>
+        <h3>Email and profiles</h3>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a href={`mailto:${site.workEmail}`}>{site.workEmail}</a> (UBC)</p>
+        <p><a href={site.links.linkedin} rel="me noopener">LinkedIn</a>: also a quick way to reach me.</p>
         <p><a href={site.links.scholar} rel="noopener">Google Scholar</a>: papers and citations.</p>
       </article>
     </div>
