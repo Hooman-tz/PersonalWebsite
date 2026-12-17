@@ -1,0 +1,15 @@
+# Alternative to nginx: Caddy gets and renews HTTPS certificates automatically.
+# Requires your domain's DNS to point at this machine and ports 80/443 forwarded to it.
+example.com {                       # change to your domain
+    root * /var/www/htz
+    encode zstd gzip
+    file_server
+    handle_errors {
+        rewrite * /404.html
+        file_server
+    }
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}

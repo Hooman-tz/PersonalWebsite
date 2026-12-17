@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+
+const timeline = [
+  {
+    when: "Early years",
+    title: "Iran",
+    body: "Grew up in Iran, where I first got hooked on chemistry.",
+  },
+  {
+    when: "17",
+    title: "Armenia",
+    body: "Moved to Yerevan for high school and finished it in the sciences.",
+  },
+  {
+    when: "2016 – 2021",
+    title: "B.Sc. in Chemistry",
+    body: "Sharif University of Technology. My thesis looked at serum spectra and cancer biomarkers, using chemometrics.",
+  },
+  {
+    when: "2021 – now",
+    title: "PhD in Vancouver",
+    body: "Physical analytical chemistry at UBC, in Prof. Edward Grant's Raman spectroscopy group. Along the way I built Spectra Insight and serds.ca.",
+  },
+  {
+    when: "Next",
+    title: "Into the field",
+    body: "A field application, technical sales or service role, putting instruments to work for the people who use them.",
+  },
+];
+---
+<Base title="About" description="About Hugh (Hooman) Tavakolizadeh: where I come from, where I am, and what I do outside the lab.">
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">About me</p>
+        <h1>Hi, I'm Hugh.</h1>
+        <div class="prose" style="max-width:60ch;">
+          <p class="lead" style="font-size:1.2rem;color:var(--ink-soft);">
+            I'm a chemist who likes building things, and I live in Vancouver now.
+          </p>
+          <p>
+            I grew up in Iran. I studied chemistry there, spent my last years of high school in Armenia, and then came to Vancouver to do a PhD at the University of British Columbia.
+          </p>
+          <p>
+            I'm curious about how things work, and I'd rather build a tool to find out than guess. Most of my time goes to analytical chemistry, advanced data analysis and automation. Outside the lab I tinker with my classic BMW, print parts in 3D, build apps, and I'm trying to get back to reading philosophy.
+          </p>
+          <p>
+            What I enjoy most is the moment a measurement finally makes sense to the person who needed it. That's why I'm aiming for field application, sales and service work: I get to live in that moment, with the instrument and the customer in the same room.
+          </p>
+          <p>
+            A line I keep coming back to, from Emerson: <em>"Do not go where the path may lead, go instead where there is no path and leave a trail."</em>
+          </p>
+        </div>
+      </div>
+      <figure class="figure" style="margin:0;">
+        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1800" height="1200" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Path</p>
+      <h2>How I got here</h2>
+      <ol class="rows" style="list-style:none;padding:0;">
+        {timeline.map((t) => (
+          <li>
+            <span class="when">{t.when}</span>
+            <div>
+              <strong>{t.title}</strong>
+              <p>{t.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="callout">
+        <h2>Want to know more?</h2>
+        <p>Read my writing, look at the work, or just say hello.</p>
+        <p>
+          <a class="btn" href="/contact/">Say hello</a>
+          &nbsp;<a href="/cv/">View my CV →</a>
+          &nbsp;<a href="/work/">See the work →</a>
+          &nbsp;<a href={site.links.linkedin} rel="noopener">LinkedIn →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

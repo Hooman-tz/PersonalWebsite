@@ -1,0 +1,17 @@
+---
+// The hugh re·spect mark: a detector grid with a SERDS difference signal coming out of it.
+// Same drawing as public/logo-hughrespect-mark.svg, inlined so it needs no extra request.
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect width="64" height="64" rx="14" fill="#14142b" />
+  <g fill="none" stroke="#f7f5f0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 33 V51 M18.5 33 V51 M25 33 V51" opacity="0.55" />
+    <path d="M9 45.5 H28" opacity="0.55" />
+    <path d="M9 39 H29 C32 39 33 17 36 17 C39 17 39.5 53 43 53 C46 53 46.5 39 49.5 39 H55" />
+  </g>
+  <circle cx="36" cy="16" r="4.6" fill="#ff6b35" />
+</svg>

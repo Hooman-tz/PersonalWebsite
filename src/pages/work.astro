@@ -1,0 +1,217 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, papers } from "../config/site";
+import { featured } from "../config/projects";
+
+const research = [
+  {
+    name: "PulpBrain",
+    summary:
+      "Reads the structure and chemistry of pulp fibers from Raman spectra without destroying them, so quality can be assessed quickly. Raman plus machine learning, for pulp and paper.",
+    tags: ["Raman", "Machine learning", "Pulp & paper"],
+    image: "/images/pulp-raman-preprocessed.png",
+    alt: "Preprocessed Raman spectra of pulp fibers",
+    caption: "Preprocessed Raman spectra from pulp fiber samples.",
+    dark: false,
+  },
+  {
+    name: "EPD-iSCAT",
+    summary:
+      "Watches single nanoparticles in real time without labels. An electric field pulls charged particles onto the imaging surface (EPD-iSCAT).",
+    tags: ["iSCAT", "Microscopy", "Instrumentation"],
+    image: "/images/ratiometric-image.png",
+    alt: "Ratiometric microscopy image of nanoparticles, scale bar 1 micrometre",
+    caption: "Ratiometric image of nanoparticles; scale bar 1 µm.",
+    dark: true,
+  },
+  {
+    name: "Entangled photon pairs",
+    summary:
+      "Generates correlated photon pairs through Raman scattering, a building block for quantum optics and quantum information.",
+    tags: ["Quantum optics", "Raman"],
+    image: null,
+    alt: "",
+    caption: "",
+    dark: false,
+  },
+];
+
+// Methods used across these projects, in plain words.
+const methods = [
+  {
+    name: "SERDS reconstruction",
+    body: "The difference signal (a peak beside a trough) is turned back into an ordinary Raman spectrum by integration or curve fitting.",
+  },
+  {
+    name: "Hyperspectral Raman imaging",
+    body: "A full spectrum at every point of a grid, so a sample becomes a chemical map instead of a single reading.",
+  },
+  {
+    name: "Unmixing and MCR",
+    body: "Multivariate curve resolution and spectral unmixing separate a map into its components, which are then matched to reference libraries.",
+  },
+  {
+    name: "Machine learning on spectra",
+    body: "Regression and classification on preprocessed spectra: quantifying soil carbon, flagging milk adulterants, scoring pulp quality.",
+  },
+  {
+    name: "Preprocessing",
+    body: "Baseline and fluorescence removal (including asymmetric least squares), despiking and normalisation, recorded so results can be traced.",
+  },
+  {
+    name: "Clustering",
+    body: "Dimensionality reduction such as UMAP plus clustering, to see structure in large spectral datasets before modelling.",
+  },
+];
+
+// Grant Lab papers I'm not an author on, listed for context. Titles match the DOI records.
+const labPapers = [
+  {
+    title: "Quantification of Soil Organic Carbon by Shifted-Excitation Raman Difference Spectroscopy with Machine Learning and Common Mode Rejection",
+    venue: "Analytical Chemistry",
+    year: 2026,
+    doi: "10.1021/acs.analchem.5c06692",
+  },
+  {
+    title: "Common-Mode Rejection Shifted-Excitation Raman Difference Spectroscopy (CMR-SERDS) Preserves Broad Structure Predictive of Soil Organic Carbon",
+    venue: "Journal of Raman Spectroscopy",
+    year: 2026,
+    doi: "10.1002/jrs.70183",
+  },
+];
+---
+<Base title="Work" description="Spectra Insight, serds.ca, PulpBrain and publications by Hugh (Hooman) Tavakolizadeh: Raman spectroscopy, SERDS, hyperspectral imaging and machine learning on spectra.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h1>Work</h1>
+      <p class="muted" style="font-size:1.15rem;max-width:60ch;">Products I've built, research I do, and the methods behind them. Everything here started with a sample someone couldn't measure well.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Featured</p>
+      <h2>Built and running</h2>
+      <div class="grid">
+        {featured.filter((p) => p.url).map((p) => (
+          <article class="card feature">
+            <span class="num">{p.kind}</span>
+            <h3><a href={p.url!} rel="noopener">{p.name}</a></h3>
+            <p>{p.summary}</p>
+            <p class="why"><strong>Why it matters:</strong> {p.forCustomers}</p>
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+            <a class="more" href={p.url!} rel="noopener">Visit {p.host} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Research projects</p>
+      <h2>PhD and lab projects</h2>
+      <div class="grid">
+        {research.map((p) => (
+          <article class={`card work-card${p.dark ? " dark" : ""}`}>
+            {p.image ? (
+              <img src={p.image} alt={p.alt} width="1000" height="700" loading="lazy" />
+            ) : null}
+            <div class="body">
+              <h3>{p.name}</h3>
+              <p>{p.summary}</p>
+              <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+              {p.caption ? <p class="muted" style="font-size:0.85rem;margin:0;">{p.caption}</p> : null}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <figure class="figure">
+        <img src="/images/serds-principle.png" alt="Conventional Raman spectra from two lasers (top) and the SERDS difference spectrum (bottom) of a polyester elastomer" width="1600" height="1330" loading="lazy" />
+        <figcaption><strong>SERDS on a polyester elastomer.</strong> Conventional spectra from two lasers (top) and the SERDS difference (bottom). Figure from the Grant Lab, <a href={site.links.serds} rel="noopener">serds.ca</a>.</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Lab work</p>
+        <h2>Fluorescence-free Raman in the Grant Lab</h2>
+        <p class="muted">
+          Where fluorescence swamps conventional Raman, the Grant Lab's SERDS platform recovers the spectrum, and chemometrics and machine learning pull out the chemistry. My part is the instruments, the data and the models.
+        </p>
+        <p class="muted">
+          Samples include soil, milk, wood pulp, red wine and plastics. The full methods are on <a href="https://serds.ca/methods" rel="noopener">serds.ca/methods</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Methods</p>
+      <h2>Advanced data analysis on spectra</h2>
+      <div class="grid grid--3">
+        {methods.map((m) => (
+          <article class="card">
+            <h3>{m.name}</h3>
+            <p>{m.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Side projects</p>
+      <h2>Hobbies that turned into builds</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="num">Automotive</span>
+          <h3>Live data app for my BMW</h3>
+          <p>An app that reads my classic BMW's live data and analyzes it for me.</p>
+          <ul class="tags"><li>Live data</li><li>Analysis</li></ul>
+        </article>
+        <article class="card">
+          <span class="num">Making</span>
+          <h3>3D-printed parts and tools</h3>
+          <p>Hobby prints and custom parts, designed and reprinted until they fit.</p>
+          <ul class="tags"><li>3D printing</li><li>Design</li></ul>
+        </article>
+        <article class="card">
+          <span class="num">Automation</span>
+          <h3>Pipelines that run themselves</h3>
+          <p>Scripts and small apps that move data from measurement to analysis.</p>
+          <ul class="tags"><li>Automation</li><li>Data analysis</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <p class="eyebrow">Publications</p>
+      <h2>Peer-reviewed</h2>
+      {papers.map((paper) => (
+        <div class="pub">
+          <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
+          <p class="meta">{paper.authors}</p>
+          <p class="meta"><em>{paper.venue}</em>, {paper.year} · DOI {paper.doi}</p>
+        </div>
+      ))}
+
+      <h2 style="margin-top:2.5rem;">More from the Grant Lab</h2>
+      <p class="muted">Recent SERDS and machine-learning papers from the group where I do my PhD. More at <a href="https://serds.ca" rel="noopener">serds.ca</a>.</p>
+      {labPapers.map((paper) => (
+        <div class="pub pub--lab">
+          <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
+          <p class="meta"><em>{paper.venue}</em>, {paper.year} · DOI {paper.doi}</p>
+        </div>
+      ))}
+      <p><a class="btn btn--ghost" href={site.links.scholar} rel="noopener">Full list on Google Scholar →</a></p>
+    </div>
+  </section>
+</Base>

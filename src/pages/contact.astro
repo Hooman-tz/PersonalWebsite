@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site";
+---
+<Base title="Contact" description="Get in touch with Hugh (Hooman) Tavakolizadeh about field application scientist, technical sales and service engineer roles in spectroscopy, or about Raman and SERDS measurements.">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk</h1>
+      <p class="muted" style="font-size:1.15rem;max-width:58ch;">
+        I'm looking for a field application, technical sales or service role in spectroscopy and analytical instruments. If you're hiring, or you know someone who is, I'd like to hear from you.
+      </p>
+      <div class="actions" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
+        {site.email && <a class="btn" href={`mailto:${site.email}`}>Email me</a>}
+        <a class={site.email ? "btn btn--ghost" : "btn"} href={site.links.linkedin} rel="me noopener">Message me on LinkedIn</a>
+        <a class="btn btn--ghost" href="/cv/">View my CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <article class="card">
+        <h3>Good reasons to reach out</h3>
+        <ul class="plain">
+          <li>A field application scientist, technical sales or service engineer opening</li>
+          <li>Raman or SERDS measurements on difficult, fluorescent samples</li>
+          <li>Machine learning and preprocessing for spectral data</li>
+          <li>Spectra Insight: sharing or processing spectral data</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Where I am</h3>
+        <p>
+          <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a>, University of British Columbia, {site.location}.
+        </p>
+        <p>The lab's SERDS work is at <a href={site.links.serds} rel="noopener">serds.ca</a>. My spectral-data platform is at <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>.</p>
+      </article>
+      <article class="card">
+        <h3>Elsewhere</h3>
+        <p><a href={site.links.linkedin} rel="me noopener">LinkedIn</a>: the fastest way to reach me.</p>
+        <p><a href={site.links.scholar} rel="noopener">Google Scholar</a>: papers and citations.</p>
+      </article>
+    </div>
+  </section>
+</Base>

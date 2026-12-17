@@ -1,21 +1,15 @@
 {
-  "name": "personal-website",
-  "version": "1.0.0",
-  "description": "A minimal personal website built with React",
-  "main": "src/index.js",
+  "name": "htz-personal-site",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal site for Hooman Tavakolizadeh. Static Astro build, served from any web server.",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host"
   },
   "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "framer-motion": "^10.0.0"
-  },
-  "devDependencies": {
-    "react-scripts": "latest"
+    "astro": "^5.0.0"
   }
 }

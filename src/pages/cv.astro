@@ -1,0 +1,121 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, papers } from "../config/site";
+import { skills } from "../config/projects";
+---
+<Base title="CV" description="CV of Hugh (Hooman) Tavakolizadeh: analytical chemist and Raman spectroscopist looking for field application scientist, technical sales and service engineer roles.">
+  <section class="cv">
+    <div class="wrap cv-wrap">
+      <header class="cv-head">
+        <div>
+          <p class="eyebrow">Curriculum vitae</p>
+          <h1>Hugh Tavakolizadeh</h1>
+          <p class="muted cv-sub">{site.legalName} · {site.location}</p>
+          <p class="cv-links">
+            <a href="https://hughrespect.com">hughrespect.com</a> ·
+            <a href={site.links.linkedin} rel="noopener">linkedin.com/in/hoomantz</a> ·
+            <a href={site.links.scholar} rel="noopener">Google Scholar</a>
+            {site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}
+          </p>
+        </div>
+        <button class="btn btn--ghost no-print" type="button" onclick="window.print()">Save as PDF</button>
+      </header>
+
+      <div class="cv-block">
+        <h2>Profile</h2>
+        <p>
+          Analytical chemist and PhD candidate at UBC who builds, runs and troubleshoots Raman instruments and the software around them. I work across the whole chain: optics, measurement, preprocessing, machine learning and explaining the result to the person who asked. I'm looking for a <strong>field application scientist</strong>, <strong>technical sales</strong> or <strong>service engineer</strong> role with a spectroscopy or analytical instrument company.
+        </p>
+      </div>
+
+      <div class="cv-block">
+        <h2>Education</h2>
+        <ul class="rows">
+          <li>
+            <span class="when">2021 – present</span>
+            <div>
+              <strong>PhD, Chemistry</strong> (physical analytical), University of British Columbia
+              <p>Prof. Edward Grant's Raman spectroscopy group. Fluorescence-free Raman (SERDS), hyperspectral Raman imaging, optical instrumentation and machine learning on spectra.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2016 – 2021</span>
+            <div>
+              <strong>B.Sc., Chemistry</strong>, Sharif University of Technology
+              <p>Thesis on serum spectra and cancer biomarkers, using chemometrics.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <h2>Projects</h2>
+        <ul class="rows">
+          <li>
+            <span class="when">Product</span>
+            <div>
+              <strong>Spectra Insight</strong>, <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>
+              <p>Open commons for spectral data: upload instrument files, process them with every step recorded, match unknowns against an open reference library, and publish with accession numbers.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Lab platform</span>
+            <div>
+              <strong>serds.ca</strong>, Grant Lab
+              <p>The lab's public home for SERDS Raman, hyperspectral imaging and chemometrics, with live comparisons, a chemical-map demo and a spectrum library.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Industry</span>
+            <div>
+              <strong>PulpBrain</strong>
+              <p>Non-destructive assessment of pulp fiber structure and chemistry from Raman spectra with machine learning.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Instrument</span>
+            <div>
+              <strong>EPD-iSCAT</strong>
+              <p>Label-free, real-time imaging of single nanoparticles pulled onto the imaging surface by an electric field.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Optics</span>
+            <div>
+              <strong>Entangled photon pairs</strong>
+              <p>Correlated photon pairs generated through Raman scattering, for quantum optics.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <h2>Skills</h2>
+        <div class="skill-grid">
+          {skills.map((s) => (
+            <div>
+              <h3>{s.group}</h3>
+              <ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h2>Publications</h2>
+        {papers.map((paper) => (
+          <div class="pub">
+            <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
+            <p class="meta">{paper.authors}. <em>{paper.venue}</em>, {paper.year}. DOI {paper.doi}</p>
+          </div>
+        ))}
+        <p class="muted">Full list on <a href={site.links.scholar} rel="noopener">Google Scholar</a>.</p>
+      </div>
+
+      <div class="cv-block">
+        <h2>Outside the lab</h2>
+        <p class="muted">A classic BMW with its own live-data app, 3D-printed parts and fixtures, and philosophy on the reading list.</p>
+      </div>
+    </div>
+  </section>
+</Base>

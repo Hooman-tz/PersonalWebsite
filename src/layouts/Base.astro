@@ -1,0 +1,102 @@
+---
+import "../styles/global.css";
+import Mark from "../components/Mark.astro";
+import { site } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined);
+const nav = [
+  { href: "/about/", label: "About" },
+  { href: "/work/", label: "Work" },
+  { href: "/cv/", label: "CV" },
+  { href: "/writing/", label: "Writing" },
+  { href: "/contact/", label: "Contact" },
+];
+
+// Structured data so search engines connect both names, the lab and the profiles.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: site.legalName,
+  url: Astro.site?.toString(),
+  image: new URL("/images/about-portrait.jpg", Astro.site).toString(),
+  jobTitle: "PhD Candidate, Analytical Chemistry",
+  description: site.description,
+  affiliation: { "@type": "Organization", name: "University of British Columbia" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Sharif University of Technology" },
+    { "@type": "CollegeOrUniversity", name: "University of British Columbia" },
+  ],
+  address: { "@type": "PostalAddress", addressLocality: "Vancouver", addressRegion: "BC", addressCountry: "CA" },
+  knowsAbout: ["Raman spectroscopy", "SERDS", "Chemometrics", "Machine learning", "Optical instrumentation", "Lab automation"],
+  sameAs: [site.links.linkedin, site.links.scholar],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={`${site.name} (${site.legalName})`} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14142b" />
+    <link rel="icon" type="image/svg+xml" href="/logo-hughrespect-mark.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+          <Mark size={34} />
+          <span class="brand-word"><span class="brand-hugh">hugh</span><span class="brand-re">re·spect</span></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-id">
+          <Mark size={28} />
+          <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
+        </div>
+        <nav aria-label="Elsewhere">
+          <a href={site.links.linkedin} rel="me noopener">LinkedIn</a>
+          <a href={site.links.scholar} rel="noopener">Google Scholar</a>
+          <a href="/cv/">CV</a>
+          <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

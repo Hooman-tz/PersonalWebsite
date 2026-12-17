@@ -1,0 +1,11 @@
+# Netlify builds (deploy previews). These override the site's UI settings,
+# which were left over from a create-react-app setup (publish dir "build").
+# Production is served from the VPS; see README "Hosting (current)".
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Canonical and share-card URLs point at the real site, not the preview host.
+  SITE_URL = "https://hughrespect.com"
