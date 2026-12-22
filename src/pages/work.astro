@@ -1,14 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, papers, preprints } from "../config/site";
+import { site, papers } from "../config/site";
+import { preprints } from "../config/cv";
+import Pub from "../components/Pub.astro";
 import { featured } from "../config/projects";
 
 const research = [
   {
     name: "PulpBrain",
     summary:
-      "Reads the structure and chemistry of pulp fibers from Raman spectra without destroying them, so quality can be assessed quickly. Raman plus machine learning, for pulp and paper.",
-    tags: ["Raman", "Machine learning", "Pulp & paper"],
+      "With Canfor Pulp Innovation: Raman spectra fused with PulpEye fiber metrics in machine-learning models that predict paper's physical–mechanical properties (Analytical Chemistry, 2025), and a non-destructive Raman method for pulp crystallinity.",
+    tags: ["Raman", "Data fusion", "Machine learning", "Pulp & paper"],
     image: "/images/pulp-raman-preprocessed.png",
     alt: "Preprocessed Raman spectra of pulp fibers",
     caption: "Preprocessed Raman spectra from pulp fiber samples.",
@@ -17,7 +19,7 @@ const research = [
   {
     name: "EPD-iSCAT",
     summary:
-      "Watches single nanoparticles in real time without labels. An electric field pulls charged particles onto the imaging surface (EPD-iSCAT).",
+      "Watches single nanoparticles in real time without labels. An electric field pulls charged particles onto the imaging surface, so their mass can be measured one by one (ACS Nano, 2024).",
     tags: ["iSCAT", "Microscopy", "Instrumentation"],
     image: "/images/ratiometric-image.png",
     alt: "Ratiometric microscopy image of nanoparticles, scale bar 1 micrometre",
@@ -195,24 +197,10 @@ const labPapers = [
     <div class="wrap">
       <p class="eyebrow">Publications</p>
       <h2>Peer-reviewed</h2>
-      {papers.map((paper) => (
-        <div class="pub">
-          <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
-          <p class="meta">{paper.authors}</p>
-          <p class="meta"><em>{paper.venue}</em>, {paper.year} · DOI {paper.doi}</p>
-          <p class="pub-summary">{paper.summary}</p>
-        </div>
-      ))}
+      {papers.map((paper) => <Pub paper={paper} showSummary />)}
 
-      <h2 style="margin-top:2.5rem;">Preprint</h2>
-      <p class="muted">Not peer reviewed yet.</p>
-      {preprints.map((paper) => (
-        <div class="pub">
-          <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
-          <p class="meta">{paper.authors}</p>
-          <p class="meta"><em>{paper.venue}</em>, {paper.year} · DOI {paper.doi}</p>
-        </div>
-      ))}
+      <h2 style="margin-top:2.5rem;">Preprints</h2>
+      {preprints.map((paper) => <Pub paper={paper} />)}
 
       <h2 style="margin-top:2.5rem;">More from the Grant Lab</h2>
       <p class="muted">Recent SERDS and machine-learning papers from the group where I do my PhD. More at <a href="https://serds.ca" rel="noopener">serds.ca</a>.</p>

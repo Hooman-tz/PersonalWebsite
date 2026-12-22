@@ -223,11 +223,48 @@ ul.plain li { margin-bottom: 0.35rem; }
 .skill-grid { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .skill-grid h3 { font-size: 1rem; margin-bottom: 0.3rem; }
 
+/* CV entries */
+.cv-role { font-size: 1.05rem; color: var(--ink-soft); margin: 0 0 0.5rem; }
+.cv-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.cv-target { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 1.25rem; }
+.cv-highlights { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.cv-highlights li { margin-bottom: 0.3rem; }
+.job { margin: 0 0 1.25rem; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; flex-wrap: wrap; }
+.job h3 { font-size: 1.05rem; margin: 0; }
+.job .when { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); white-space: nowrap; }
+.job-org { margin: 0.1rem 0 0.35rem; color: var(--accent-ink); font-weight: 600; font-size: 0.95rem; }
+.job-detail { margin: 0.2rem 0 0; color: var(--ink-soft); }
+.job ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); }
+.job li { margin-bottom: 0.25rem; }
+.skill-line { margin: 0; color: var(--ink-soft); }
+.cv-sub-h { font-size: 1rem; margin-top: 1.25rem; }
+.pub .me { color: var(--ink); }
+
 @media print {
+  @page { size: letter; margin: 12mm 14mm; }
   .site-header, .site-footer, .no-print, .skip { display: none !important; }
-  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
-  section { padding: 0; }
-  .cv-block { padding-top: 0.6rem; margin-top: 0.6rem; break-inside: avoid; }
-  .tags li { background: none; border: 1px solid #ccc; }
-  a { text-decoration: none; }
+  body { background: #fff; font-size: 9.4pt; line-height: 1.34; color: #111; }
+  section { padding: 0 !important; border: 0 !important; }
+  .wrap, .cv-wrap { width: 100%; max-width: none; }
+  .cv h1 { font-size: 21pt; margin: 0 0 2pt; letter-spacing: -0.01em; }
+  .cv-role { font-size: 10.5pt; margin-bottom: 3pt; }
+  .cv-links { font-size: 9pt; }
+  .cv-target { margin-top: 6pt; }
+  .role-chips li { font-size: 8.5pt; padding: 1pt 7pt; border-width: 1px; }
+  .cv-block { padding-top: 6pt; margin-top: 7pt; }
+  .cv-block h2 { font-size: 9.5pt; margin-bottom: 4pt; break-after: avoid; }
+  .cv-block > h2 + * { break-before: avoid; }
+  .job { margin-bottom: 6pt; break-inside: avoid; }
+  .job h3, .pub h3 { font-size: 10pt; }
+  .job .when { font-size: 8.5pt; }
+  .job-org { font-size: 9pt; margin: 0 0 2pt; }
+  .job li, .cv-highlights li { margin-bottom: 1pt; }
+  .pub { margin-bottom: 5pt; padding-left: 7pt; border-left-width: 2px; break-inside: avoid; }
+  .pub .meta { font-size: 8.6pt; }
+  .skill-grid { gap: 4pt 14pt; grid-template-columns: 1fr 1fr; }
+  .skill-grid h3 { font-size: 9.5pt; margin-bottom: 1pt; }
+  a { text-decoration: none; color: inherit; }
 }
+
+button.btn { font: inherit; font-weight: 650; cursor: pointer; }

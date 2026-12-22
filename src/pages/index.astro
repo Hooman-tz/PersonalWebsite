@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { site, papers } from "../config/site";
+import Pub from "../components/Pub.astro";
 import { featured } from "../config/projects";
 ---
 <Base>
@@ -104,15 +105,9 @@ import { featured } from "../config/projects";
   <section>
     <div class="wrap">
       <p class="eyebrow">Publications</p>
-      <h2>Peer-reviewed</h2>
-      {papers.slice(0, 2).map((paper) => (
-        <div class="pub">
-          <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
-          <p class="meta">{paper.authors}</p>
-          <p class="meta"><em>{paper.venue}</em>, {paper.year} · DOI {paper.doi}</p>
-        </div>
-      ))}
-      <p><a class="btn btn--ghost" href="/work/#publications">All publications and lab papers →</a></p>
+      <h2>Peer-reviewed, in Analytical Chemistry, ACS Nano and Food Control</h2>
+      {papers.slice(0, 3).map((paper) => <Pub paper={paper} compact />)}
+      <p><a class="btn btn--ghost" href="/work/#publications">All {papers.length} papers and preprints →</a></p>
     </div>
   </section>
 
