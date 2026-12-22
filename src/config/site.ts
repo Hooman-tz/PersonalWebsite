@@ -13,9 +13,10 @@ export const site = {
   // Huge respect (heard) / Hugh re-spect (read): Hugh re-working spectroscopy.
   motto: "Huge respect. Hugh re-spect.",
   description:
-    "Hugh (Hooman) Tavakolizadeh: analytical chemist in Vancouver who builds, runs and explains Raman instruments. PhD candidate at UBC, looking for field application scientist, technical sales and service engineer roles.",
-  // Leave empty to hide the email button. Add it once inbound mail works.
-  email: "",
+    "Hugh (Hooman) Tavakolizadeh: analytical chemist in Vancouver who builds, runs and explains Raman instruments. PhD candidate at UBC (expected 2027), looking for field application scientist, technical sales and service engineer roles.",
+  // Primary email (used for buttons), plus the university address shown beside it.
+  email: "hooman.tzn@gmail.com",
+  workEmail: "hooman@chem.ubc.ca",
   links: {
     linkedin: "https://www.linkedin.com/in/hoomantz/",
     scholar: "https://scholar.google.com/citations?user=SuGflW4AAAAJ&hl=en",
@@ -25,13 +26,5 @@ export const site = {
   },
 } as const;
 
-// Peer-reviewed papers I'm an author on. Titles match the DOI records.
-export const papers = [
-  {
-    title: "Detection of non-protein nitrogen (NPN) milk adulterants using Raman spectroscopy with machine learning",
-    authors: "Poursorkh, Solomatova, Tavakolizadeh, Cole, Shokatian, Grant",
-    venue: "Food Control",
-    year: 2026,
-    doi: "10.1016/j.foodcont.2025.111737",
-  },
-] as const;
+// Peer-reviewed papers live in cv.ts (publications), shared by every page.
+export { publications as papers } from "./cv";
