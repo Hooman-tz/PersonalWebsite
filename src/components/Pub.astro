@@ -1,0 +1,22 @@
+---
+// One publication entry. My name is bolded in the author list.
+import type { Paper } from "../config/cv";
+interface Props {
+  paper: Paper;
+  compact?: boolean;
+  showSummary?: boolean;
+}
+const { paper, compact = false, showSummary = false } = Astro.props;
+const me = "H. Tavakolizadeh";
+const [before, after] = paper.authors.includes(me) ? paper.authors.split(me) : [paper.authors, null];
+---
+<div class={`pub${paper.kind === "preprint" ? " pub--lab" : ""}`}>
+  <h3><a href={`https://doi.org/${paper.doi}`} rel="noopener">{paper.title}</a></h3>
+  <p class="meta">
+    {before}{after !== null && <><strong class="me">{me}</strong>{after}</>}
+  </p>
+  <p class="meta">
+    <em>{paper.venue}</em>, {paper.year}{!compact && <> · DOI {paper.doi}</>}
+  </p>
+  {showSummary && paper.summary && <p class="pub-summary">{paper.summary}</p>}
+</div>

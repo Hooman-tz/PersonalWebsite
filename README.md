@@ -7,8 +7,8 @@ The build is plain HTML, CSS and a few SVGs, so any web server can host it.
 
 ## Edit the content
 
-- `src/config/site.ts`: name, tagline, target roles, email (leave blank to hide), links, and my own papers.
-- `src/config/projects.ts`: featured projects (Spectra Insight, serds.ca, PulpBrain) and the skills list.
+- `src/config/site.ts`: name, tagline, target roles, emails and links. `src/config/cv.ts`: CV content and my papers.
+- `src/config/projects.ts`: featured projects (Spectra Insight, serds.ca, PulpBrain).
 - `src/pages/index.astro`: the home pitch. `work.astro`: projects, methods, publications. `cv.astro`: printable CV. `about.astro`: bio and timeline.
 - `src/content/writing/*.md`: blog posts. Front matter: `title`, `summary`, `date`, `draft`.
 - `src/components/Mark.astro` and `public/logo-hughrespect-mark.svg`: the mark (detector grid + SERDS difference signal). `public/logo-hughrespect.svg`: the stacked lockup.
@@ -57,3 +57,4 @@ HOST=root@77.216.220.103 SITE_URL=https://hughrespect.com ./deploy/deploy.sh
 - `public/images/` holds graphics taken from the Grant Lab site (serds.ca) and the old Wix site, both yours or the lab's, with credit in the captions.
 - Publisher figures (graphical abstracts, journal figures) are deliberately not used. Their reuse terms differ from the lab's own figures, so link to the paper instead.
 - The portrait had its EXIF metadata removed before being added.
+- After changing the CV, remake `public/Hugh-Tavakolizadeh-CV.pdf` by printing `/cv/` from Chrome.

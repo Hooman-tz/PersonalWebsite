@@ -25,34 +25,10 @@ export const featured = [
     name: "PulpBrain",
     url: null,
     host: null,
-    kind: "Industry application",
+    kind: "Industry project · Canfor Pulp Innovation",
     summary:
-      "Reads the structure and chemistry of pulp fibers from Raman spectra without destroying them, so quality can be assessed quickly. Raman plus machine learning, for pulp and paper.",
-    forCustomers: "An industrial customer's question turned into a measurement and a model.",
+      "Raman spectra fused with PulpEye fiber metrics in machine-learning models that predict the strength and other physical–mechanical properties of paper, plus a Raman method for pulp crystallinity. Published in Analytical Chemistry, 2025.",
+    forCustomers: "An industrial partner's question turned into a measurement and a model.",
     tags: ["Raman", "Machine learning", "Pulp & paper"],
-  },
-] as const;
-
-// Methods I work with, grouped so a hiring manager can scan them.
-export const skills = [
-  {
-    group: "Programming",
-    items: ["Python", "TypeScript and JavaScript", "SQL (PostgreSQL, MySQL)", "FastAPI and Flask", "React and Next.js", "Desktop GUIs (PyQt, PySide)", "Docker", "Git, automated tests and CI"],
-  },
-  {
-    group: "Automation and instrument control",
-    items: ["Laser, spectrometer and stage control", "Serial and USB devices", "Automated grid and well-plate scans", "Autofocus and auto-exposure", "Raspberry Pi", "Measurement-to-analysis pipelines", "Vehicle data logging"],
-  },
-  {
-    group: "Data and ML",
-    items: ["Chemometrics", "Baseline and fluorescence removal", "Multivariate curve resolution (MCR)", "Spectral unmixing", "Clustering and UMAP", "Regression and classification models"],
-  },
-  {
-    group: "Instruments",
-    items: ["Raman spectroscopy", "SERDS (shifted-excitation Raman)", "Hyperspectral Raman imaging", "iSCAT microscopy", "Custom optical setups", "3D-printed fixtures and parts"],
-  },
-  {
-    group: "With people",
-    items: ["Explaining methods to non-specialists", "Technical writing", "Collaborating across labs and industry"],
   },
 ] as const;
