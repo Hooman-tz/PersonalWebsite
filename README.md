@@ -1,5 +1,7 @@
 # hugh re·spect: personal site
 
+Brand: **hugh re·spect** is "Hugh **re**works **spect**roscopy" (said aloud: "huge respect"). The wordmark is `src/components/Wordmark.astro`.
+
 Static site (Astro) for Hugh (Hooman) Tavakolizadeh: pitch, work, publications, about, writing, contact.
 The build is plain HTML, CSS and a few SVGs, so any web server can host it.
 

@@ -36,16 +36,20 @@ export const featured = [
 // Methods I work with, grouped so a hiring manager can scan them.
 export const skills = [
   {
-    group: "Instruments",
-    items: ["Raman spectroscopy", "SERDS (shifted-excitation Raman)", "Hyperspectral Raman imaging", "iSCAT microscopy", "Custom optical setups"],
+    group: "Programming",
+    items: ["Python", "TypeScript and JavaScript", "SQL (PostgreSQL, MySQL)", "FastAPI and Flask", "React and Next.js", "Desktop GUIs (PyQt, PySide)", "Docker", "Git, automated tests and CI"],
+  },
+  {
+    group: "Automation and instrument control",
+    items: ["Laser, spectrometer and stage control", "Serial and USB devices", "Automated grid and well-plate scans", "Autofocus and auto-exposure", "Raspberry Pi", "Measurement-to-analysis pipelines", "Vehicle data logging"],
   },
   {
     group: "Data and ML",
-    items: ["Python", "Chemometrics", "Baseline and fluorescence removal", "Multivariate curve resolution (MCR)", "Spectral unmixing", "Clustering and UMAP", "Regression and classification models"],
+    items: ["Chemometrics", "Baseline and fluorescence removal", "Multivariate curve resolution (MCR)", "Spectral unmixing", "Clustering and UMAP", "Regression and classification models"],
   },
   {
-    group: "Building and automation",
-    items: ["Measurement-to-analysis pipelines", "Web apps and data platforms", "3D-printed fixtures and parts", "Vehicle data logging"],
+    group: "Instruments",
+    items: ["Raman spectroscopy", "SERDS (shifted-excitation Raman)", "Hyperspectral Raman imaging", "iSCAT microscopy", "Custom optical setups", "3D-printed fixtures and parts"],
   },
   {
     group: "With people",

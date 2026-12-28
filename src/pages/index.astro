@@ -2,8 +2,12 @@
 import Base from "../layouts/Base.astro";
 import { site, papers } from "../config/site";
 import { featured } from "../config/projects";
+import BeamStage from "../components/BeamStage.astro";
+import SerdsStage from "../components/SerdsStage.astro";
 ---
 <Base>
+  <BeamStage />
+
   <!-- Hero: who, what role, and proof within one screen -->
   <section class="hero">
     <div class="wrap split">
@@ -11,7 +15,6 @@ import { featured } from "../config/projects";
         <p class="eyebrow">{site.role}</p>
         <h1>Hugh Tavakolizadeh</h1>
         <p class="muted aka">Also known as {site.legalName}.</p>
-        <p class="spark-line">Huge respect. Hugh <span class="spark">re-spect.</span></p>
         <p class="lead">
           I build, run and fix Raman instruments, and I explain what the spectra are saying. PhD candidate at UBC, with hands-on optics, machine learning on spectra, and the software that ties them together.
         </p>
@@ -28,7 +31,7 @@ import { featured } from "../config/projects";
         </p>
       </div>
       <figure class="figure" style="margin:0;">
-        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1800" height="1200" />
+        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1350" height="900" />
       </figure>
     </div>
   </section>
@@ -82,23 +85,8 @@ import { featured } from "../config/projects";
     </div>
   </section>
 
-  <!-- Proof: the signature technique, plain language -->
-  <section>
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">The technique I know best</p>
-        <h2>Shift the laser, cancel the glow</h2>
-        <p class="muted">
-          Fluorescence is often far stronger than the Raman signal, so it swamps the peaks. SERDS records two spectra with the laser shifted by about one Raman linewidth. Raman peaks move with the laser; fluorescence does not. Subtract the two and the background cancels. The difference signal, a peak beside a trough, is the line in my logo.
-        </p>
-        <p><a class="btn btn--ghost" href="/writing/why-raman-needs-help/">Read the explainer →</a></p>
-      </div>
-      <figure class="figure">
-        <img src="/images/serds-principle.png" alt="Conventional Raman spectra from two lasers, next to the SERDS difference spectrum with the background removed" width="1600" height="1330" loading="lazy" />
-        <figcaption><strong>SERDS in one figure.</strong> Figure from the Grant Lab, <a href={site.links.serds} rel="noopener">serds.ca</a>.</figcaption>
-      </figure>
-    </div>
-  </section>
+  <!-- The signature technique, scroll-driven -->
+  <SerdsStage />
 
   <!-- Publications teaser -->
   <section>
@@ -126,7 +114,7 @@ import { featured } from "../config/projects";
           <li><strong>PhD research</strong> in the Grant Lab: fluorescence-free Raman, hyperspectral imaging and machine learning on spectra.</li>
           <li><strong>Spectra Insight</strong>: an open home for spectral data at <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>.</li>
           <li><strong>A live-data app</strong> for my classic BMW, reading and analyzing its data.</li>
-          <li><strong>The next step</strong>: a field application, technical sales or service role with an instrument company.</li>
+          <li><strong>The next step</strong>: a field application, technical sales, service, lab automation or scientific software role.</li>
         </ul>
       </div>
       <figure class="figure">
@@ -140,8 +128,8 @@ import { featured } from "../config/projects";
   <section>
     <div class="wrap">
       <div class="callout">
-        <h2>Hiring for a field role?</h2>
-        <p>If your team sells, supports or services spectroscopy instruments, I'd like to talk. I'm also happy to compare notes on a hard sample.</p>
+        <h2>Hiring for a field, automation or software role?</h2>
+        <p>If your team sells, supports or services spectroscopy instruments, or builds the automation and software around them, I'd like to talk. I'm also happy to compare notes on a hard sample.</p>
         <p>
           <a class="btn" href="/contact/">Get in touch</a>
           &nbsp;<a href={site.links.linkedin} rel="noopener">or connect on LinkedIn →</a>

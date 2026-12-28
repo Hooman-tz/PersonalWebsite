@@ -1,0 +1,120 @@
+---
+// SERDS, scroll-driven: laser 1 fades down as laser 2 fades up. The fluorescence
+// stays put, the Raman peaks move with the laser, and the difference cancels the glow.
+// The spectra are simulated to show the idea; they are not measurements.
+import { site } from "../config/site";
+---
+<div class="serds" data-serds>
+  <div class="serds-pin">
+    <div class="wrap">
+      <p class="eyebrow">The technique I know best</p>
+      <h2>Shift the laser, cancel the glow</h2>
+      <p class="serds-copy">Fluorescence swamps the Raman peaks. Move the laser by about one linewidth: the peaks move with it, the glow stays put, and subtracting the two spectra removes it. That difference signal is the line in my logo.</p>
+      <label class="serds-slider">Laser 1 <output data-l1>100%</output> · Laser 2 <output data-l2>0%</output>
+        <input type="range" min="0" max="100" value="0" aria-label="Share of power on laser 2" />
+      </label>
+      <canvas role="img" aria-label="Simulated spectra. As power moves from laser 1 to laser 2, the peaks shift slightly on a fixed fluorescence background, and their difference shows the peaks without the background."></canvas>
+      <p class="serds-foot">Scroll to hand over from laser 1 to laser 2. Simulated spectra. <a href="/writing/why-raman-needs-help/">Read the explainer →</a> · <a href={site.links.serds} rel="noopener">serds.ca</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-serds]");
+  if (root) {
+    const pin = root.querySelector<HTMLElement>(".serds-pin")!;
+    const canvas = root.querySelector("canvas")!;
+    const ctx = canvas.getContext("2d")!;
+    const slider = root.querySelector("input")!;
+    const L1 = "#1c2114", L2 = "#5c7c00", INK = "#1c2114";
+    let mix = 0, w = 0, h = 0;
+
+    const PEAKS = [[0.2, 0.55], [0.38, 1], [0.47, 0.4], [0.68, 0.75], [0.83, 0.35]];
+    const SHIFT = 0.022;
+    const raman = (x: number) => PEAKS.reduce((sum, [c, a]) => sum + a / (1 + ((x - c) / 0.012) ** 2), 0);
+    const glow = (x: number) => 2.2 * Math.exp(-(((x - 0.45) / 0.42) ** 2)) + 0.6;
+    const first = (x: number) => glow(x) + 0.55 * raman(x);
+    const second = (x: number) => glow(x) + 0.55 * raman(x - SHIFT);
+
+    const trace = (fn: (x: number) => number, y0: number, scale: number, colour: string, width: number, alpha: number) => {
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      for (let px = 0; px <= w; px++) {
+        const y = y0 - fn(px / w) * scale;
+        if (px) ctx.lineTo(px, y);
+        else ctx.moveTo(px, y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+
+    const label = (text: string, x: number, y: number, colour: string) => {
+      ctx.fillStyle = colour;
+      ctx.font = "12px ui-monospace, monospace";
+      ctx.fillText(text, x, y);
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      // Laser power bars.
+      const bar = Math.min(220, w - 90);
+      [[1 - mix, L1, "Laser 1"], [mix, L2, "Laser 2"]].forEach(([p, colour, name], i) => {
+        const y = 6 + i * 18;
+        label(name as string, 0, y + 9, colour as string);
+        ctx.fillStyle = "#d5dcc6";
+        ctx.fillRect(70, y, bar, 10);
+        ctx.fillStyle = colour as string;
+        ctx.fillRect(70, y, bar * (p as number), 10);
+      });
+
+      // Recorded spectrum: the sum of what each laser excites.
+      const top = 48, base = top + (h - top) * 0.62;
+      const scale = (base - top - 18) / 3.4;
+      trace(first, base, scale, L1, 1, 0.35);
+      if (mix > 0) trace(second, base, scale, L2, 1, 0.35 * mix);
+      trace((x) => (1 - mix) * first(x) + mix * second(x), base, scale, INK, 2, 1);
+      label("recorded spectrum", 0, top + 10, INK);
+
+      // Difference of the two records. It grows as the second one comes in.
+      const zero = base + (h - base) * 0.6;
+      const gain = ((h - base) * 0.36) / 0.55;
+      trace(() => 0, zero, 1, INK, 1, 0.2);
+      trace((x) => mix * (first(x) - second(x)), zero, gain, "#5c7c00", 2.5, 1);
+      label("laser 1 − laser 2: glow cancelled", 0, base + 20, L1);
+    };
+
+    const set = (value: number) => {
+      mix = value;
+      const pct = Math.round(mix * 100);
+      slider.value = String(pct);
+      root.querySelector("[data-l1]")!.textContent = `${100 - pct}%`;
+      root.querySelector("[data-l2]")!.textContent = `${pct}%`;
+      draw();
+    };
+
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const onScroll = () => {
+      const travel = root.offsetHeight - pin.offsetHeight;
+      if (travel <= 0) return;
+      const p = ((header?.offsetHeight ?? 0) - root.getBoundingClientRect().top) / travel;
+      // Hold a little at each end so both single-laser records can be seen.
+      set(Math.min(1, Math.max(0, (p - 0.1) / 0.8)));
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    slider.addEventListener("input", () => set(Number(slider.value) / 100));
+
+    new ResizeObserver(() => {
+      root.style.setProperty("--beam-top", `${header?.offsetHeight ?? 0}px`);
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      onScroll();
+      draw();
+    }).observe(canvas);
+  }
+</script>

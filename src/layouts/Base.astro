@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Mark from "../components/Mark.astro";
+import Wordmark from "../components/Wordmark.astro";
 import { site } from "../config/site";
 
 interface Props {
@@ -58,7 +59,7 @@ const person = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#14142b" />
+    <meta name="theme-color" content="#1c2114" />
     <link rel="icon" type="image/svg+xml" href="/logo-hughrespect-mark.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
@@ -68,9 +69,9 @@ const person = {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+        <a class="brand" href="/" aria-label={`${site.shortName}: ${site.motto}, home`}>
           <Mark size={34} />
-          <span class="brand-word"><span class="brand-hugh">hugh</span><span class="brand-re">re·spect</span></span>
+          <Wordmark />
         </a>
         <nav class="nav" aria-label="Main">
           {nav.map((item) => (

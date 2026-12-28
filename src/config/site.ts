@@ -9,16 +9,17 @@ export const site = {
   role: "Analytical chemist · Raman spectroscopy · Vancouver",
   location: "Vancouver, BC, Canada",
   // The roles this site is pitching for. Shown on the home, CV and contact pages.
-  targetRoles: ["Field application scientist", "Technical sales", "Service engineer"],
-  // Huge respect (heard) / Hugh re-spect (read): Hugh re-working spectroscopy.
-  motto: "Huge respect. Hugh re-spect.",
+  targetRoles: ["Field application scientist", "Technical sales", "Service engineer", "Lab automation", "Scientific software"],
+  // The brand spelled out: Hugh REworks SPECTroscopy. Heard aloud: "huge respect".
+  motto: "Hugh reworks spectroscopy",
   description:
-    "Hugh (Hooman) Tavakolizadeh: analytical chemist in Vancouver who builds, runs and explains Raman instruments. PhD candidate at UBC, looking for field application scientist, technical sales and service engineer roles.",
+    "Hugh (Hooman) Tavakolizadeh: analytical chemist in Vancouver who builds, automates and explains Raman instruments. PhD candidate at UBC, looking for field application, technical sales, service, lab automation and scientific software roles.",
   // Leave empty to hide the email button. Add it once inbound mail works.
   email: "",
   links: {
     linkedin: "https://www.linkedin.com/in/hoomantz/",
     scholar: "https://scholar.google.com/citations?user=SuGflW4AAAAJ&hl=en",
+    github: "https://github.com/Hooman-tz",
     labName: "Grant Lab, UBC Chemistry",
     labUrl: "https://chem.ubc.ca/ed-grant",
     serds: "https://serds.ca",
@@ -33,5 +34,12 @@ export const papers = [
     venue: "Food Control",
     year: 2026,
     doi: "10.1016/j.foodcont.2025.111737",
+  },
+  {
+    title: "Fusing Raman Spectra with Fiber Metrics in Machine Learning Models That Predict the Physical–Mechanical Properties of Paper",
+    authors: "Poursorkh, Tavakolizadeh, Christy, Tsai, Bicho, Grant",
+    venue: "Analytical Chemistry",
+    year: 2025,
+    doi: "10.1021/acs.analchem.5c01768",
   },
 ] as const;

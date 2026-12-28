@@ -3,17 +3,19 @@ import Base from "../layouts/Base.astro";
 import { site, papers } from "../config/site";
 import { skills } from "../config/projects";
 ---
-<Base title="CV" description="CV of Hugh (Hooman) Tavakolizadeh: analytical chemist and Raman spectroscopist looking for field application scientist, technical sales and service engineer roles.">
+<Base title="CV" description="CV of Hugh (Hooman) Tavakolizadeh: analytical chemist who builds instruments, lab automation and scientific software, looking for field application, technical sales, service, lab automation and scientific software roles.">
   <section class="cv">
     <div class="wrap cv-wrap">
       <header class="cv-head">
         <div>
           <p class="eyebrow">Curriculum vitae</p>
           <h1>Hugh Tavakolizadeh</h1>
+          <p class="cv-role">Analytical chemist · Lab automation and scientific software</p>
           <p class="muted cv-sub">{site.legalName} · {site.location}</p>
           <p class="cv-links">
             <a href="https://hughrespect.com">hughrespect.com</a> ·
             <a href={site.links.linkedin} rel="noopener">linkedin.com/in/hoomantz</a> ·
+            <a href={site.links.github} rel="noopener">github.com/Hooman-tz</a> ·
             <a href={site.links.scholar} rel="noopener">Google Scholar</a>
             {site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}
           </p>
@@ -24,56 +26,63 @@ import { skills } from "../config/projects";
       <div class="cv-block">
         <h2>Profile</h2>
         <p>
-          Analytical chemist and PhD candidate at UBC who builds, runs and troubleshoots Raman instruments and the software around them. I work across the whole chain: optics, measurement, preprocessing, machine learning and explaining the result to the person who asked. I'm looking for a <strong>field application scientist</strong>, <strong>technical sales</strong> or <strong>service engineer</strong> role with a spectroscopy or analytical instrument company.
+          Analytical chemist, software developer and PhD candidate at UBC. I build Raman instruments and write the code that runs them: device control, automated scanning, data pipelines, machine learning and the web apps people use to see the results. I'm looking for a <strong>field application scientist</strong>, <strong>technical sales</strong>, <strong>service engineer</strong>, <strong>lab automation</strong> or <strong>scientific software</strong> role, ideally in spectroscopy or analytical instruments, where knowing both the chemistry and the code helps.
         </p>
       </div>
 
       <div class="cv-block">
-        <h2>Education</h2>
+        <h2>Automation and software</h2>
         <ul class="rows">
           <li>
-            <span class="when">2021 – present</span>
+            <span class="when">Instrument control</span>
             <div>
-              <strong>PhD, Chemistry</strong> (physical analytical), University of British Columbia
-              <p>Prof. Edward Grant's Raman spectroscopy group. Fluorescence-free Raman (SERDS), hyperspectral Raman imaging, optical instrumentation and machine learning on spectra.</p>
+              <strong>SERDS Raman control software</strong>, Grant Lab
+              <p>Python and JavaScript web app that runs the lab's two-laser Raman instrument: lasers, spectrometer, motion stage and camera. It automates grid and well-plate scans, autofocus, exposure and laser power balancing, and processes spectra live during a scan. A supervisor restarts it after a crash or hang, and tests run on every push.</p>
             </div>
           </li>
           <li>
-            <span class="when">2016 – 2021</span>
+            <span class="when">Full stack</span>
             <div>
-              <strong>B.Sc., Chemistry</strong>, Sharif University of Technology
-              <p>Thesis on serum spectra and cancer biomarkers, using chemometrics.</p>
+              <strong>Spectra Insight</strong>, <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>
+              <p>Open platform for spectral data, built with FastAPI, PostgreSQL and Next.js. It reads instrument files from several vendors, records every processing step, matches unknowns against a reference library and publishes with accession numbers.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Desktop app</span>
+            <div>
+              <strong>PulpBrain</strong>, UBC and Canfor, <a href="https://github.com/Hooman-tz/PulpBrain" rel="noopener">source code</a>
+              <p>Co-developed Python application that imports Raman spectra, stores them in MySQL beside fiber measurements, and predicts paper properties such as tensile index with XGBoost models.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">In development</span>
+            <div>
+              <strong>Time-gated Raman software</strong>, Grant Lab
+              <p>Control, acquisition and analysis software in Python for a pulsed-laser Raman system with a single-photon detector. A simulated detector lets it be developed and tested without the hardware.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Edge device</span>
+            <div>
+              <strong>Raspberry Pi collector</strong>, Grant Lab
+              <p>Acquisition-only build of the SERDS software that runs scans from a Raspberry Pi at the instrument, so a long scan no longer ties up a laptop.</p>
             </div>
           </li>
         </ul>
       </div>
 
       <div class="cv-block">
-        <h2>Projects</h2>
+        <h2>Spectroscopy and instrumentation</h2>
         <ul class="rows">
           <li>
-            <span class="when">Product</span>
+            <span class="when">Raman</span>
             <div>
-              <strong>Spectra Insight</strong>, <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>
-              <p>Open commons for spectral data: upload instrument files, process them with every step recorded, match unknowns against an open reference library, and publish with accession numbers.</p>
+              <strong>SERDS and hyperspectral imaging</strong>, <a href={site.links.serds} rel="noopener">serds.ca</a>
+              <p>Fluorescence-free Raman on samples such as soil, milk, wood pulp, red wine and plastics, from measurement through chemometrics to a chemical map. I also built serds.ca, the lab's public site for the technique.</p>
             </div>
           </li>
           <li>
-            <span class="when">Lab platform</span>
-            <div>
-              <strong>serds.ca</strong>, Grant Lab
-              <p>The lab's public home for SERDS Raman, hyperspectral imaging and chemometrics, with live comparisons, a chemical-map demo and a spectrum library.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Industry</span>
-            <div>
-              <strong>PulpBrain</strong>
-              <p>Non-destructive assessment of pulp fiber structure and chemistry from Raman spectra with machine learning.</p>
-            </div>
-          </li>
-          <li>
-            <span class="when">Instrument</span>
+            <span class="when">Microscopy</span>
             <div>
               <strong>EPD-iSCAT</strong>
               <p>Label-free, real-time imaging of single nanoparticles pulled onto the imaging surface by an electric field.</p>
@@ -99,6 +108,26 @@ import { skills } from "../config/projects";
             </div>
           ))}
         </div>
+      </div>
+
+      <div class="cv-block">
+        <h2>Education</h2>
+        <ul class="rows">
+          <li>
+            <span class="when">2021 – present</span>
+            <div>
+              <strong>PhD, Chemistry</strong> (physical analytical), University of British Columbia
+              <p>Prof. Edward Grant's Raman spectroscopy group. Fluorescence-free Raman (SERDS), hyperspectral Raman imaging, optical instrumentation and machine learning on spectra.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2016 – 2021</span>
+            <div>
+              <strong>B.Sc., Chemistry</strong>, Sharif University of Technology
+              <p>Thesis on serum spectra and cancer biomarkers, using chemometrics.</p>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <div class="cv-block">
