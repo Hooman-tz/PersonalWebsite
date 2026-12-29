@@ -4,8 +4,10 @@
 // grating equation for 2400 lines/mm at 45 degrees, and wavelengths computed from
 // Raman shift. The spectrum is drawn pixel by pixel under the detector that records it. Polystyrene and acetaminophen use the ASTM E1840 peak positions and
 // relative intensities (tabulated at chem.ualberta.ca/~mccreery/ramanmaterials.html).
-// Wood pulp and milk use approximate positions of their main bands, with intensities
-// chosen by eye. The noise is simulated and averages down as scans add up.
+// Wood pulp uses the band positions for pulp cellulose nanofibrils in table 18.1 of Agarwal
+// (research.fs.usda.gov/treesearch/54403), with heights set from its very strong to weak ratings.
+// Milk uses main fat, protein and lactose band positions from the literature, with
+// heights chosen by eye. The noise is simulated and averages down as scans add up.
 import { CREAM, fit, loop, rgb, still } from "./light";
 
 const root = document.querySelector<HTMLElement>("[data-raman]");
@@ -24,14 +26,14 @@ function start(root: HTMLElement) {
   const picks = [...bench.querySelectorAll<HTMLElement>(".picks button")];
   const hint = bench.querySelector<HTMLElement>("[data-hint]")!;
   const header = document.querySelector<HTMLElement>(".site-header");
-  if (still.matches) hint.textContent = "Pick a project, or point at the optics to try them.";
+  if (still.matches) hint.textContent = "Pick a project, or point at the optics to try them. Illustration at 532 nm.";
   const resting = hint.textContent!;
 
   const SAMPLES: Sample[] = [
     { name: "Polystyrene", tint: "#dfe6ee", glow: 0.02, peaks: [[620.9, 16], [795.8, 10], [1001.4, 100], [1031.8, 27], [1155.3, 13], [1450.5, 8], [1583.1, 12], [1602.3, 28], [2852.4, 9], [2904.5, 13], [3054.3, 32]] },
     { name: "Acetaminophen", tint: "#ffffff", glow: 0.04, peaks: [[213.3, 17], [329.2, 11], [390.9, 25], [465.1, 11], [504, 11], [651.6, 33], [710.8, 17], [797.2, 45], [834.5, 14], [857.9, 82], [968.7, 12], [1105.5, 7], [1168.5, 70], [1236.8, 75], [1278.5, 42], [1323.9, 100], [1371.5, 38], [1515.1, 9], [1561.5, 37], [1648.4, 73], [2931.1, 29], [3064.6, 26], [3102.4, 20], [3326.6, 7]] },
-    { name: "Wood pulp", tint: "#d9c39a", glow: 0.3, peaks: [[380, 38], [437, 16], [458, 14], [520, 12], [897, 14], [1096, 100], [1121, 82], [1152, 30], [1338, 32], [1379, 46], [1470, 20], [2896, 95]] },
-    { name: "Milk", tint: "#fbf6e4", glow: 1.7, peaks: [[1003, 22], [1065, 26], [1083, 28], [1125, 30], [1303, 42], [1443, 70], [1655, 46], [1747, 18], [2850, 100], [2895, 86]] },
+    { name: "Wood pulp", tint: "#d9c39a", glow: 0.3, peaks: [[352, 10], [380, 60], [436, 32], [460, 30], [520, 18], [898, 40], [997, 14], [1095, 100], [1120, 70], [1148, 24], [1294, 10], [1340, 24], [1379, 60], [1467, 40], [2894, 100]] },
+    { name: "Milk", tint: "#fbf6e4", glow: 1.7, peaks: [[1005, 22], [1065, 26], [1085, 28], [1125, 30], [1301, 42], [1440, 70], [1655, 46], [1745, 18], [2850, 100], [2885, 86]] },
   ];
 
   const LASER = 532, LOW = 200, HIGH = 3400, N = 420;
@@ -354,11 +356,13 @@ function start(root: HTMLElement) {
       path([[tx, y + ph], [tx, y + ph + 5]]); ctx.stroke();
       ctx.fillText(String(shift), tx, y + ph + 18);
     }
-    if (small) return;
+    // Phones have no caption, so the note goes in the gap between the two arms.
+    if (small) return ctx.fillText("Simulated", ox + scale * 840, oy + scale * 200);
+    ctx.textAlign = "left";
     ctx.textAlign = "right";
     ctx.fillText("Raman shift (cm\u207b\u00b9)", x + pw, y + ph + (pw < 330 ? 58 : 40));
     ctx.textAlign = "left";
-    ctx.fillText(`${SAMPLES[current].name}, ${Math.min(scans, 90)} scans averaged`, x, y + ph + 40);
+    ctx.fillText(`${SAMPLES[current].name}, simulated, ${Math.min(scans, 90)} exposures`, x, y + ph + 40);
   };
 
   const draw = () => {
@@ -387,7 +391,7 @@ function start(root: HTMLElement) {
     goal.gap = next === "slit" ? 22 : 4;
     if (next !== part) {
       part = next;
-      hint.textContent = { objective: "Out of focus, so less light gets through the slit.", filter: "Edge filter out: the laser line floods the detector.", slit: "Slit open: more light, but broader peaks." }[next] ?? resting;
+      hint.textContent = { objective: "Out of focus, so less light gets through the slit.", filter: "Edge filter out: Rayleigh-scattered laser light floods the detector.", slit: "Wider slit: more light, but lower spectral resolution." }[next] ?? resting;
       canvas.style.cursor = next ? "pointer" : "";
     }
     queue();

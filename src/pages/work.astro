@@ -7,9 +7,9 @@ import Projects from "../components/Projects.astro";
 
 const research = [
   {
-    name: "Fluorescence-free Raman",
+    name: "Raman spectra from fluorescent samples",
     summary:
-      "Where fluorescence swamps ordinary Raman, the Grant Lab's SERDS instrument recovers the spectrum, and chemometrics and machine learning pull out the chemistry. I work on the instruments, the data and the models, for samples such as soil, milk, wood pulp, red wine and plastics.",
+      "Fluorescence can bury a Raman spectrum. Shifted-excitation Raman difference spectroscopy (SERDS) recovers the bands, and chemometrics and machine learning turn them into chemical information. I work on the instruments, the data and the models in the Grant Lab, whose samples include soil, milk, wood pulp, red wine and plastics.",
     image: "/images/serds-principle.webp",
     size: [1200, 998],
     fill: false,
@@ -19,7 +19,7 @@ const research = [
   {
     name: "Weighing single nanoparticles",
     summary:
-      "EPD-iSCAT watches single nanoparticles in real time without labels. An electric field pulls charged particles onto the imaging surface, so their mass can be measured one by one (ACS Nano, 2024).",
+      "Electrophoretic deposition iSCAT (EPD-iSCAT) images single nanoparticles without labels. About +1 V on a conductive coverslip draws charged particles into focus. Each one's interferometric signal scales with its volume, which gives its mass after calibration (ACS Nano, 2024).",
     image: "/images/ratiometric-image.webp",
     size: [995, 1000],
     fill: true,
@@ -32,7 +32,7 @@ const research = [
 const methods = [
   {
     name: "SERDS reconstruction",
-    body: "The difference signal (a peak beside a trough) is turned back into an ordinary Raman spectrum by integration or curve fitting.",
+    body: "In a SERDS difference spectrum, each Raman band appears as a positive and negative pair. Integration or curve fitting turns those pairs back into a conventional spectrum.",
   },
   {
     name: "Hyperspectral Raman imaging",
@@ -40,15 +40,15 @@ const methods = [
   },
   {
     name: "Unmixing and MCR",
-    body: "Multivariate curve resolution and spectral unmixing separate a map into its components, which are then matched to reference libraries.",
+    body: "Multivariate curve resolution (MCR) estimates the spectrum of each component in a map and how much it contributes at every point. The spectra are then matched to reference libraries.",
   },
   {
     name: "Machine learning on spectra",
-    body: "Regression and classification on preprocessed spectra: quantifying soil carbon, flagging milk adulterants, scoring pulp quality.",
+    body: "Regression and classification on preprocessed spectra, such as quantifying milk adulterants and predicting paper properties.",
   },
   {
     name: "Preprocessing",
-    body: "Baseline and fluorescence removal (including asymmetric least squares), despiking and normalisation, recorded so results can be traced.",
+    body: "Baseline correction (including asymmetric least squares), cosmic-ray removal, smoothing and normalization, recorded so results can be traced.",
   },
   {
     name: "Clustering",
@@ -76,7 +76,7 @@ const labPapers = [
   <header class="page-head">
     <div class="wrap">
       <h1>Work</h1>
-      <p class="page-lead">Products I've built, research I do, and the methods behind them. Most of it started with a sample someone couldn't measure well.</p>
+      <p class="page-lead">Software I've built, research I do, and the methods behind both.</p>
     </div>
   </header>
 

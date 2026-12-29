@@ -5,8 +5,8 @@ export const summary =
   "Analytical chemist and software developer finishing a PhD at UBC (expected 2027), with five years of hands-on Raman spectroscopy, optical instrumentation and machine learning on spectra. I've taken methods from the bench to an industry partner, written the software that runs the instruments and processes the data, and explained the results to non-specialists. Looking for a field application scientist, technical sales, service engineer, lab automation or scientific software role, ideally in spectroscopy or analytical instruments.";
 
 export const highlights = [
-  "Second author of an Analytical Chemistry paper with Canfor Pulp Innovation: Raman + fiber-metric models that predict paper strength.",
-  "Co-author on SERDS and Raman + ML work for milk adulterant detection (Food Control, 2026).",
+  "Second author of an Analytical Chemistry paper with Canfor Pulp Innovation: Raman and fiber-metric models that predict 20 paper properties.",
+  "Co-author on detecting milk adulterants with Raman and machine learning (Food Control, 2026), and on a follow-up SERDS preprint.",
   "Co-developed EPD-iSCAT, a label-free single-particle mass photometry method (ACS Nano, 2024).",
   "Built and run Spectra Insight, an open platform for spectral data, and serds.ca for the Grant Lab.",
 ];
@@ -103,7 +103,7 @@ export const publications: Paper[] = [
     year: 2026,
     doi: "10.1016/j.foodcont.2025.111737",
     summary:
-      "Finds and measures melamine, urea and ammonium sulfate in lab-spiked milk from its Raman spectrum. The best regression model measured each one to within about 30 ppm (RMSE).",
+      "Detects and quantifies melamine, urea and ammonium sulfate in laboratory-spiked milk from Raman spectra. The best model, support vector regression, had errors (RMSE) of 27 to 30 ppm.",
   },
   {
     title: "Fusing Raman Spectra with Fiber Metrics in Machine Learning Models That Predict the Physical–Mechanical Properties of Paper",
@@ -112,7 +112,7 @@ export const publications: Paper[] = [
     year: 2025,
     doi: "10.1021/acs.analchem.5c01768",
     summary:
-      "Combines Raman spectra with online fiber measurements from more than 500 production pulp samples to predict 20 paper properties. For many of them, the error is comparable to the wet-lab test.",
+      "Combines Raman spectra with online fiber measurements from more than 500 production pulp samples to predict 20 paper properties. For many of them, the best models' errors are comparable to those of wet-lab tests.",
   },
   {
     title: "Electrophoretic Deposition Interferometric Scattering Mass Photometry",
@@ -121,7 +121,7 @@ export const publications: Paper[] = [
     year: 2024,
     doi: "10.1021/acsnano.3c09221",
     summary:
-      "Puts about +1 V on a conductive coverslip to pull charged nanoparticles into the microscope's focal plane. Deposition stops when the voltage is removed, so the user decides when to measure.",
+      "Applies about +1 V to a conductive coverslip to draw charged nanoparticles from solution into the microscope's focal plane. Deposition stops when the voltage is removed, so the user decides when to measure.",
   },
   {
     title: "Untargeted metabolomics based on nuclear magnetic resonance spectroscopy and multivariate classification techniques for identifying metabolites associated with breast cancer patients",
@@ -130,7 +130,7 @@ export const publications: Paper[] = [
     year: 2022,
     doi: "10.1016/j.chemolab.2022.104519",
     summary:
-      "Uses proton NMR and multivariate classification to separate breast cancer patients from healthy controls, and picks out 13 metabolites behind the difference, including lactic acid, cysteine and glucose.",
+      "Uses proton NMR and multivariate classification to distinguish breast cancer patients from healthy controls, and identifies 13 metabolites that drive the separation, including lactic acid, cysteine and glucose.",
   },
 ];
 

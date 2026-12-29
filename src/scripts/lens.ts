@@ -32,9 +32,9 @@ function start(root: HTMLElement) {
   interface Element { at: number; power: number; size: number }
   interface Lens { about: string; colour: (nm: number) => number; edge: number; elements: Element[] }
   const LENSES: Record<string, Lens> = {
-    single: { about: "One piece of glass. Blue focuses before red, and the edge rays fall short.", colour: (nm) => (550 - nm) * 0.0006, edge: 0.05, elements: [{ at: 0, power: 1, size: 1 }] },
-    doublet: { about: "Two glasses cemented together, so the colours meet again.", colour: (nm) => -(((nm - 550) / 100) ** 2) * 0.004, edge: 0.022, elements: [{ at: 0, power: 1, size: 1 }] },
-    triplet: { about: "Three elements that correct both the colours and the edge rays.", colour: () => 0, edge: 0, elements: [{ at: -0.2, power: 1, size: 1 }, { at: 0, power: -0.75, size: 0.86 }, { at: 0.2, power: 0.95, size: 0.94 }] },
+    single: { about: "Blue focuses before red (chromatic aberration), and edge rays focus short (spherical).", colour: (nm) => (550 - nm) * 0.0006, edge: 0.05, elements: [{ at: 0, power: 1, size: 1 }] },
+    doublet: { about: "Crown and flint glass cemented together, so red and blue share a focus.", colour: (nm) => -(((nm - 550) / 100) ** 2) * 0.004, edge: 0.022, elements: [{ at: 0, power: 1, size: 1 }] },
+    triplet: { about: "A Cooke triplet: a negative element between two positive ones reduces both errors.", colour: () => 0, edge: 0, elements: [{ at: -0.2, power: 1, size: 1 }, { at: 0, power: -0.75, size: 0.86 }, { at: 0.2, power: 0.95, size: 0.94 }] },
   };
   let type = "single";
 
