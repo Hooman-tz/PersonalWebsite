@@ -75,6 +75,7 @@ function start(root: HTMLElement) {
   let plot = { x: 0, y: 0, w: 0, h: 0 };
 
   // Visitor state. "part" is the optic being touched, "pick" the sample wanted.
+  const ease = (t: number) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
   let scrolled = 0, current = 0, part = "", near = false;
   const goal = { stage: 0, defocus: 0, filter: 0, gap: 4 };
   const now = { ...goal };
@@ -121,22 +122,30 @@ function start(root: HTMLElement) {
   };
 
   // ---- Spectrum ----
+  // How much of the light comes from each sample. Between two, one fades into the next.
+  const lit = () => {
+    const i = Math.min(SAMPLES.length - 1, Math.floor(now.stage)), t = ease((now.stage - i - 0.3) / 0.4);
+    return t > 0 && i + 1 < SAMPLES.length ? [{ i, share: 1 - t }, { i: i + 1, share: t }] : [{ i, share: 1 }];
+  };
   const truth = (shift: number, s: Sample, width: number) => {
     let sum = 0;
     for (const [p, a] of s.peaks) { const d = (shift - p) / width; if (Math.abs(d) < 30) sum += a / (1 + d * d); }
     return sum / 100;
   };
   const record = (times: number) => {
-    const s = SAMPLES[current];
     const width = 7 + (now.gap - 4) * 2.4;
     const light = throughput() * (1 + (now.gap - 4) * 0.025);
-    const full = 1.12 + s.glow;
+    const clean = new Float32Array(N);
+    for (const { i: k, share } of lit()) {
+      const s = SAMPLES[k];
+      for (let i = 0; i < N; i++) clean[i] += (share * light * (truth(shiftAt(i), s, width) + s.glow * hump(shiftAt(i)))) / (1.12 + s.glow);
+    }
     for (let n = 0; n < times; n++) {
       scans++;
       const share = Math.max(1 / scans, 1 / 90);
       for (let i = 0; i < N; i++) {
         const shift = shiftAt(i);
-        let counts = (light * (truth(shift, s, width) + s.glow * hump(shift))) / full;
+        let counts = clean[i];
         counts += now.filter * (5 * Math.exp(-shift / 230) + 0.22);
         counts += gauss() * (0.03 + 0.17 * Math.sqrt(counts));
         mean[i] += (counts - mean[i]) * share;
@@ -164,7 +173,7 @@ function start(root: HTMLElement) {
   };
 
   const optics = () => {
-    const s = SAMPLES[current], mix = blend[current];
+    const lights = lit(), mix = [0, 1, 2].map((k) => lights.reduce((sum, { i, share }) => sum + blend[i][k] * share, 0));
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
@@ -246,8 +255,11 @@ function start(root: HTMLElement) {
         ctx.fillStyle = css(c, Math.min(1, alpha * 2.6));
         ctx.fillRect(p.end - wide / 2, CCD, wide, 9);
       };
-      s.peaks.forEach(([p, height]) => band(nm(p), (height / 100) * 0.5 * strength));
-      const glow = Math.min(0.05, s.glow * 0.035);
+      let glow = 0;
+      for (const { i, share } of lights) {
+        SAMPLES[i].peaks.forEach(([p, height]) => band(nm(p), (height / 100) * 0.5 * strength * share));
+        glow += Math.min(0.05, SAMPLES[i].glow * 0.035) * share;
+      }
       for (let shift = LOW; shift <= HIGH; shift += 80) band(nm(shift), glow * hump(shift) * strength);
       if (out) band(LASER, 0.85);
     }
@@ -330,9 +342,9 @@ function start(root: HTMLElement) {
     ctx.fill();
     ctx.lineWidth = 1.2;
     const light = Math.min(1, throughput() * 1.4);
-    SAMPLES[current].peaks.forEach(([p, height]) => {
+    for (const { i, share } of lit()) SAMPLES[i].peaks.forEach(([p, height]) => {
       const u = across(p);
-      ctx.strokeStyle = css(rgb(nm(p)), 0.1 + 0.6 * light * (height / 100));
+      ctx.strokeStyle = css(rgb(nm(p)), share * (0.1 + 0.6 * light * (height / 100)));
       path([[pixel(u), from], [x + u * pw, y]]);
       ctx.stroke();
     });
@@ -358,20 +370,27 @@ function start(root: HTMLElement) {
     }
     // Phones have no caption, so the note goes in the gap between the two arms.
     if (small) return ctx.fillText("Simulated", ox + scale * 840, oy + scale * 200);
-    ctx.textAlign = "left";
     ctx.textAlign = "right";
     ctx.fillText("Raman shift (cm\u207b\u00b9)", x + pw, y + ph + (pw < 330 ? 58 : 40));
     ctx.textAlign = "left";
     ctx.fillText(`${SAMPLES[current].name}, simulated, ${Math.min(scans, 90)} exposures`, x, y + ph + 40);
   };
 
-  const draw = () => {
-    const k = still.matches ? 1 : 0.14;
-    (Object.keys(goal) as (keyof typeof goal)[]).forEach((key) => { now[key] += (goal[key] - now[key]) * k; });
-    // Start a fresh recording once the stage has brought a new sample into the beam.
+  // Easing runs on elapsed time, so it feels the same on 60 and 120 Hz screens. The
+  // stage follows the scroll closely; the optics settle more slowly.
+  let last = 0, owed = 0;
+  const draw = (time = last) => {
+    const dt = Math.min(50, Math.max(0, time - last));
+    last = time;
+    (Object.keys(goal) as (keyof typeof goal)[]).forEach((key) => {
+      now[key] += (goal[key] - now[key]) * (still.matches ? 1 : 1 - Math.exp(-dt / (key === "stage" ? 60 : 110)));
+    });
+    // The recording starts over whenever a different mix of light arrives.
+    if (Math.abs(now.stage - Math.round(now.stage)) > 0.3) scans = Math.min(scans, 5);
     const wanted = Math.round(now.stage);
-    if (wanted !== current) { current = wanted; scans = 0; mark(); }
-    if (still.matches) { scans = 0; mean.fill(0); record(60); } else record(1);
+    if (wanted !== current) { current = wanted; scans = Math.min(scans, 5); mark(); }
+    owed += dt;
+    if (still.matches) { scans = 0; mean.fill(0); record(60); } else if (owed > 15 || !scans) { owed = 0; record(1); }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -411,15 +430,19 @@ function start(root: HTMLElement) {
   // Where the scene sticks. On phones the name and buttons scroll away first.
   let intro = 0;
   const rest = () => (header?.offsetHeight ?? 0) - intro;
+  // The scroll runs from just before the first sample to just after the last.
+  const EDGE = 0.15, SPAN = SAMPLES.length - 1 + EDGE * 2;
   picks.forEach((pick, i) => pick.addEventListener("click", () => {
     // Scrolling drives the stage, so picking a project scrolls to its part of the page.
-    if (travel() > 10) scrollBy({ top: root.getBoundingClientRect().top - rest() + (travel() * (i + 0.5)) / SAMPLES.length });
+    if (travel() > 10) scrollBy({ top: root.getBoundingClientRect().top - rest() + (travel() * (i + EDGE)) / SPAN });
     else { scrolled = i; choose(); }
   }));
   const onScroll = () => {
     if (travel() <= 10) return choose();
     const p = (rest() - root.getBoundingClientRect().top) / travel();
-    scrolled = Math.max(0, Math.min(SAMPLES.length - 1, Math.floor(p * SAMPLES.length)));
+    const t = Math.max(0, Math.min(SAMPLES.length - 1, p * SPAN - EDGE)), i = Math.floor(t);
+    // The stage moves with the scroll and slows down as each sample reaches the beam.
+    scrolled = still.matches ? Math.round(t) : i + ease((t - i - 0.12) / 0.76);
     choose();
   };
   addEventListener("scroll", onScroll, { passive: true });

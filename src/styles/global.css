@@ -94,7 +94,7 @@ section { padding: clamp(4rem, 9vw, 8rem) 0; }
 
 /* Landing scenes. The Raman one is pinned while scrolling steps through its samples. */
 .beam-pin { display: flex; flex-direction: column; height: calc(100svh - var(--beam-top, 64px) + var(--intro, 0px)); min-height: 560px; overflow: hidden; touch-action: pan-y; }
-.beam--raman { height: 280vh; }
+.beam--raman { height: 250vh; }
 .beam--raman .beam-pin { position: sticky; top: calc(var(--beam-top, 64px) - var(--intro, 0px)); }
 .beam-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 3rem; padding-top: clamp(1rem, 3.5vh, 2.25rem); }
 .beam-line { font-family: var(--font); font-stretch: normal; font-weight: 500; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.3; letter-spacing: -0.01em; }
@@ -113,10 +113,10 @@ section { padding: clamp(4rem, 9vw, 8rem) 0; }
 .facts li { padding: 0.32rem 0 0.32rem 0.9rem; border-left: 3px solid var(--accent); }
 /* Every topic shares one spot, so the text swaps in place. */
 .is-live .topics { display: grid; }
-.is-live .topics > li { grid-area: 1 / 1; visibility: hidden; }
-.is-live .topics > .is-on { visibility: visible; }
+.is-live .topics > li { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.12s, visibility 0s 0.12s; }
+.is-live .topics > .is-on { visibility: visible; opacity: 1; transition: opacity 0.24s 0.1s, visibility 0s 0.1s; }
 .picks { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; margin-bottom: 1.6rem; }
-.picks button { font: inherit; font-size: 1rem; padding: 0.35rem 0; border: 0; border-bottom: 3px solid transparent; background: none; color: #d3dcbc; cursor: pointer; }
+.picks button { transition: color 0.2s, border-color 0.2s; font: inherit; font-size: 1rem; padding: 0.35rem 0; border: 0; border-bottom: 3px solid transparent; background: none; color: #d3dcbc; cursor: pointer; }
 .picks button:hover { color: var(--cream); }
 .picks .is-on { color: var(--cream); border-bottom-color: var(--accent); }
 
