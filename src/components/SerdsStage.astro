@@ -1,20 +1,24 @@
 ---
+// Off the home page since December 2026, kept for later. To bring it back, import it in
+// pages/index.astro and add <SerdsStage />.
 // SERDS, scroll-driven: laser 1 fades down as laser 2 fades up. The fluorescence
 // stays put, the Raman peaks move with the laser, and the difference cancels the glow.
 // The spectra are simulated to show the idea; they are not measurements.
-import { site } from "../config/site";
 ---
 <div class="serds" data-serds>
   <div class="serds-pin">
     <div class="wrap">
-      <p class="eyebrow">The technique I know best</p>
       <h2>Shift the laser, cancel the glow</h2>
-      <p class="serds-copy">Fluorescence swamps the Raman peaks. Move the laser by about one linewidth: the peaks move with it, the glow stays put, and subtracting the two spectra removes it. That difference signal is the line in my logo.</p>
-      <label class="serds-slider">Laser 1 <output data-l1>100%</output> · Laser 2 <output data-l2>0%</output>
-        <input type="range" min="0" max="100" value="0" aria-label="Share of power on laser 2" />
-      </label>
+      <div class="serds-head">
+        <p class="serds-copy">Many real samples glow under a laser, and the glow buries the Raman peaks. Nudge the laser and the peaks move while the glow stays put, so subtracting the two spectra leaves only the chemistry. This is SERDS, the method our lab's instrument runs and the line in my logo.</p>
+        <div class="serds-lasers">
+          <p class="laser"><span>Laser 1</span><i data-m1></i><output data-l1>100%</output></p>
+          <p class="laser laser--2"><span>Laser 2</span><i data-m2></i><output data-l2>0%</output></p>
+          <input type="range" min="0" max="100" value="0" aria-label="Share of power on laser 2" />
+        </div>
+      </div>
       <canvas role="img" aria-label="Simulated spectra. As power moves from laser 1 to laser 2, the peaks shift slightly on a fixed fluorescence background, and their difference shows the peaks without the background."></canvas>
-      <p class="serds-foot">Scroll to hand over from laser 1 to laser 2. Simulated spectra. <a href="/writing/why-raman-needs-help/">Read the explainer →</a> · <a href={site.links.serds} rel="noopener">serds.ca</a></p>
+      <p class="serds-foot">Scroll or drag to hand over from laser 1 to laser 2. These spectra are simulated. <a href="/writing/why-raman-needs-help/">Read how it works</a></p>
     </div>
   </div>
 </div>
@@ -26,15 +30,15 @@ import { site } from "../config/site";
     const canvas = root.querySelector("canvas")!;
     const ctx = canvas.getContext("2d")!;
     const slider = root.querySelector("input")!;
-    const L1 = "#1c2114", L2 = "#5c7c00", INK = "#1c2114";
+    const L1 = "#1c2114", L2 = "#5c7c00", GLOW = "#bccb93", INK = "#1c2114";
     let mix = 0, w = 0, h = 0;
 
     const PEAKS = [[0.2, 0.55], [0.38, 1], [0.47, 0.4], [0.68, 0.75], [0.83, 0.35]];
     const SHIFT = 0.022;
     const raman = (x: number) => PEAKS.reduce((sum, [c, a]) => sum + a / (1 + ((x - c) / 0.012) ** 2), 0);
-    const glow = (x: number) => 2.2 * Math.exp(-(((x - 0.45) / 0.42) ** 2)) + 0.6;
-    const first = (x: number) => glow(x) + 0.55 * raman(x);
-    const second = (x: number) => glow(x) + 0.55 * raman(x - SHIFT);
+    const glow = (x: number) => 1.5 * Math.exp(-(((x - 0.45) / 0.42) ** 2)) + 0.6;
+    const first = (x: number) => glow(x) + 0.95 * raman(x);
+    const second = (x: number) => glow(x) + 0.95 * raman(x - SHIFT);
 
     const trace = (fn: (x: number) => number, y0: number, scale: number, colour: string, width: number, alpha: number) => {
       ctx.globalAlpha = alpha;
@@ -52,37 +56,34 @@ import { site } from "../config/site";
 
     const label = (text: string, x: number, y: number, colour: string) => {
       ctx.fillStyle = colour;
-      ctx.font = "12px ui-monospace, monospace";
+      ctx.font = '500 15px "Instrument Sans Variable", system-ui, sans-serif';
       ctx.fillText(text, x, y);
     };
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      // Laser power bars.
-      const bar = Math.min(220, w - 90);
-      [[1 - mix, L1, "Laser 1"], [mix, L2, "Laser 2"]].forEach(([p, colour, name], i) => {
-        const y = 6 + i * 18;
-        label(name as string, 0, y + 9, colour as string);
-        ctx.fillStyle = "#d5dcc6";
-        ctx.fillRect(70, y, bar, 10);
-        ctx.fillStyle = colour as string;
-        ctx.fillRect(70, y, bar * (p as number), 10);
-      });
-
       // Recorded spectrum: the sum of what each laser excites.
-      const top = 48, base = top + (h - top) * 0.62;
+      const top = 0, base = top + (h - top) * 0.62;
       const scale = (base - top - 18) / 3.4;
+      // The glow is the filled hump; it never moves.
+      ctx.fillStyle = GLOW;
+      ctx.beginPath();
+      ctx.moveTo(0, base);
+      for (let px = 0; px <= w; px++) ctx.lineTo(px, base - glow(px / w) * scale);
+      ctx.lineTo(w, base);
+      ctx.fill();
       trace(first, base, scale, L1, 1, 0.35);
       if (mix > 0) trace(second, base, scale, L2, 1, 0.35 * mix);
-      trace((x) => (1 - mix) * first(x) + mix * second(x), base, scale, INK, 2, 1);
-      label("recorded spectrum", 0, top + 10, INK);
+      trace((x) => (1 - mix) * first(x) + mix * second(x), base, scale, INK, 2.5, 1);
+      label("Recorded spectrum", 0, top + 14, INK);
+      label("Glow", w * 0.45 - 16, base - 14, INK);
 
       // Difference of the two records. It grows as the second one comes in.
       const zero = base + (h - base) * 0.6;
-      const gain = ((h - base) * 0.36) / 0.55;
+      const gain = ((h - base) * 0.36) / 0.95;
       trace(() => 0, zero, 1, INK, 1, 0.2);
-      trace((x) => mix * (first(x) - second(x)), zero, gain, "#5c7c00", 2.5, 1);
-      label("laser 1 − laser 2: glow cancelled", 0, base + 20, L1);
+      trace((x) => mix * (first(x) - second(x)), zero, gain, L2, 3.5, 1);
+      label("Laser 1 minus laser 2", 0, base + 24, INK);
     };
 
     const set = (value: number) => {
@@ -91,6 +92,8 @@ import { site } from "../config/site";
       slider.value = String(pct);
       root.querySelector("[data-l1]")!.textContent = `${100 - pct}%`;
       root.querySelector("[data-l2]")!.textContent = `${pct}%`;
+      root.querySelector<HTMLElement>("[data-m1]")!.style.setProperty("--p", String(1 - mix));
+      root.querySelector<HTMLElement>("[data-m2]")!.style.setProperty("--p", String(mix));
       draw();
     };
 

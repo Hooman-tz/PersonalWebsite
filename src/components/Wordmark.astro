@@ -1,10 +1,6 @@
 ---
-// "hugh re·spect" spelled out: the lit letters in "reworks spectroscopy" are the brand.
-interface Props {
-  stacked?: boolean;
-}
-const { stacked = false } = Astro.props;
+// "hugh re·spect" spelled out: the brighter letters are the brand.
 ---
-<span class:list={["wm", { "wm--stacked": stacked }]}>
-  <span class="wm-hugh">hugh</span> <span class="wm-word"><b>re</b><span class="wm-dim">works</span></span> <span class="wm-word"><b>spect</b><span class="wm-dim">roscopy</span></span>
+<span class="wm">
+  <span class="wm-hugh">hugh</span> <span class="wm-word"><b>re</b><span>works</span></span> <span class="wm-word"><b>spect</b><span>roscopy</span></span>
 </span>

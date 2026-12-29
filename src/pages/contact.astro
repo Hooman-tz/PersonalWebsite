@@ -2,25 +2,24 @@
 import Base from "../layouts/Base.astro";
 import { site } from "../config/site";
 ---
-<Base title="Contact" description="Get in touch with Hugh (Hooman) Tavakolizadeh about field application, technical sales, service, lab automation and scientific software roles, or about Raman and SERDS measurements.">
-  <section>
+<Base talk={false} title="Contact" description="Get in touch with Hugh (Hooman) Tavakolizadeh about field application, technical sales, service, lab automation and scientific software roles, or about Raman and SERDS measurements.">
+  <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
       <h1>Let's talk</h1>
-      <p class="muted" style="font-size:1.15rem;max-width:58ch;">
+      <p class="page-lead">
         I'm looking for a field application, technical sales, service, lab automation or scientific software role, ideally in spectroscopy or analytical instruments. If you're hiring, or you know someone who is, I'd like to hear from you.
       </p>
-      <div class="actions" style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
+      <div class="actions">
         <a class="btn" href={`mailto:${site.email}`}>Email me</a>
         <a class="btn btn--ghost" href={site.links.linkedin} rel="me noopener">Message me on LinkedIn</a>
         <a class="btn btn--ghost" href="/cv/">View my CV</a>
       </div>
     </div>
-  </section>
+  </header>
 
   <section>
-    <div class="wrap grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-      <article class="card">
+    <div class="wrap columns">
+      <article>
         <h3>Good reasons to reach out</h3>
         <ul class="plain">
           <li>A field application scientist, technical sales or service engineer opening</li>
@@ -30,14 +29,14 @@ import { site } from "../config/site";
           <li>Spectra Insight: sharing or processing spectral data</li>
         </ul>
       </article>
-      <article class="card">
+      <article>
         <h3>Where I am</h3>
         <p>
           <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a>, University of British Columbia, {site.location}.
         </p>
         <p>The lab's SERDS work is at <a href={site.links.serds} rel="noopener">serds.ca</a>. My spectral-data platform is at <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>.</p>
       </article>
-      <article class="card">
+      <article>
         <h3>Email and profiles</h3>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
         <p><a href={`mailto:${site.workEmail}`}>{site.workEmail}</a> (UBC)</p>

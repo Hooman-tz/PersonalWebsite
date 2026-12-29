@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site } from "../config/site";
 
 const timeline = [
   {
@@ -31,11 +30,13 @@ const timeline = [
 ];
 ---
 <Base title="About" description="About Hugh (Hooman) Tavakolizadeh: where I come from, where I am, and what I do outside the lab.">
+  <header class="page-head">
+    <div class="wrap"><h1>Hi, I'm Hugh</h1></div>
+  </header>
+
   <section>
     <div class="wrap split">
       <div>
-        <p class="eyebrow">About me</p>
-        <h1>Hi, I'm Hugh.</h1>
         <div class="prose" style="max-width:60ch;">
           <p class="lead" style="font-size:1.2rem;color:var(--ink-soft);">
             I'm a chemist who likes building things, and I live in Vancouver now.
@@ -55,14 +56,13 @@ const timeline = [
         </div>
       </div>
       <figure class="figure" style="margin:0;">
-        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1350" height="900" loading="lazy" />
+        <img class="portrait" src="/images/about-portrait.webp" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1350" height="900" />
       </figure>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <p class="eyebrow">Path</p>
       <h2>How I got here</h2>
       <ol class="rows" style="list-style:none;padding:0;">
         {timeline.map((t) => (
@@ -75,21 +75,6 @@ const timeline = [
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="callout">
-        <h2>Want to know more?</h2>
-        <p>Read my writing, look at the work, or just say hello.</p>
-        <p>
-          <a class="btn" href="/contact/">Say hello</a>
-          &nbsp;<a href="/cv/">View my CV →</a>
-          &nbsp;<a href="/work/">See the work →</a>
-          &nbsp;<a href={site.links.linkedin} rel="noopener">LinkedIn →</a>
-        </p>
-      </div>
     </div>
   </section>
 </Base>

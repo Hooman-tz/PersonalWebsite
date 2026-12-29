@@ -1,135 +1,58 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, papers } from "../config/site";
+import { papers } from "../config/site";
 import Pub from "../components/Pub.astro";
-import { featured } from "../config/projects";
-import BeamStage from "../components/BeamStage.astro";
-import SerdsStage from "../components/SerdsStage.astro";
+import RamanStage from "../components/RamanStage.astro";
+import LensStage from "../components/LensStage.astro";
+import Projects from "../components/Projects.astro";
 ---
 <Base>
-  <BeamStage />
+  <RamanStage />
 
-  <!-- Hero: who, what role, and proof within one screen -->
-  <section class="hero">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">{site.role}</p>
-        <h1>Hugh Tavakolizadeh</h1>
-        <p class="muted aka">Also known as {site.legalName}.</p>
-        <p class="lead">
-          I build, run and fix Raman instruments, and I explain what the spectra are saying. PhD candidate at UBC, with hands-on optics, machine learning on spectra, and the software that ties them together.
-        </p>
-        <div class="seeking" aria-label="Roles I'm looking for">
-          <span class="seeking-label">Looking for</span>
-          <ul class="role-chips">{site.targetRoles.map((r) => <li>{r}</li>)}</ul>
-        </div>
-        <div class="actions">
-          <a class="btn" href="/cv/">View my CV</a>
-          <a class="btn btn--ghost" href="/contact/">Get in touch</a>
-        </div>
-        <p class="proof">
-          PhD candidate, UBC · <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a> · <a href={site.links.serds} rel="noopener">serds.ca</a> · <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a> · <a href={site.links.linkedin} rel="me noopener">LinkedIn</a>
-        </p>
-      </div>
-      <figure class="figure" style="margin:0;">
-        <img class="portrait" src="/images/about-portrait.jpg" alt="Portrait of Hugh sitting on a wooden dock by a lake, with mountains behind" width="1350" height="900" />
-      </figure>
+  <section class="intro">
+    <img class="intro-photo" src="/images/about-portrait.webp" alt="Hugh sitting on a wooden dock by a lake, with mountains behind" width="1350" height="900" loading="lazy" />
+    <div class="intro-text">
+      <h2>I like the whole job, from the laser to the login page</h2>
+      <p>
+        I'm finishing a PhD in Raman spectroscopy at UBC, expected in 2027. Next I want to work as a field application scientist, in technical sales or service, or building lab automation and scientific software.
+      </p>
+      <dl class="terms">
+        <div><dt>Instruments</dt><dd>Aligning Raman, SERDS and iSCAT setups, and finding out why a spectrum looks wrong.</dd></div>
+        <div><dt>Automation</dt><dd>Software that runs lasers, spectrometer, stage and camera through a scan on its own.</dd></div>
+        <div><dt>Data</dt><dd>Models that turn spectra of milk, pulp and soil into numbers people can act on.</dd></div>
+        <div><dt>Explaining</dt><dd>Making all of it clear to people who don't do spectroscopy.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- What I bring to a field role -->
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">What I bring</p>
-      <h2>From the bench to the customer's bench</h2>
-      <div class="grid grid--4">
-        <article class="card">
-          <span class="num">01 · Instruments</span>
-          <h3>Hands on the hardware</h3>
-          <p>Raman, SERDS and iSCAT setups in the Grant Lab: aligning, measuring, and finding out why a spectrum looks wrong.</p>
-        </article>
-        <article class="card">
-          <span class="num">02 · Applications</span>
-          <h3>Real samples, real questions</h3>
-          <p>Milk adulterants, wood pulp, soil, wine and plastics. Each one starts as someone's problem and ends as a method.</p>
-        </article>
-        <article class="card">
-          <span class="num">03 · Data</span>
-          <h3>Models that hold up</h3>
-          <p>Preprocessing, chemometrics and machine learning that turn noisy spectra into numbers a customer can act on.</p>
-        </article>
-        <article class="card">
-          <span class="num">04 · Explaining</span>
-          <h3>Clear to non-specialists</h3>
-          <p>I write explainers and build sites like serds.ca so the people buying an instrument can see what it does.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <LensStage />
 
-  <!-- Featured projects -->
+  {/* Two orders to compare: the Raman setup opens the page, or the lens does with ?first=lens.
+      Runs before the scenes start; the name and buttons move with whichever comes first. */}
+  <script is:inline>
+    if (new URLSearchParams(location.search).get("first") === "lens") {
+      const raman = document.querySelector("[data-raman]"), lens = document.querySelector("[data-lens]");
+      const intro = document.querySelector(".intro");
+      raman.before(lens);
+      intro.after(raman);
+      lens.classList.add("is-first");
+      lens.prepend(raman.querySelector(".beam-top"));
+    }
+  </script>
+
   <section>
     <div class="wrap">
-      <p class="eyebrow">Featured work</p>
       <h2>Things I've built</h2>
-      <div class="grid">
-        {featured.map((p) => (
-          <article class="card feature">
-            <span class="num">{p.kind}</span>
-            <h3>{p.url ? <a href={p.url} rel="noopener">{p.name}</a> : p.name}</h3>
-            <p>{p.summary}</p>
-            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-            {p.url ? <a class="more" href={p.url} rel="noopener">Visit {p.host} →</a> : <a class="more" href="/work/">Read more on Work →</a>}
-          </article>
-        ))}
-      </div>
+      <Projects />
+      <p class="after"><a href="/work/">See all my work</a></p>
     </div>
   </section>
 
-  <!-- The signature technique, scroll-driven -->
-  <SerdsStage />
-
-  <!-- Publications teaser -->
   <section>
     <div class="wrap">
-      <p class="eyebrow">Publications</p>
-      <h2>Peer-reviewed, in Analytical Chemistry, ACS Nano and Food Control</h2>
+      <h2>Published in Analytical Chemistry, ACS Nano and Food Control</h2>
       {papers.slice(0, 3).map((paper) => <Pub paper={paper} compact />)}
-      <p><a class="btn btn--ghost" href="/work/#publications">All {papers.length} papers and preprints →</a></p>
-    </div>
-  </section>
-
-  <!-- Now -->
-  <section>
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Now · updated December 2026</p>
-        <h2>What I'm working on</h2>
-        <ul class="now-list">
-          <li><strong>PhD research</strong> in the Grant Lab: fluorescence-free Raman, hyperspectral imaging and machine learning on spectra.</li>
-          <li><strong>Spectra Insight</strong>: an open home for spectral data at <a href="https://spectra-in.site" rel="noopener">spectra-in.site</a>.</li>
-          <li><strong>A live-data app</strong> for my classic BMW, reading and analyzing its data.</li>
-          <li><strong>The next step</strong>: a field application, technical sales, service, lab automation or scientific software role.</li>
-        </ul>
-      </div>
-      <figure class="figure">
-        <img src="/images/pulp-raman-preprocessed.png" alt="Preprocessed Raman spectra of pulp fibers" width="1600" height="1102" loading="lazy" />
-        <figcaption><strong>From the bench.</strong> Preprocessed Raman spectra from the PulpBrain project.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section>
-    <div class="wrap">
-      <div class="callout">
-        <h2>Hiring for a field, automation or software role?</h2>
-        <p>If your team sells, supports or services spectroscopy instruments, or builds the automation and software around them, I'd like to talk. I'm also happy to compare notes on a hard sample.</p>
-        <p>
-          <a class="btn" href="/contact/">Get in touch</a>
-          &nbsp;<a href={site.links.linkedin} rel="noopener">or connect on LinkedIn →</a>
-        </p>
-      </div>
+      <p class="after"><a href="/work/#publications">See all papers and preprints</a></p>
     </div>
   </section>
 </Base>

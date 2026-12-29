@@ -10,9 +10,10 @@ The build is plain HTML, CSS and a few SVGs, so any web server can host it.
 - `src/config/site.ts`: name, tagline, target roles, emails and links. `src/config/cv.ts`: CV content and my papers.
 - `src/config/projects.ts`: featured projects (Spectra Insight, serds.ca, PulpBrain).
 - `src/pages/index.astro`: the home pitch. `work.astro`: projects, methods, publications. `cv.astro`: printable CV. `about.astro`: bio and timeline.
+- `src/components/RamanStage.astro` and `src/scripts/raman.ts`: the landing microscope, its topics and sample spectra. `LensStage.astro` and `lens.ts`: the results lens. `SerdsStage.astro` is off the page for now; its first comment says how to restore it.
 - `src/content/writing/*.md`: blog posts. Front matter: `title`, `summary`, `date`, `draft`.
 - `src/components/Mark.astro` and `public/logo-hughrespect-mark.svg`: the mark (detector grid + SERDS difference signal). `public/logo-hughrespect.svg`: the stacked lockup.
-- `public/og.png` (1200×630 share card) and `public/apple-touch-icon.png` were rendered from HTML with headless Chrome; re-render them if the name or roles change.
+- `public/og.png` (1200×630 share card) and `public/apple-touch-icon.png` were rendered from HTML with headless Chrome; re-render them if the name, roles or landing change.
 
 ## Run locally
 
@@ -58,3 +59,5 @@ HOST=root@77.216.220.103 SITE_URL=https://hughrespect.com ./deploy/deploy.sh
 - Publisher figures (graphical abstracts, journal figures) are deliberately not used. Their reuse terms differ from the lab's own figures, so link to the paper instead.
 - The portrait had its EXIF metadata removed before being added.
 - After changing the CV, remake `public/Hugh-Tavakolizadeh-CV.pdf` by printing `/cv/` from Chrome.
+- Fonts (Anybody and Instrument Sans) come from npm and are bundled into the build.
+- Project pictures are `public/images/spectra-insight.webp` and `serds-ca.webp`: replace them when those sites change.

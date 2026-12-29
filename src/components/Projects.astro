@@ -1,0 +1,18 @@
+---
+// Featured projects, led by what they look like.
+import { featured } from "../config/projects";
+---
+<div class="projects">
+  {featured.map((p) => (
+    <article class="project">
+      <a class="project-shot" href={p.url} rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src={p.image} alt="" width={p.size[0]} height={p.size[1]} loading="lazy" />
+      </a>
+      <div class="project-text">
+        <h3><a href={p.url} rel="noopener">{p.name}</a></h3>
+        <p>{p.summary}</p>
+        <p class="project-kind">{p.kind}</p>
+      </div>
+    </article>
+  ))}
+</div>

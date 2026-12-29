@@ -1,0 +1,56 @@
+---
+// Landing: an upright backscatter Raman microscope. Each project is a sample on the
+// stage; scrolling or picking one slides it under the laser. Optics: scripts/raman.ts.
+import LandingIntro from "./LandingIntro.astro";
+import { site } from "../config/site";
+// Facts come from config/cv.ts; keep the two in step.
+const topics = [
+  {
+    name: "Automation", title: "A Raman instrument that runs itself", link: "Read about the control software", href: "/cv/#software",
+    text: "Control software for the Grant Lab's two-laser Raman.",
+    facts: ["Scans grids and well plates on its own", "Handles autofocus, exposure and laser power", "Recovers from crashes and hangs"],
+  },
+  {
+    name: "Spectra Insight", title: "An open home for spectral data", link: "Open Spectra Insight", href: "https://spectra-in.site",
+    text: "My own platform, designed, built and run by me.",
+    facts: ["Records every processing step, ready to replay", "Matches unknowns against an open library", "Publishes datasets with accession numbers"],
+  },
+  {
+    name: "PulpBrain", title: "Paper strength, predicted from pulp", link: "See PulpBrain", href: "https://github.com/Hooman-tz/PulpBrain",
+    text: "Models and a desktop app, developed with Canfor.",
+    facts: ["Predicts 20 paper properties", "Trained on more than 500 production samples", "Published in Analytical Chemistry, 2025"],
+  },
+  {
+    name: "Milk", title: "Clear signals from milk that glows", link: "Visit serds.ca", href: site.links.serds,
+    text: "Finding adulterants under heavy fluorescence, with the Grant Lab.",
+    facts: ["Measures three adulterants to about 30 ppm", "Published in Food Control, 2026", "Explained on serds.ca, which I built"],
+  },
+];
+---
+<div class="beam beam--raman" data-raman>
+  <div class="beam-pin">
+    <LandingIntro />
+    <div class="bench">
+      <canvas role="img" aria-label="A Raman microscope: a 532 nanometre laser reflects off a dichroic mirror, down through an objective, onto a sample lying on a flat stage. The scattered light returns up through the dichroic and an edge filter, then through a slit to a grating and a detector. The sample's spectrum is drawn below the detector, in the same order as its pixels."></canvas>
+      <div class="topic-side">
+        <div class="picks" role="group" aria-label="Choose a project">
+          {topics.map((t) => <button type="button">{t.name}</button>)}
+        </div>
+        <ul class="topics">
+          {topics.map((t) => (
+            <li>
+              <h2>{t.title}</h2>
+              <p>{t.text}</p>
+              <ul class="facts">{t.facts.map((f) => <li>{f}</li>)}</ul>
+              <a href={t.href}>{t.link}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="bench-hint" data-hint>Scroll for the next project, or point at the optics to try them.</p>
+    </div>
+  </div>
+</div>
+<script>
+  import "../scripts/raman";
+</script>

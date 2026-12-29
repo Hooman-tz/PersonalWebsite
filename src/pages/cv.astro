@@ -12,7 +12,6 @@ import {
     <div class="wrap cv-wrap">
       <header class="cv-head">
         <div>
-          <p class="eyebrow no-print">Curriculum vitae</p>
           <h1>Hugh (Hooman) Tavakolizadeh</h1>
           <p class="cv-role">Analytical chemist · Lab automation and scientific software · PhD, UBC (2027)</p>
           <p class="cv-links">
@@ -42,7 +41,7 @@ import {
         <ul class="cv-highlights">{highlights.map((h) => <li>{h}</li>)}</ul>
       </div>
 
-      <div class="cv-block">
+      <div class="cv-block" id="software">
         <h2>Automation and software</h2>
         {software.map((p) => (
           <article class="job">

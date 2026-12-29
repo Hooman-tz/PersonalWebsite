@@ -8,12 +8,16 @@ const posts = (await getCollection("writing", ({ data }) => !data.draft)).sort(
 const fmt = (d: Date) => d.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 ---
 <Base title="Writing" description="Notes on Raman spectroscopy, fluorescence, chemometrics and the instruments behind them.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Writing</h1>
+      <p class="page-lead">Short explanations of Raman, fluorescence, and machine learning on spectra. Written for people who measure things.</p>
+    </div>
+  </header>
+
   <section>
     <div class="wrap">
-      <p class="eyebrow">Writing</p>
-      <h1>Notes from the bench and the model</h1>
-      <p class="muted" style="font-size:1.15rem;max-width:58ch;">Short explanations of Raman, fluorescence, and machine learning on spectra. Written for people who measure things.</p>
-      <ul class="rows post-list" style="margin-top:2.5rem;">
+      <ul class="rows post-list">
         {posts.map((post) => (
           <li>
             <span class="when">{fmt(post.data.date)}</span>

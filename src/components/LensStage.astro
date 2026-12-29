@@ -1,0 +1,38 @@
+---
+// Results, brought into focus with one lens. Optics: scripts/lens.ts.
+const results = [
+  { title: "Milk adulterants, measured to about 30 ppm", note: "Food Control, 2026", href: "https://doi.org/10.1016/j.foodcont.2025.111737" },
+  { title: "20 paper properties, predicted from pulp", note: "With Canfor. Analytical Chemistry, 2025", href: "https://doi.org/10.1021/acs.analchem.5c01768" },
+  { title: "Single nanoparticles, weighed with light", note: "ACS Nano, 2024", href: "https://doi.org/10.1021/acsnano.3c09221" },
+  { title: "An open platform for spectral data", note: "Spectra Insight, live now", href: "https://spectra-in.site" },
+  { title: "A two-laser Raman that scans on its own", note: "Control software, Grant Lab", href: "/cv/#software" },
+];
+---
+<section class="beam beam--lens" data-lens>
+  <div class="wrap lens-head">
+    <div>
+      <h2>Bring a result into focus</h2>
+      <p>Three papers I co-authored and two pieces of software I built.</p>
+      <p class="lens-hint" data-hint></p>
+    </div>
+    <div class="lens-kit" data-kit hidden>
+      <fieldset>
+        <legend class="sr-only">Lens</legend>
+        {[["single", "Single"], ["doublet", "Achromatic"], ["triplet", "Multi-element"]].map(([value, label], i) => (
+          <label><input type="radio" name="lens" value={value} checked={i === 0} /><span>{label}</span></label>
+        ))}
+      </fieldset>
+      <label class="lens-focal"><span>Focal length</span><input type="range" min="0" max="100" value="60" data-focal /><output data-readout></output></label>
+      <p data-about aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="bench">
+    <canvas aria-hidden="true"></canvas>
+    <ul class="targets">
+      {results.map((r) => <li><a href={r.href}><b>{r.title}</b><span>{r.note}</span></a></li>)}
+    </ul>
+  </div>
+</section>
+<script>
+  import "../scripts/lens";
+</script>
