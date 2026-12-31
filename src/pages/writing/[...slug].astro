@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("writing", ({ data }) => !data.draft);
+  const posts = await getCollection("writing", ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
@@ -16,7 +16,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-CA", { year: "numeric", month:
     <article class="wrap" style="max-width:720px;">
       <p><a href="/writing/">All writing</a></p>
       <h1 style="font-size:clamp(2.1rem,5vw,3.2rem);">{post.data.title}</h1>
-      <p class="post-meta">{fmt(post.data.date)}</p>
+      <p class="post-meta">{fmt(post.data.date)}{post.data.project && `. Project: ${post.data.project}`}{post.data.draft && ". Draft"}</p>
       <div class="prose" style="margin-top:2rem;">
         <Content />
       </div>

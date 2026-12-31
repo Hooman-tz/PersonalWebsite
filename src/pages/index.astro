@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import { papers } from "../config/site";
 import Pub from "../components/Pub.astro";
 import RamanStage from "../components/RamanStage.astro";
-import LensStage from "../components/LensStage.astro";
 import Projects from "../components/Projects.astro";
 ---
 <Base>
@@ -24,21 +23,6 @@ import Projects from "../components/Projects.astro";
       </dl>
     </div>
   </section>
-
-  <LensStage />
-
-  {/* Two orders to compare: the Raman setup opens the page, or the lens does with ?first=lens.
-      Runs before the scenes start; the name and buttons move with whichever comes first. */}
-  <script is:inline>
-    if (new URLSearchParams(location.search).get("first") === "lens") {
-      const raman = document.querySelector("[data-raman]"), lens = document.querySelector("[data-lens]");
-      const intro = document.querySelector(".intro");
-      raman.before(lens);
-      intro.after(raman);
-      lens.classList.add("is-first");
-      lens.prepend(raman.querySelector(".beam-top"));
-    }
-  </script>
 
   <section>
     <div class="wrap">

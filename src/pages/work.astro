@@ -4,6 +4,7 @@ import { site, papers } from "../config/site";
 import { preprints } from "../config/cv";
 import Pub from "../components/Pub.astro";
 import Projects from "../components/Projects.astro";
+import LensStage from "../components/LensStage.astro";
 
 const research = [
   {
@@ -79,6 +80,8 @@ const labPapers = [
       <p class="page-lead">Software I've built, research I do, and the methods behind both.</p>
     </div>
   </header>
+
+  <LensStage />
 
   <section>
     <div class="wrap">
