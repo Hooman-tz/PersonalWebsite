@@ -1,14 +1,19 @@
 ---
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
 import "../styles/global.css";
 import Mark from "../components/Mark.astro";
+import Wordmark from "../components/Wordmark.astro";
 import { site } from "../config/site";
 
 interface Props {
   title?: string;
   description?: string;
+  talk?: boolean; // show the contact block above the footer
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, talk = true } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined);
@@ -58,7 +63,8 @@ const person = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#14142b" />
+    <meta name="theme-color" content="#414d1f" />
+    <link rel="preload" href={anybody} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/logo-hughrespect-mark.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
@@ -68,9 +74,9 @@ const person = {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+        <a class="brand" href="/" aria-label={`${site.shortName}: ${site.motto}, home`}>
           <Mark size={34} />
-          <span class="brand-word"><span class="brand-hugh">hugh</span><span class="brand-re">re·spect</span></span>
+          <Wordmark />
         </a>
         <nav class="nav" aria-label="Main">
           {nav.map((item) => (
@@ -85,15 +91,18 @@ const person = {
     </main>
 
     <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-id">
-          <Mark size={28} />
-          <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
+      {talk && (
+        <div class="wrap talk">
+          <h2>Hiring for instruments, automation or scientific software?</h2>
+          <p><a class="talk-mail" href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
+      )}
+      <div class="wrap foot">
+        <span class="footer-id"><Mark size={28} /> {site.name}, {site.location}</span>
         <nav aria-label="Elsewhere">
           <a href={site.links.linkedin} rel="me noopener">LinkedIn</a>
+          <a href={site.links.github} rel="me noopener">GitHub</a>
           <a href={site.links.scholar} rel="noopener">Google Scholar</a>
-          <a href="/cv/">CV</a>
           <a href={site.links.labUrl} rel="noopener">{site.links.labName}</a>
         </nav>
       </div>

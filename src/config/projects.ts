@@ -1,54 +1,31 @@
-// Featured projects, shared by the home, work and CV pages.
+// Featured projects, shared by the home and work pages. Images live in public/images.
 
 export const featured = [
   {
     name: "Spectra Insight",
     url: "https://spectra-in.site",
-    host: "spectra-in.site",
-    kind: "Product I'm building",
+    kind: "My own product, live at spectra-in.site",
     summary:
-      "An open commons for spectral data. Upload the file your instrument wrote, process it with every step recorded and replayable, match unknowns against an open reference library, and publish with an accession number.",
-    forCustomers: "Built around what users of spectrometers actually need: raw files in, traceable results out.",
-    tags: ["Product", "Data platform", "Spectral library", "Full stack"],
+      "An open home for spectral data. Upload the file your instrument wrote, process it with every step recorded, match unknowns against a reference library, and publish it with an accession number.",
+    image: "/images/spectra-insight.webp",
+    size: [1440, 900],
   },
   {
     name: "serds.ca",
     url: "https://serds.ca",
-    host: "serds.ca",
-    kind: "Grant Lab, UBC",
+    kind: "Built for the Grant Lab at UBC",
     summary:
-      "The lab's home for fluorescence-free Raman: SERDS, hyperspectral Raman imaging, and chemometrics and machine learning on the spectra. It includes live before-and-after comparisons, a chemical-map demo and a spectrum library.",
-    forCustomers: "It explains a hard technique so a non-specialist can see what it does in one screen.",
-    tags: ["SERDS", "Raman imaging", "Chemometrics", "Science communication"],
+      "The lab's site on SERDS, which recovers Raman spectra from fluorescent samples. Visitors can compare spectra before and after on measured samples, explore a chemical map and open the spectrum library.",
+    image: "/images/serds-ca.webp",
+    size: [1440, 900],
   },
   {
     name: "PulpBrain",
-    url: null,
-    host: null,
-    kind: "Industry application",
+    url: "https://github.com/Hooman-tz/PulpBrain",
+    kind: "Developed with Canfor. The underlying research is in Analytical Chemistry, 2025. Shown with synthetic data.",
     summary:
-      "Reads the structure and chemistry of pulp fibers from Raman spectra without destroying them, so quality can be assessed quickly. Raman plus machine learning, for pulp and paper.",
-    forCustomers: "An industrial customer's question turned into a measurement and a model.",
-    tags: ["Raman", "Machine learning", "Pulp & paper"],
+      "A desktop app for assessing pulp quality. It imports Raman spectra and fiber measurements, then uses machine-learning models to predict paper properties such as tensile index.",
+    image: "/images/pulpbrain.webp",
+    size: [1440, 911],
   },
-] as const;
-
-// Methods I work with, grouped so a hiring manager can scan them.
-export const skills = [
-  {
-    group: "Instruments",
-    items: ["Raman spectroscopy", "SERDS (shifted-excitation Raman)", "Hyperspectral Raman imaging", "iSCAT microscopy", "Custom optical setups"],
-  },
-  {
-    group: "Data and ML",
-    items: ["Python", "Chemometrics", "Baseline and fluorescence removal", "Multivariate curve resolution (MCR)", "Spectral unmixing", "Clustering and UMAP", "Regression and classification models"],
-  },
-  {
-    group: "Building and automation",
-    items: ["Measurement-to-analysis pipelines", "Web apps and data platforms", "3D-printed fixtures and parts", "Vehicle data logging"],
-  },
-  {
-    group: "With people",
-    items: ["Explaining methods to non-specialists", "Technical writing", "Collaborating across labs and industry"],
-  },
-] as const;
+];

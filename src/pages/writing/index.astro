@@ -2,28 +2,54 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 
-const posts = (await getCollection("writing", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+const posts = (await getCollection("writing", ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+  // Same-day posts sort by title, so the order is the same in every build.
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title, "en"),
 );
+// Project posts show where the work appeared; the others show their date.
+// The series is listed in reading order, part 1 first.
+const explained = posts
+  .filter((p) => !p.data.project)
+  .sort((a, b) => (a.data.series ?? Infinity) - (b.data.series ?? Infinity));
+const groups = [
+  {
+    name: "Raman explained",
+    note: "A series that starts with what a spectrum is and ends with chemical images. Each part has a figure and a reference list, and stands on its own if you only need one method.",
+    posts: explained,
+  },
+  { name: "Projects", note: "", posts: posts.filter((p) => p.data.project) },
+].filter((g) => g.posts.length);
+const label = (post: (typeof posts)[number]) =>
+  post.data.project ?? (post.data.series ? `Part ${post.data.series}` : fmt(post.data.date));
 const fmt = (d: Date) => d.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 ---
-<Base title="Writing" description="Notes on Raman spectroscopy, fluorescence, chemometrics and the instruments behind them.">
+<Base title="Writing" description="Short articles by Hugh Tavakolizadeh on Raman spectroscopy, machine learning on spectra, and the projects behind them.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Writing</h1>
+      <p class="page-lead">A referenced series on how Raman spectroscopy works, and short pieces on projects I have worked on. Written for people who measure things.</p>
+    </div>
+  </header>
+
   <section>
     <div class="wrap">
-      <p class="eyebrow">Writing</p>
-      <h1>Notes from the bench and the model</h1>
-      <p class="muted" style="font-size:1.15rem;max-width:58ch;">Short explanations of Raman, fluorescence, and machine learning on spectra. Written for people who measure things.</p>
-      <ul class="rows post-list" style="margin-top:2.5rem;">
-        {posts.map((post) => (
-          <li>
-            <span class="when">{fmt(post.data.date)}</span>
-            <div>
-              <strong><a href={`/writing/${post.id}/`}>{post.data.title}</a></strong>
-              <p>{post.data.summary}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      {groups.map((group) => (
+        <>
+          {groups.length > 1 && <h2 class="post-group">{group.name}</h2>}
+          {group.note && <p class="post-note">{group.note}</p>}
+          <ul class="rows post-list">
+            {group.posts.map((post) => (
+              <li>
+                <span class="when">{label(post)}</span>
+                <div>
+                  <strong><a href={`/writing/${post.id}/`}>{post.data.title}</a></strong>
+                  <p>{post.data.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
     </div>
   </section>
 </Base>
