@@ -1,6 +1,6 @@
 ---
-title: "Raman imaging, and how to pick the right Raman method"
-summary: "A Raman image is a spectrum at every point. What limits its detail and its speed, how to see deeper or finer, and one table to choose a method from this series."
+title: "Raman mapping and imaging, and how to pick a method"
+summary: "A Raman map is a spectrum at every point. Point mapping, line scanning and wide-field imaging, what limits detail and speed, and a table to choose a method."
 date: 2027-01-01
 series: 9
 draft: false
@@ -8,17 +8,40 @@ draft: false
 
 A single spectrum tells you what is under the laser. Often the real question is where things are: is the drug spread evenly through the tablet, which grain in the rock is calcite, where do the fibres end and the filler begin?
 
-Move the spot over a grid, record a spectrum at each point and you get a chemical map, with no stains or labels. Delhaye and Dhamelincourt described the first laser Raman microscope in 1975.[^delhaye] Two things decide whether a map is worth recording: how fine it can be and how long it takes.
+Move the spot over a grid, record a spectrum at each point and you get a chemical map, with no stains or labels. Delhaye and Dhamelincourt described a laser Raman microprobe and microscope in 1975.[^delhaye]
+
+## Mapping or imaging? Three ways to collect
+
+The words are often used loosely. "Mapping" usually means the sample or the beam is stepped from place to place, and "imaging" that many places are recorded at once.[^stewart] There are three common arrangements (Figure 1a).
+
+<figure>
+<img src="/images/writing/raman-mapping.svg" alt="Top, grids showing point mapping with one lit cell, line scanning with one lit column and wide-field imaging with every cell lit. Bottom left, simulated spectra of two compounds with one band shaded. Bottom right, a simulated map of that band showing two round grains." loading="lazy" />
+<figcaption>
+
+<strong>Figure 1.</strong> (a) Three ways to collect; the lit area is what is recorded at one time. (b) Spectra at two points of a simulated sample, offset for clarity. (c) The map made from the shaded band. Points 1 and 2 are where the spectra in (b) come from.
+
+</figcaption>
+</figure>
+
+**Point mapping** focuses the laser to a spot, records a full spectrum, moves and repeats. It is the simplest and the usual choice for a Raman microscope, and it is the slowest.
+
+**Line scanning** spreads the laser into a line. The camera records a spectrum for every point along the line at the same time, so the sample only has to move in one direction.
+
+**Wide-field imaging** lights the whole area and photographs it through a tunable filter, one band at a time.[^stewart] It is quick when you need only a few bands and wasteful when you need the whole spectrum.
+
+To build the picture in Figure 1c, take one band that belongs to the compound you care about and colour each point by its height there. Two grains of compound A appear in a background of compound B.
+
+Two things decide whether a map is worth recording: how fine it can be and how long it takes.
 
 ## How fine
 
-A lens cannot focus light to a point. Two features closer than about $0.61\lambda/\mathrm{NA}$ blur together, where NA is the numerical aperture of the objective.[^opilik] With a 532 nm laser and an NA of 0.9 that is 361 nm. With 785 nm it is 532 nm (Figure 1a).
+A lens cannot focus light to a point. Two features closer than about $0.61\lambda/\mathrm{NA}$ blur together, where NA is the numerical aperture of the objective.[^opilik] With a 532 nm laser and an NA of 0.9 that is 361 nm. With 785 nm it is 532 nm (Figure 2a).
 
 <figure>
 <img src="/images/writing/raman-imaging.svg" alt="Left, smallest resolved distance against numerical aperture for 532 and 785 nanometre lasers. Right, time to record a map against the number of points, for one second, ten milliseconds and one microsecond per point." loading="lazy" />
 <figcaption>
 
-<strong>Figure 1.</strong> (a) Diffraction-limited lateral resolution for two lasers. (b) Recording time, the number of points multiplied by the time at each. Both axes in (b) are logarithmic.
+<strong>Figure 2.</strong> (a) Diffraction-limited lateral resolution for two lasers. (b) Recording time, the number of points multiplied by the time at each. Both axes in (b) are logarithmic.
 
 </figcaption>
 </figure>
@@ -27,15 +50,15 @@ Treat those as best cases for a thin, flat, clear sample. Depth resolution is se
 
 ## How long
 
-Multiply the number of points by the time per point (Figure 1b). A 256 by 256 map takes 18 hours at one second per point and 11 minutes at 10 ms per point, with noisier spectra.
+For point mapping, multiply the number of points by the time per point (Figure 2b). A 256 by 256 map takes 18 hours at one second per point and 11 minutes at 10 ms per point, with noisier spectra.
 
-To go faster you can spread the laser into a line and read a row of spectra at once, or light the whole field and image one band at a time through a tunable filter.[^stewart] Coherent methods (part 8) go further: an SRS microscope at about a microsecond per point records that 256 by 256 frame in under a tenth of a second, for one band.
+Line scanning and wide-field imaging cut that time, provided the sample can take the extra laser power spread over a larger area. Coherent methods (part 8) go further: an SRS microscope at about a microsecond per point records that 256 by 256 frame in under a tenth of a second, for one band.
 
 Long maps also fail in practical ways. Focus drifts, fluorescence varies from point to point and a crash at hour ten loses the run. I have written about [handling that in software](/writing/a-raman-instrument-that-scans-on-its-own/).
 
 ## From numbers to a picture
 
-The simplest image plots the area of one peak, which works when that peak belongs to one compound only. When peaks overlap, use the whole spectrum: principal component analysis and clustering group similar points, and curve resolution estimates the spectrum and map of each component. All of them will happily find patterns in noise and background, so remove spikes and treat the baseline consistently first.
+The simplest image, as in Figure 1c, plots the height or area of one peak. That works when that peak belongs to one compound only. When peaks overlap, use the whole spectrum: principal component analysis and clustering group similar points, and curve resolution estimates the spectrum and map of each component. All of them will happily find patterns in noise and background, so remove spikes and treat the baseline consistently first.
 
 ## Seeing deeper, or finer
 

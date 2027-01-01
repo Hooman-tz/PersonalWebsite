@@ -663,7 +663,145 @@ def fig_imaging():
     save(fig, "raman-imaging")
 
 
+def box(ax, x, y, w, h, label, gate=False):
+    ax.add_patch(Rectangle((x, y - h / 2), w, h, facecolor="white" if gate else TINT,
+                           edgecolor=INK if gate else "none", linewidth=1.0))
+    ax.text(x + w / 2, y, label, ha="center", va="center", fontsize=7.5, linespacing=1.25)
+
+
+def beam(ax, x0, x1, y, glow=True):
+    """Collected light: Raman (blue), with the fluorescence travelling beside it until the gate."""
+    arrow(ax, (x0, y), (x1, y), RAMAN)
+    if glow:
+        arrow(ax, (x0, y - 1.5), (x1, y - 1.5), FLUO)
+
+
+def fig_gate_setups():
+    fig, ax = plt.subplots(figsize=(W, 3.9))
+    fig.subplots_adjust(left=0.01, right=0.99, bottom=0.01, top=0.99)
+    bare(ax)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 78)
+    rows = [(64, "a", "Kerr gate: an optical shutter in front of the spectrograph, a few picoseconds"),
+            (38, "b", "intensified CCD: a switched image intensifier in front of the camera, about 150 ps"),
+            (12, "c", "SPAD array: the detector chip gates itself, well under a nanosecond")]
+    for y, letter, title in rows:
+        ax.text(0, y + 10.5, letter, fontweight="bold", fontsize=9.5)
+        ax.text(3, y + 10.5, title, fontsize=8)
+        box(ax, 0, y, 11, 8, "pulsed\nlaser")
+        arrow(ax, (11, y), (16, y), LASER)
+        box(ax, 16, y, 9, 8, "sample")
+
+    y = 64
+    beam(ax, 25, 29, y)
+    box(ax, 29, y, 10, 9, "polarizer")
+    beam(ax, 39, 41, y)
+    box(ax, 41, y, 12, 9, "Kerr\nliquid", gate=True)
+    beam(ax, 53, 55, y)
+    box(ax, 55, y, 12, 9, "crossed\npolarizer")
+    beam(ax, 67, 72, y, glow=False)
+    box(ax, 72, y, 13, 9, "spectrograph")
+    beam(ax, 85, 89, y, glow=False)
+    box(ax, 89, y, 10, 9, "CCD")
+    ax.plot([5.5, 5.5, 47], [y - 4, y - 9, y - 9], color=LASER, lw=1.0, ls=(0, (3, 2)))
+    arrow(ax, (47, y - 9), (47, y - 4.5), LASER)
+    ax.text(27, y - 8.2, "gate pulse, split from the laser", ha="center", va="bottom", fontsize=7.5, color=LASER)
+
+    for y in (38, 12):
+        beam(ax, 25, 41, y)
+        ax.text(33, y + 1.2, "filter", ha="center", va="bottom", fontsize=7.5)
+        box(ax, 41, y, 13, 9, "spectrograph")
+        beam(ax, 54, 72, y)
+
+    y = 38
+    box(ax, 72, y, 15, 9, "image\nintensifier", gate=True)
+    beam(ax, 87, 89, y, glow=False)
+    box(ax, 89, y, 10, 9, "CCD")
+    y = 12
+    box(ax, 72, y, 27, 9, "SPAD array\nwith gate", gate=True)
+    for y, x in ((38, 79.5), (12, 85.5)):
+        ax.plot([5.5, 5.5, x], [y - 4, y - 9, y - 9], color=INK, lw=0.75, ls=(0, (3, 2)))
+        arrow(ax, (x, y - 9), (x, y - 4.5), INK, lw=0.75)
+        ax.text(41, y - 8.2, "electronic trigger, with an adjustable delay", ha="center", va="bottom", fontsize=7.5)
+
+    ax.text(63, 39.2, "Raman", color=RAMAN, fontsize=7.5, ha="center", va="bottom")
+    ax.text(63, 35.6, "fluorescence", color=FLUO, fontsize=7.5, ha="center", va="top")
+    ax.set_ylim(0, 78)
+    save(fig, "time-gate-setups")
+
+
+def fig_mapping():
+    fig = plt.figure(figsize=(W, 4.3))
+    top = fig.add_axes([0.0, 0.54, 1.0, 0.45])
+    bare(top)
+    top.set_xlim(0, 100)
+    top.set_ylim(0, 30)
+    top.set_aspect("equal", adjustable="datalim")
+    n, c = 6, 2.6
+
+    def grid(x0, lit):
+        for i in range(n):
+            for j in range(n):
+                top.add_patch(Rectangle((x0 + i * c, 6 + j * c), c, c, facecolor=LASER if lit(i, j) else TINT,
+                                        edgecolor="white", linewidth=0.8))
+
+    side = n * c
+    xs = (7, 42, 77)
+    grid(xs[0], lambda i, j: (i, j) == (2, 3))
+    grid(xs[1], lambda i, j: i == 2)
+    grid(xs[2], lambda i, j: True)
+    arrow(top, (xs[0], 4.2), (xs[0] + side, 4.2), INK, lw=0.75)
+    arrow(top, (xs[0] - 1.8, 6 + side), (xs[0] - 1.8, 6), INK, lw=0.75)
+    arrow(top, (xs[1], 4.2), (xs[1] + side, 4.2), INK, lw=0.75)
+    for x, title, how in zip(xs, ("point mapping", "line scanning", "wide-field imaging"),
+                             ("one spectrum at a time;\nstep in x and y", "a row of spectra at once;\nstep in x only",
+                              "every pixel at once, one band;\nstep through wavenumber")):
+        top.text(x + side / 2, 6 + side + 1.6, title, ha="center", va="bottom", fontsize=8)
+        top.text(x + side / 2, 3.2, how, ha="center", va="top", fontsize=7.5)
+
+    # A simulated sample: two round grains of compound A in a matrix of compound B.
+    rng = np.random.default_rng(3)
+    m = 48
+    yy, xx = np.mgrid[0:m, 0:m]
+    a_frac = np.zeros((m, m))
+    for cx, cy, r in ((15, 30, 9), (33, 14, 6)):
+        a_frac = np.maximum(a_frac, np.clip((r - np.hypot(xx - cx, yy - cy)) / 2 + 0.5, 0, 1))
+    x = np.linspace(800, 1400, 400)
+    sa = lorentz(x, 1000, 14, 1.0) + lorentz(x, 1220, 20, 0.35)
+    sb = lorentz(x, 1095, 24, 0.7) + lorentz(x, 1310, 18, 0.5)
+
+    b = fig.add_axes([0.07, 0.09, 0.46, 0.34])
+    for frac, off, col, lab in ((1.0, 1.25, RAMAN, "point 1, compound A"), (0.0, 0.0, INK, "point 2, compound B")):
+        y = frac * sa + (1 - frac) * sb + off + rng.normal(0, 0.025, x.size)
+        b.plot(x, y, color=col, lw=0.9)
+        b.text(1395, off + 0.62, lab, ha="right", fontsize=7.5, color=col)
+    b.axvspan(985, 1015, color=tone(RAMAN, 0.18), lw=0, zorder=0)
+    b.text(978, 2.38, "band\nmapped", ha="right", va="top", fontsize=7.5, color=RAMAN)
+    b.set_xlim(800, 1400)
+    b.set_ylim(-0.15, 2.45)
+    b.set_yticks([])
+    b.spines["left"].set_visible(False)
+    b.set_ylabel("intensity")
+    b.set_xticks([800, 1000, 1200, 1400])
+    b.set_xlabel("Raman shift (cm$^{-1}$)")
+
+    d = fig.add_axes([0.595, 0.05, 0.26, 0.40])
+    noisy = a_frac + rng.normal(0, 0.04, a_frac.shape)
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("raman", ["#F4F6F8", RAMAN])
+    d.imshow(noisy, cmap=cmap, vmin=0, vmax=1, origin="lower", interpolation="nearest")
+    bare(d)
+    for px, py, lab in ((15, 30, "1"), (36, 36, "2")):
+        d.plot(px, py, "o", ms=11, mfc="white", mec=INK, mew=0.75)
+        d.text(px, py, lab, ha="center", va="center_baseline", fontsize=7)
+    d.text(49.5, 24, "height of the\n1000 cm$^{-1}$\nband at\neach point", va="center", fontsize=7.5)
+
+    fig.text(0.005, 0.985, "a", fontweight="bold", fontsize=9.5, va="top")
+    fig.text(0.005, 0.47, "b", fontweight="bold", fontsize=9.5, va="top")
+    fig.text(0.575, 0.47, "c", fontweight="bold", fontsize=9.5, va="top")
+    save(fig, "raman-mapping")
+
+
 if __name__ == "__main__":
     for f in (fig_spectrum_map, fig_raman_effect, fig_modulation, fig_instrument, fig_fluorescence_measured, fig_shot_noise, fig_serds_measured, fig_serds, fig_sers_distance,
-              fig_time_gate, fig_coherent, fig_imaging):
+              fig_time_gate, fig_gate_setups, fig_coherent, fig_mapping, fig_imaging):
         f()

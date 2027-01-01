@@ -1,6 +1,6 @@
 ---
 title: "Time-gated Raman: catch the signal before the glow"
-summary: "Raman light leaves with the laser pulse and fluorescence follows over nanoseconds. Shut the detector quickly enough and most of the glow never gets counted."
+summary: "Raman light leaves with the laser pulse and fluorescence follows over nanoseconds. How time-gated setups use that gap: Kerr gates, intensified cameras and SPAD arrays."
 date: 2027-01-01
 series: 7
 draft: false
@@ -27,15 +27,24 @@ The gain in data quality is smaller than those numbers suggest. Noise goes with 
 
 Gating struggles when the fluorescence is as fast as the gate. Some strongly quenched or aggregated dyes decay in a few hundred picoseconds, and a 100 ps gate rejects little of that. Slow emission is the easy case. Phosphorescence, mineral luminescence and room light are almost entirely removed.
 
-## How to shut a detector in 100 picoseconds
+## Three time-gated setups
 
-A normal CCD takes milliseconds to read out, so it cannot do this alone. Van Duyne, Jeanmaire and Shriver showed the principle in 1974 with a mode-locked laser and time-resolved detection.[^vanduyne] Three approaches followed.
+A normal CCD takes milliseconds to read out, so it cannot do this alone. Van Duyne, Jeanmaire and Shriver showed the principle in 1974 with a mode-locked laser and time-resolved detection.[^vanduyne] Today's setups share a pulsed laser, collection optics, a filter to block the laser line (part 3) and a spectrograph. They differ mainly in where the shutter sits (Figure 2).
 
-A **Kerr gate** uses a second, intense pulse to open an optical shutter for a few picoseconds. Matousek and co-workers reached about 3 ps this way, with 15% transmission when open and a laser system that fills an optical table.[^matousek]
+<figure>
+<img src="/images/writing/time-gate-setups.svg" alt="Block diagrams of three time-gated Raman setups. In the Kerr gate, a liquid between crossed polarizers opens before the spectrograph. In the intensified CCD, an image intensifier after the spectrograph is switched electronically. In the SPAD setup, the detector array itself is gated." loading="lazy" />
+<figcaption>
 
-An **intensified CCD** puts a switchable image intensifier in front of the camera. Martyshkin and co-workers reported about 150 ps at pulse rates up to 110 MHz.[^martyshkin]
+<strong>Figure 2.</strong> Where the gate (outlined) sits in three time-gated setups: (a) Kerr gate, (b) intensified CCD and (c) SPAD array. Schematic; mirrors and lenses are left out.
 
-A **single-photon avalanche diode** (SPAD) made in ordinary chip technology can be switched on and off electronically in well under a nanosecond. This is what made compact time-gated instruments possible,[^kostamovaara] including designs for planetary missions, where many minerals glow and weight is limited.[^blacksberg] Kögler and Heilala review the field.[^kogler]
+</figcaption>
+</figure>
+
+In a **Kerr gate**, the collected light meets two polarizers at right angles, so nothing gets through. Between them sits a liquid, such as carbon disulfide. A second, intense pulse split from the same laser briefly changes the liquid's optical properties, which rotates the polarization and lets light pass for a few picoseconds. Matousek and co-workers reached about 3 ps this way, with 15% transmission when open and a laser system that fills an optical table.[^matousek]
+
+An **intensified CCD** puts an image intensifier in front of the camera, which passes a signal only while a voltage pulse is on. An electronic delay sets when that happens. Martyshkin and co-workers reported about 150 ps at pulse rates up to 110 MHz.[^martyshkin]
+
+A **single-photon avalanche diode** (SPAD) array made in ordinary chip technology is both the detector and the shutter. Its pixels can be switched on and off electronically in well under a nanosecond. This is what made compact time-gated instruments possible,[^kostamovaara] including designs for planetary missions, where many minerals glow and weight is limited.[^blacksberg] Kögler and Heilala review the field.[^kogler]
 
 ## What it costs
 
@@ -45,7 +54,7 @@ A **single-photon avalanche diode** (SPAD) made in ordinary chip technology can 
 
 **Noisier detectors.** SPADs also count heat-generated events and have timing jitter that smears the gate. They have fewer pixels than a scientific CCD.
 
-**Leftover glow.** Fluorescence that arrives during the gate stays. Recording several delays and modelling the decay can reduce it further.
+**Leftover glow.** Fluorescence that arrives during the gate stays. Recording at several gate delays, before, on and after the pulse, and modelling the decay can reduce it further.
 
 ## What to take away
 
