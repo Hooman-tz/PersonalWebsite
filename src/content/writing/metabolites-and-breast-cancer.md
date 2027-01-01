@@ -24,4 +24,6 @@ The models also pointed to 13 metabolites behind the separation, including lacti
 
 I still use the same habits with Raman data: design the experiment before measuring, and ask which part of the spectrum a model is using.
 
-Pedram Esmaeili, Maryam Khalilvand and I contributed equally to this work. The paper is [Untargeted metabolomics based on nuclear magnetic resonance spectroscopy and multivariate classification techniques for identifying metabolites associated with breast cancer patients](https://doi.org/10.1016/j.chemolab.2022.104519).
+Pedram Esmaeili, Maryam Khalilvand and I contributed equally to this work. The paper appeared in *Chemometrics and Intelligent Laboratory Systems*.[^paper]
+
+[^paper]: Esmaeili, P.; Khalilvand, M.; Tavakolizadeh, H.; Parastar, H. Untargeted Metabolomics Based on Nuclear Magnetic Resonance Spectroscopy and Multivariate Classification Techniques for Identifying Metabolites Associated with Breast Cancer Patients. *Chemom. Intell. Lab. Syst.* **2022**, *223*, 104519. DOI: [10.1016/j.chemolab.2022.104519](https://doi.org/10.1016/j.chemolab.2022.104519)

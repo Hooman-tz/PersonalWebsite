@@ -8,7 +8,7 @@ draft: false
 
 A nanoparticle 50 nanometres wide is too small to see clearly in an ordinary light microscope, but it does scatter a little light. Interferometric scattering microscopy (iSCAT) mixes that light with the reflection from the glass underneath. The two interfere, and the particle shows up as a small spot without any fluorescent label.
 
-The strength of the spot grows in proportion to the particle's volume. Calibrate it with particles of known size and you can estimate the mass of each one, which is why the technique is also called mass photometry.
+The strength of the spot grows in proportion to the particle's volume. Calibrate it with particles of known size and you can estimate the mass of each one, which is why the technique is also called mass photometry.[^young]
 
 ![Ratiometric microscopy image of nanoparticles, scale bar 1 micrometre](/images/ratiometric-image.webp)
 
@@ -26,4 +26,7 @@ We tested it with 50 nm polystyrene particles at 0.1 nM. The deposition rate als
 
 Being able to switch the measurement on and off makes it possible to follow a solution that changes slowly: take a reading, wait, and take another.
 
-Matthew Kowal is the first author of the paper: [Electrophoretic Deposition Interferometric Scattering Mass Photometry](https://doi.org/10.1021/acsnano.3c09221).
+Matthew Kowal is the first author of the paper, which appeared in *ACS Nano*.[^paper]
+
+[^young]: Young, G.; et al. Quantitative Mass Imaging of Single Biological Macromolecules. *Science* **2018**, *360*, 423–427. DOI: [10.1126/science.aar5839](https://doi.org/10.1126/science.aar5839)
+[^paper]: Kowal, M. D.; Seifried, T. M.; Brouwer, C. C.; Tavakolizadeh, H.; Olsén, E.; Grant, E. Electrophoretic Deposition Interferometric Scattering Mass Photometry. *ACS Nano* **2024**, *18*, 10388–10396. DOI: [10.1021/acsnano.3c09221](https://doi.org/10.1021/acsnano.3c09221)

@@ -272,6 +272,24 @@ ul.plain li { margin-bottom: 0.35rem; }
 .prose li { margin-bottom: 0.35rem; }
 .prose code { font-size: 0.92em; background: var(--leaf); padding: 0.1em 0.35em; border-radius: 4px; }
 .prose img { width: 100%; height: auto; border-radius: 10px; background: #fff; margin: 1.5rem 0 0.5rem; }
+.prose figure { margin: 2rem 0; }
+.prose figure img { margin: 0; padding: 0.5rem; box-sizing: border-box; }
+.prose figcaption { padding-top: 0.7rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.prose .eq { text-align: center; font-size: 1.15rem; margin: 1.4rem 0; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 1.5rem 0; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 650; border-bottom-color: var(--ink-soft); }
+.prose sup { line-height: 0; font-size: 0.72em; }
+.prose sup a { text-decoration: none; color: var(--accent-ink); padding: 0 0.05em; }
+.prose .footnotes { margin-top: 3rem; border-top: 1px solid var(--line); }
+.prose .footnotes ol { padding-left: 1.6rem; font-size: 0.95rem; line-height: 1.5; }
+.prose .footnotes li { margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+.prose .footnotes p { margin: 0; }
+.prose .data-footnote-backref { text-decoration: none; color: var(--ink-soft); }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.post-nav div:last-child { text-align: right; }
+.post-nav span { display: block; font-size: 0.95rem; color: var(--ink-soft); }
+.post-note { color: var(--ink-soft); max-width: 68ch; margin: 0 0 1rem; }
 .post-list + .post-group { margin-top: 3.5rem; }
 .post-meta { color: var(--ink-soft); }
 

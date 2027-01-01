@@ -12,6 +12,9 @@ The build is plain HTML, CSS and a few SVGs, so any web server can host it.
 - `src/pages/index.astro`: the home pitch. `work.astro`: projects, methods, publications. `cv.astro`: printable CV. `about.astro`: bio and timeline.
 - `src/components/RamanStage.astro` and `src/scripts/raman.ts`: the landing microscope, its topics and sample spectra. `LensStage.astro` and `lens.ts`: the results lens. `SerdsStage.astro` is off the page for now; its first comment says how to restore it.
 - `src/content/writing/*.md`: blog posts. Front matter: `title`, `summary`, `date`, `project` (optional; lists the post under Projects), `draft`. Drafts show in `npm run dev` only.
+  - `series` (optional) is the part number in the "Raman explained" series. Those posts are listed in reading order and get previous and next links. `updated` (optional) shows a rewrite date.
+  - References are Markdown footnotes (`[^key]` in the text, `[^key]: ...` at the end). They render as a numbered "References" list in order of first citation, in ACS format. Every DOI in the series was checked against Crossref in January 2027; check new ones the same way before adding them.
+  - Series figures live in `public/images/writing/` and are drawn by `figures/make_figures.py` (numpy and matplotlib). They are calculated or schematic, with no measured data. The script prints the numbers the articles quote, so rerun it and update the text together.
 - `src/components/Mark.astro` and `public/logo-hughrespect-mark.svg`: the mark (detector grid + SERDS difference signal). `public/logo-hughrespect.svg`: the stacked lockup.
 - `public/og.png` (1200×630 share card) and `public/apple-touch-icon.png` were rendered from HTML with headless Chrome; re-render them if the name, roles or landing change.
 

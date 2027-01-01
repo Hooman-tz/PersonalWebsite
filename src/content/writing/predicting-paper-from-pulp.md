@@ -28,4 +28,6 @@ We also built PulpBrain, a desktop app that imports the spectra, stores them bes
 
 *PulpBrain, shown with synthetic data.*
 
-Zahra Poursorkh is the first author of the paper: [Fusing Raman Spectra with Fiber Metrics in Machine Learning Models That Predict the Physical–Mechanical Properties of Paper](https://doi.org/10.1021/acs.analchem.5c01768).
+Zahra Poursorkh is the first author of the paper, which appeared in *Analytical Chemistry*.[^paper]
+
+[^paper]: Poursorkh, Z.; Tavakolizadeh, H.; Christy, A.; Tsai, W.; Bicho, P.; Grant, E. Fusing Raman Spectra with Fiber Metrics in Machine Learning Models That Predict the Physical–Mechanical Properties of Paper. *Anal. Chem.* **2025**, *97*, 15808–15817. DOI: [10.1021/acs.analchem.5c01768](https://doi.org/10.1021/acs.analchem.5c01768)
