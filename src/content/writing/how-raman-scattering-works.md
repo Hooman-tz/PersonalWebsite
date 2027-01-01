@@ -33,7 +33,7 @@ Figure 1b shows two motions at once. The electrons swing with the light, which i
 </figcaption>
 </figure>
 
-The two properties are independent. Water is strongly polar (1.85 D) yet hard to polarize, about 1.5 Å<sup>3</sup>. Carbon tetrachloride has no dipole moment at all and a polarizability of about 11 Å<sup>3</sup>.[^crc]
+The two properties are independent. Water is strongly polar (1.85 D) yet hard to polarize, about 1.5 Å<sup>3</sup>. Carbon tetrachloride has no dipole moment at all and a polarizability of about 10 Å<sup>3</sup>.[^cccbdb]
 
 ## Light makes the electrons oscillate
 
@@ -119,4 +119,4 @@ A typical Raman cross-section for a common liquid in visible light is of the ord
 [^hollas]: Hollas, J. M. *Modern Spectroscopy*, 4th ed.; Wiley: Chichester, U.K., 2004.
 [^butler]: Butler, H. J.; Ashton, L.; Bird, B.; Cinque, G.; Curtis, K.; Dorney, J.; Esmonde-White, K.; Fullwood, N. J.; Gardner, B.; Martin-Hirsch, P. L.; Walsh, M. J.; McAinsh, M. R.; Stone, N.; Martin, F. L. Using Raman Spectroscopy to Characterize Biological Materials. *Nat. Protoc.* **2016**, *11*, 664–687. DOI: [10.1038/nprot.2016.036](https://doi.org/10.1038/nprot.2016.036)
 [^mccreery]: McCreery, R. L. *Raman Spectroscopy for Chemical Analysis*; Wiley: New York, 2000. DOI: [10.1002/0471721646](https://doi.org/10.1002/0471721646)
-[^crc]: *CRC Handbook of Chemistry and Physics*, 97th ed.; Haynes, W. M., Ed.; CRC Press: Boca Raton, FL, 2016.
+[^cccbdb]: *NIST Computational Chemistry Comparison and Benchmark Database*, NIST Standard Reference Database Number 101; Johnson, R. D., III, Ed. DOI: [10.18434/T47C7Z](https://doi.org/10.18434/T47C7Z) (accessed 2027-01-01).
