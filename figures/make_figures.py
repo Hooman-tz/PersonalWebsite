@@ -1,7 +1,8 @@
 """Figures for the "Raman explained" series.
 
-Every curve here is calculated from the equation named in its article, or is a
-labelled schematic. No measured data is used. Run with any Python that has
+Curves are calculated from the equation named in their article, or are labelled
+schematics. The two "measured" figures plot spectra that the Grant Lab already
+publishes on serds.ca (copies and provenance in figures/data/). Run with any Python that has
 numpy and matplotlib:
 
     python figures/make_figures.py
@@ -9,6 +10,7 @@ numpy and matplotlib:
 SVGs are written to public/images/writing/. Printed numbers are the values the
 articles quote.
 """
+import json
 from pathlib import Path
 
 import matplotlib
@@ -53,7 +55,12 @@ plt.rcParams.update({
     "lines.linewidth": 1.0,
     "text.color": INK,
     "savefig.transparent": True,
+    # Maths in labels uses the same Arial as the text: upright by default, italic for variables via \mathit.
     "mathtext.default": "regular",
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Arial",
+    "mathtext.it": "Arial:italic",
+    "mathtext.bf": "Arial:bold",
 })
 
 H = 6.62607015e-34
@@ -169,8 +176,8 @@ def fig_raman_effect():
     a.set_ylim(-1.3, 10)
     a.plot([0.4, 9.6], [0, 0], color=INK, lw=1.0)
     a.plot([0.4, 9.6], [1.5, 1.5], color=INK, lw=0.5)
-    a.text(9.75, 0, "$v$ = 0", va="center", fontsize=7.5)
-    a.text(9.75, 1.5, "$v$ = 1", va="center", fontsize=7.5)
+    a.text(9.75, 0, r"$\mathit{v}$ = 0", va="center", fontsize=7.5)
+    a.text(9.75, 1.5, r"$\mathit{v}$ = 1", va="center", fontsize=7.5)
     for x0, x1, y in ((0.7, 2.9, 8.0), (3.9, 6.1, 8.0), (7.1, 9.3, 9.5)):
         a.plot([x0, x1], [y, y], color=FRAME, lw=0.75, ls=(0, (3, 2)))
     a.text(5.0, 8.35, "virtual state", ha="center", fontsize=7.5, color="#5b646b")
@@ -208,6 +215,45 @@ def fig_raman_effect():
         print(f"  CCl4 {s} cm-1: anti-Stokes/Stokes = {r:.3f} at {T:.0f} K, {laser:.0f} nm")
     panel(b, "b", dx=-0.13, dy=1.06)
     save(fig, "raman-effect")
+
+
+# 2b. Why a vibration shifts the colour: a modulated dipole is three frequencies
+def fig_modulation():
+    t = np.linspace(0, 4, 4000)  # in vibrational periods
+    f_light, depth = 9.0, 0.5   # illustrative: real light is 10-50 times faster than the vibration
+    e = np.cos(2 * np.pi * f_light * t)
+    alpha = 1 + depth * np.cos(2 * np.pi * t)
+    fig = plt.figure(figsize=(W, 3.5))
+    axes = [fig.add_axes([0.14, y, 0.50, 0.23]) for y in (0.70, 0.41, 0.12)]
+    for ax, y, col, lab in zip(axes, (e, alpha, alpha * e), (LASER, FRAME, INK),
+                               ("light's field\n$\\mathit{E}$", "polarizability\n$\\alpha$", "induced dipole\n$\\alpha\\mathit{E}$")):
+        ax.plot(t, y, color=col, lw=0.9)
+        ax.set_xlim(0, 4)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.text(-0.03, 0.5, lab, transform=ax.transAxes, ha="right", va="center", fontsize=7.5)
+    axes[0].set_xticks([])
+    axes[1].set_xticks([])
+    axes[1].set_ylim(0, 1.65)
+    axes[2].plot(t, alpha, color=FRAME, lw=0.6, ls=(0, (3, 2)))
+    axes[2].plot(t, -alpha, color=FRAME, lw=0.6, ls=(0, (3, 2)))
+    axes[2].set_xticks([0, 1, 2, 3, 4])
+    axes[2].set_xlabel("time (vibrational periods)")
+    s = fig.add_axes([0.74, 0.12, 0.25, 0.70])
+    for f, h, col, lab in ((f_light - 1, depth / 2, RAMAN, "Stokes"), (f_light, 1.0, INK, "Rayleigh"),
+                           (f_light + 1, depth / 2, ANTI, "anti-\nStokes")):
+        s.plot([f, f], [0, h], color=col, lw=2.5, solid_capstyle="butt")
+        s.text(f, h + 0.04, lab, ha="center", va="bottom", fontsize=7.5, color=col)
+    s.set_xlim(f_light - 2.2, f_light + 2.2)
+    s.set_ylim(0, 1.2)
+    s.set_yticks([])
+    s.spines["left"].set_visible(False)
+    s.set_xticks([f_light - 1, f_light, f_light + 1])
+    s.set_xticklabels([r"$\mathit{\nu}_0-\mathit{\nu}_v$", r"$\mathit{\nu}_0$", r"$\mathit{\nu}_0+\mathit{\nu}_v$"], fontsize=7.5)
+    s.set_xlabel("frequency of the dipole")
+    panel(axes[0], "a", dx=-0.23, dy=0.92)
+    panel(s, "b", dx=-0.02, dy=1.06)
+    save(fig, "modulation")
 
 
 # 3. Instrument: the optical train, and where the Stokes window lands
@@ -286,7 +332,44 @@ def fig_instrument():
     save(fig, "raman-instrument")
 
 
-# 4. Fluorescence: subtraction removes the background, not its shot noise
+# 4a. Fluorescence as it is recorded: measured spectra published on serds.ca
+def published(name):
+    return json.loads((Path(__file__).resolve().parent / "data" / f"serds-ca-{name}.json").read_text())
+
+
+def fig_fluorescence_measured():
+    d = published("orange-paper")
+    x, y = np.array(d["shift"]), np.array(d["intensity"])
+    fig = plt.figure(figsize=(W, 2.9))
+    a = fig.add_axes([0.07, 0.17, 0.55, 0.72])
+    b = fig.add_axes([0.70, 0.17, 0.29, 0.72])
+    # a: everything under a straight-line hull of the dips is light that is not in the Raman bands
+    a.fill_between(x, 0, y, color=tone(FLUO, 0.3), lw=0)
+    a.plot(x, y, color=INK, lw=0.7)
+    z = (x >= 1000) & (x <= 1200)
+    a.add_patch(Rectangle((1000, y[z].min() - 0.03), 200, np.ptp(y[z]) + 0.06, fill=False, ec=RAMAN, lw=0.9))
+    a.text(820, 0.33, "mostly fluorescence", ha="center", fontsize=9, color="#9a4a14")
+    a.text(1095, y[z].max() + 0.07, "Raman bands", ha="center", fontsize=8, color=RAMAN)
+    a.set_xlim(250, 1800)
+    a.set_ylim(0, 1.08)
+    a.set_yticks([])
+    a.set_xticks([400, 800, 1200, 1600])
+    a.set_xlabel("Raman shift (cm$^{-1}$)")
+    a.set_ylabel("detected light (a.u.)")
+    b.fill_between(x[z], y[z].min() - 0.06, y[z], color=tone(FLUO, 0.3), lw=0)
+    b.plot(x[z], y[z], color=INK, lw=0.9)
+    b.set_xlim(1000, 1200)
+    b.set_ylim(y[z].min() - 0.06, y[z].max() + 0.05)
+    b.set_yticks([])
+    b.set_xticks([1000, 1100, 1200])
+    b.set_xlabel("Raman shift (cm$^{-1}$)")
+    b.set_title("boxed region, enlarged", fontsize=7.5, color=RAMAN, pad=3)
+    panel(a, "a", dx=-0.04, dy=1.01)
+    panel(b, "b", dx=-0.04, dy=1.01)
+    save(fig, "fluorescence-measured")
+
+
+# 4b. Fluorescence is light: what the detector records, and what subtraction leaves behind
 def fig_shot_noise():
     rng = np.random.default_rng(7)
     x = np.linspace(400, 1800, 700)
@@ -294,27 +377,64 @@ def fig_shot_noise():
     raman = peak * (lorentz(x, 1003, 12, 1.0) + lorentz(x, 1450, 22, 0.55) + lorentz(x, 620, 14, 0.35)
                     + lorentz(x, 1660, 26, 0.45))
     shape = np.exp(-0.5 * ((x - 900) / 650) ** 2)
-    fig, axes = plt.subplots(1, 3, figsize=(W, 2.45), sharey=True)
-    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.2, top=0.8, wspace=0.08)
-    for ax, ratio in zip(axes, (0, 100, 1000)):
+    ratios = (0, 10, 100)
+    fig, axes = plt.subplots(2, 3, figsize=(W, 3.9), sharex=True, sharey="row")
+    fig.subplots_adjust(left=0.11, right=0.99, bottom=0.12, top=0.9, wspace=0.08, hspace=0.16)
+    for j, ratio in enumerate(ratios):
         bg = ratio * peak * shape
         counts = rng.poisson(raman + bg)
-        ax.plot(x, counts - bg, color=RAMAN, lw=0.6)
+        top, bot = axes[0, j], axes[1, j]
+        top.fill_between(x, 0, bg / 1e3, color=tone(FLUO, 0.35), lw=0)
+        top.plot(x, counts / 1e3, color=INK, lw=0.6)
+        bot.plot(x, (counts - bg) / 1e3, color=RAMAN, lw=0.6)
         snr = peak / np.sqrt(peak + ratio * peak * shape[np.argmin(abs(x - 1003))])
-        ax.set_title("no fluorescence" if ratio == 0 else f"fluorescence {ratio}× the band", fontsize=8.5, pad=14)
-        ax.text(0.5, 1.02, f"signal-to-noise {snr:.0f}" if snr >= 10 else f"signal-to-noise {snr:.1f}",
-                transform=ax.transAxes, ha="center", fontsize=7.5, color="#5b646b")
-        ax.set_xlim(400, 1800)
-        ax.set_xticks([500, 1000, 1500])
-        ax.set_ylim(-2600, 3600)
-        ax.set_yticks([-2000, 0, 2000])
-        if ax is not axes[0]:
-            ax.spines["left"].set_visible(False)
-            ax.tick_params(axis="y", length=0)
+        top.set_title("no fluorescence" if ratio == 0 else f"fluorescence {ratio}× the band", fontsize=8.5, pad=6)
+        bot.text(0.5, 0.97, f"signal-to-noise {snr:.0f}" if snr >= 10 else f"signal-to-noise {snr:.1f}",
+                 transform=bot.transAxes, ha="center", va="top", fontsize=7.5, color="#5b646b")
+        for ax in (top, bot):
+            ax.set_xlim(400, 1800)
+            ax.set_xticks([500, 1000, 1500])
+            if j:
+                ax.spines["left"].set_visible(False)
+                ax.tick_params(axis="y", length=0)
         print(f"  background {ratio}x: SNR at the 1003 band = {snr:.1f}")
-    axes[0].set_ylabel("counts after subtracting\nthe true background")
-    axes[1].set_xlabel("Raman shift (cm$^{-1}$)")
+    axes[0, 0].set_ylim(0, 112)
+    axes[0, 0].set_yticks([0, 50, 100])
+    axes[1, 0].set_ylim(-1.0, 1.7)
+    axes[1, 0].set_yticks([0, 1])
+    axes[0, 0].set_ylabel("what is recorded\n(thousand counts)")
+    axes[1, 0].set_ylabel("after subtracting\nthe background")
+    axes[0, 2].text(1100, 45, "fluorescence\nlight", ha="center", fontsize=8, color="#9a4a14")
+    axes[1, 1].set_xlabel("Raman shift (cm$^{-1}$)")
     save(fig, "shot-noise")
+
+
+# 5a. SERDS on a real sample (green paper, published on serds.ca)
+def fig_serds_measured():
+    d = published("green-paper")
+    one, two, diff, net = (np.array(d[k]) for k in ("one", "two", "diff", "net"))
+    x = np.linspace(*d["range_cm-1"], one.size)
+    fig, axes = plt.subplots(3, 1, figsize=(W, 4.4), sharex=True)
+    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.11, top=0.97, hspace=0.18)
+    a, b, c = axes
+    a.plot(x, one, color=LASER, lw=0.9)
+    a.plot(x, two, color=LASER2, lw=0.9)
+    a.set_ylim(0.25, 1.05)
+    a.text(1180, 0.93, "laser 1", color=LASER, fontsize=8)
+    a.text(1240, 0.93, "laser 2, shifted by about 10 cm$^{-1}$", color=LASER2, fontsize=8)
+    a.set_ylabel("recorded")
+    b.axhline(0, color=FRAME, lw=0.5)
+    b.plot(x, diff, color=RAMAN, lw=0.9)
+    b.set_ylabel("difference")
+    c.plot(x, net, color=RAMAN, lw=1.0)
+    c.set_ylabel("reconstructed")
+    c.set_xlabel("Raman shift (cm$^{-1}$)")
+    c.set_xlim(*d["range_cm-1"])
+    for ax, letter in zip(axes, "abc"):
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        panel(ax, letter, dx=-0.055, dy=0.88)
+    save(fig, "serds-measured")
 
 
 # 5. SERDS: two lasers, one difference, one reconstruction
@@ -480,8 +600,8 @@ def fig_coherent():
     arrow(a, (12.8, 1.5), (12.8, 9.5), LASER)
     arrow(a, (13.9, 9.5), (13.9, 0), ANTI)
     a.text(13.9, 9.8, "anti-Stokes", ha="center", fontsize=7, color=ANTI)
-    a.text(0.7, 0, "$v$ = 0", ha="right", va="center", fontsize=7)
-    a.text(0.7, 1.5, "$v$ = 1", ha="right", va="center", fontsize=7)
+    a.text(0.7, 0, r"$\mathit{v}$ = 0", ha="right", va="center", fontsize=7)
+    a.text(0.7, 1.5, r"$\mathit{v}$ = 1", ha="right", va="center", fontsize=7)
     panel(a, "a", dx=0.03, dy=0.98)
 
     d = np.linspace(-60, 60, 1200)  # detuning from the vibration, cm-1
@@ -544,6 +664,6 @@ def fig_imaging():
 
 
 if __name__ == "__main__":
-    for f in (fig_spectrum_map, fig_raman_effect, fig_instrument, fig_shot_noise, fig_serds, fig_sers_distance,
+    for f in (fig_spectrum_map, fig_raman_effect, fig_modulation, fig_instrument, fig_fluorescence_measured, fig_shot_noise, fig_serds_measured, fig_serds, fig_sers_distance,
               fig_time_gate, fig_coherent, fig_imaging):
         f()

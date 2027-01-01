@@ -1,61 +1,69 @@
 ---
-title: "Inside a Raman instrument"
-summary: "Every Raman instrument has a laser, a way to remove the laser light, a spectrograph and a detector. How each part works, and why the choice of laser wavelength decides so much."
+title: "Inside a Raman instrument, and how to choose the laser"
+summary: "Four jobs, a handful of parts and one decision that shapes everything else: which laser wavelength to use for your sample."
 date: 2027-01-01
 series: 3
 draft: false
 ---
 
-A Raman instrument has four jobs. It has to light the sample with one colour, collect what comes back, throw away the unshifted laser light, and sort the small remainder by wavelength. Figure 1a shows the usual arrangement. The parts are simple, and most of the design effort goes into the fact that the wanted signal is many orders of magnitude weaker than the light that produced it.
+A Raman instrument is trying to hear a whisper next to a loudspeaker. The laser light bouncing back is enormously brighter than the Raman light you want, and they travel the same path. Almost every part in the instrument is there to deal with that.
+
+It has four jobs: light the sample with one colour, collect what comes back, throw away the unshifted laser light and sort the rest by wavelength (Figure 1a).
 
 <figure>
-<img src="/images/writing/raman-instrument.svg" alt="Top, a schematic of a backscattering Raman instrument: laser, laser-line filter, dichroic mirror, objective and sample, then a long-pass filter, lens, slit, grating and CCD. Bottom, bars showing the wavelength range that the Raman spectrum occupies for 532, 785 and 1064 nanometre lasers, with a line at 1100 nanometres where silicon detectors stop responding." loading="lazy" />
-<figcaption><strong>Figure 1.</strong> (a) A dispersive Raman instrument in the backscattering geometry, simplified. The same objective delivers the laser and collects the scattered light. (b) Where the Stokes spectrum lands for three common lasers, calculated from the definition of the Raman shift. Dark bars mark the fingerprint region and light bars the range out to 3500 cm<sup>−1</sup>.</figcaption>
+<img src="/images/writing/raman-instrument.svg" alt="Top, a schematic of a Raman instrument: laser, laser-line filter, dichroic mirror, objective and sample, then a long-pass filter, lens, slit, grating and CCD. Bottom, the wavelength range the Raman spectrum occupies for 532, 785 and 1064 nanometre lasers, with silicon detectors stopping near 1100 nanometres." loading="lazy" />
+<figcaption>
+
+<strong>Figure 1.</strong> (a) A simplified dispersive Raman instrument. The same objective delivers the laser and collects the scattered light. (b) Where the Stokes spectrum lands for three common lasers. Dark bars mark 400–1800 cm<sup>−1</sup> and light bars the range out to 3500 cm<sup>−1</sup>.
+
+</figcaption>
 </figure>
 
 ## The laser
 
-Raman and Krishnan used sunlight, and for the next thirty years the standard source was a mercury lamp, with exposures that ran for hours. The laser changed that. Theodore Maiman demonstrated the first one in 1960,[^maiman] and within two years Porto and Wood had used a ruby laser to record Raman spectra.[^porto]
+Raman and Krishnan used sunlight, and for decades afterwards the usual source was a mercury lamp and exposures that ran for hours. Theodore Maiman demonstrated the first laser in 1960,[^maiman] and two years later Porto and Wood used a ruby laser to record Raman spectra.[^porto]
 
-A laser suits the job for three reasons. Its light is a single narrow line, so every Raman band is as sharp as the sample allows. Its wavelength is stable, so the shift axis stays put. And it can be focused to a spot about a micrometre across, which puts a great deal of light on a small amount of sample.
+A laser gives you one narrow, stable colour, so peaks stay sharp and stay put, and it focuses to a spot about a micrometre across.
 
-## Which wavelength
+## Choosing the wavelength
 
-Part 2 ended with the fourth-power law: a shorter wavelength gives more Raman signal. Two things push the other way.
+This is the decision you actually get to make, and it is a trade between three things.
 
-The first is fluorescence. Visible light excites electronic transitions in many real samples, and the fluorescence that follows can swamp the spectrum (part 4). Near-infrared photons have too little energy to excite most of those transitions.
+**Signal.** Shorter wavelengths scatter far more strongly (the fourth-power law from part 2).
 
-The second is the detector. The scattered light lands at longer wavelengths than the laser, and how far depends on the laser (Figure 1b). With 532 nm excitation the whole spectrum out to 3500 cm<sup>−1</sup> fits between 532 and 654 nm, where silicon detectors work best. With 785 nm the fingerprint region falls between 810 and 914 nm, which silicon still handles, but the C–H and O–H stretches land beyond 1000 nm, where silicon is close to its limit near 1100 nm. With 1064 nm nothing falls within silicon's range. Those instruments need an InGaAs detector, or a Fourier-transform design that uses an interferometer in place of the grating.[^hirschfeld]
+**Fluorescence.** Visible light excites electronic transitions in many real samples, and the resulting glow can swamp the spectrum (part 4). Near-infrared photons usually have too little energy to do that.
 
-This is why 785 nm became the common compromise for organic and biological samples, 532 nm the choice for inorganic materials and carbon, and 1064 nm the one for samples that fluoresce at everything shorter.
+**Detector.** Raman light comes out at longer wavelengths than the laser (Figure 1b). With a 532 nm laser everything out to 3500 cm<sup>−1</sup> falls below 654 nm, where silicon detectors work well. With 785 nm the fingerprint region is fine, but C–H and O–H stretches land beyond 1000 nm, near silicon's limit. With 1064 nm silicon sees nothing, so you need an InGaAs detector or a Fourier-transform instrument.[^hirschfeld]
 
-## Removing the laser line
+As a starting point: 532 nm for minerals, inorganics and carbon materials, 785 nm for organic and biological samples, and 1064 nm when a sample glows at everything shorter.
 
-Rayleigh scattering and stray reflections return to the instrument at the laser wavelength, far brighter than the Raman light and only a few nanometres away from it. If that light reaches the detector, it buries the spectrum.
+## Getting rid of the laser light
 
-Early instruments solved this with two or three monochromators in series, which worked and wasted most of the signal. Holographic notch filters, introduced around 1990, blocked the laser line by several orders of magnitude while passing most of the Raman light.[^carrabba] That allowed a single, efficient spectrograph, and it is a large part of why Raman instruments shrank from optical tables to benchtop boxes.[^adar] Today the same job is usually done by a dichroic mirror and a long-pass edge filter (Figure 1a). How close to the laser line the filter cuts sets the lowest shift the instrument can record, often somewhere between 50 and 200 cm<sup>−1</sup>.
+Early instruments used two or three monochromators in a row, which worked and wasted most of the signal. Holographic notch filters, introduced around 1990, could block the laser line and pass most of the Raman light.[^carrabba] That made a single efficient spectrograph possible and is a large part of why Raman instruments shrank to bench size.[^adar]
 
-A second filter sits on the laser side. It removes weak emission from the laser at other wavelengths, which would otherwise show up as false bands.
+Today a dichroic mirror and a long-pass filter usually do the job. How close to the laser line the filter cuts sets the lowest shift you can record, often 50–200 cm<sup>−1</sup>. A second filter on the laser side removes stray emission from the laser that would show up as false peaks.
 
 ## Sorting and counting
 
-The filtered light is focused on a slit, spread by a diffraction grating, and imaged on a cooled CCD. Each column of pixels receives a different wavelength, so the whole spectrum is recorded at once.[^mccreery]
+A slit, a diffraction grating and a cooled charge-coupled device (CCD) finish the job. Each column of pixels receives a different wavelength, so the whole spectrum arrives at once.[^mccreery]
 
-Three choices trade against each other here. A narrower slit gives better resolution and less light. A grating with more lines per millimetre spreads the spectrum further, which improves resolution and shortens the range that fits on the detector. A longer spectrograph improves resolution and makes the instrument larger. Most analytical instruments settle for a resolution of a few cm<sup>−1</sup>, which is narrower than typical bands of liquids and solids.
+You can buy resolution with a narrower slit, a finer grating or a longer spectrograph, and you pay in light, spectral range or size. A few cm<sup>−1</sup> is enough for most liquids and solids. The detector is cooled because heat creates electrons that look like light. You will also see occasional sharp spikes from cosmic rays; software removes them by comparing repeated exposures.
 
-The detector is cooled because thermal electrons are indistinguishable from signal, and with exposures of seconds to minutes they add up. CCDs also register cosmic rays as sharp spikes one or two pixels wide. Software removes them, usually by comparing repeated exposures.
+## Reaching the sample
 
-## Getting light to the sample
+Most analytical instruments look back along the laser path, often through a microscope. A pinhole makes it confocal, which rejects light from above and below the focus, and this is how spectra were first recorded from single living cells.[^puppels] Fibre probes take the measurement into a reactor or onto a production line. Handheld units trade resolution and sensitivity for portability.
 
-The backscattering microscope in Figure 1a is the most common geometry. Adding a pinhole at an intermediate focus makes it confocal: light from above and below the focal plane is blocked, so the spectrum comes from a volume about a micrometre across. That made it possible to record spectra from single living cells.[^puppels]
+## Calibrate before you compare
 
-Fibre-optic probes move the sampling point away from the instrument, into a reactor or onto a production line. Handheld instruments put a small laser and spectrograph in one unit and give up resolution and sensitivity for size.
+The shift axis is usually calibrated with neon or argon emission lines and then checked against a compound with well-known peaks, such as cyclohexane or polystyrene.[^hutsebaut]
 
-## Calibration
+Peak heights need correcting as well, because filters, gratings and detectors favour some wavelengths over others. Recording a source with a known spectrum gives you the correction. Skip it and relative heights from two instruments will not agree, which matters a great deal if you plan to share a model or a library between them.
 
-The shift axis depends on two numbers, the laser wavelength and the wavelength falling on each pixel. The pixel axis is usually calibrated with the emission lines of a neon or argon lamp, and the whole axis is then checked against a compound with well-known bands, such as cyclohexane or polystyrene.[^hutsebaut]
+## What to take away
 
-The intensity axis needs correcting too. Gratings, filters and the detector all respond differently at different wavelengths, so the raw spectrum is the true one multiplied by an instrument response curve. Recording a source with a known spectrum gives that curve. Without this step, relative band heights from two instruments, or two lasers, cannot be compared.
+- Pick the laser for your sample: signal favours short wavelengths, fluorescence favours long ones.
+- Check that your detector reaches the bands you care about.
+- Calibrate both axes before comparing spectra from different instruments.
 
 *Next: [the fluorescence problem](/writing/why-raman-needs-help/).*
 

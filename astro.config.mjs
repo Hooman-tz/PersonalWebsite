@@ -1,4 +1,6 @@
 import { defineConfig } from "astro/config";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 // Set SITE_URL at build time, e.g. SITE_URL=https://example.com npm run build
 export default defineConfig({
@@ -7,6 +9,9 @@ export default defineConfig({
   build: { format: "directory" },
   // Footnotes in the articles are the reference list: numbered in order of first citation.
   markdown: {
+    // $...$ and $$...$$ in the articles are typeset with KaTeX when the site is built.
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
     remarkRehype: { footnoteLabel: "References", footnoteLabelTagName: "h2", footnoteLabelProperties: {} },
   },
 });

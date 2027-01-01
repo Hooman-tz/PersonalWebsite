@@ -1,59 +1,112 @@
 ---
-title: "How Raman scattering works"
-summary: "A small share of scattered light changes colour by exactly the energy of a molecular vibration. Where that shift comes from, why it is weak, and what the two halves of a Raman spectrum mean."
+title: "How Raman scattering works, and why polarizability decides it"
+summary: "Watch molecules vibrate, see the difference between polarity and polarizability, and find out why some vibrations show up in a Raman spectrum while others never do."
 date: 2027-01-01
 series: 2
 draft: false
 ---
 
-In March 1928 C. V. Raman and K. S. Krishnan reported that when a liquid scatters light, a faint part of the scattered light has changed colour.[^raman] They used sunlight and coloured glass filters. Grigory Landsberg and Leonid Mandelstam saw the same effect in quartz that year, working independently in Moscow.[^landsberg] Adolf Smekal had predicted it from quantum theory five years earlier.[^smekal] Raman received the Nobel Prize in Physics in 1930, and the effect kept his name.
+Shine a green laser into a glass of solvent. Nearly all the light that scatters back out is the same green. A very small part is a slightly different colour, and the difference tells you which bonds are in the glass.
 
-## Where the shift comes from
+C. V. Raman and K. S. Krishnan reported this colour change in March 1928, working with sunlight and coloured filters.[^raman] Grigory Landsberg and Leonid Mandelstam found it in quartz the same year,[^landsberg] and Adolf Smekal had predicted it in 1923.[^smekal] To see why it happens you need two ideas that sound alike and mean different things.
 
-Light is an oscillating electric field. When it passes a molecule it pushes the electrons one way and the nuclei the other, and so induces a small dipole that oscillates at the light's frequency. How large that dipole is for a given field is the molecule's polarizability, *α*.
+## Polarity and polarizability are different things
 
-An oscillating dipole radiates. If *α* were constant, the radiated light would have the same frequency as the incoming light. This is Rayleigh scattering, and it accounts for almost all the scattered light.
+**Polarity** describes a molecule left alone. In hydrogen chloride the chlorine pulls the shared electrons toward itself, so one end is slightly negative and the other slightly positive. The molecule has a permanent dipole moment, $\mu$. In N<sub>2</sub> the two atoms pull equally and $\mu$ is zero.
 
-A molecule also vibrates, and for many vibrations the polarizability changes as the bonds stretch and bend. The induced dipole is then modulated at the vibrational frequency, in the way a radio carrier is modulated by a signal. The result is two weak sidebands, one below the laser frequency by the vibrational frequency and one above it.[^long]
+**Polarizability** describes how a molecule responds when pushed. Put any molecule in an electric field and the field pulls the electrons one way and the nuclei the other. That creates an extra, induced dipole, $p$, whose size is proportional to the field:
 
-The quantum picture gives the same answer (Figure 1a). The photon lifts the molecule to a short-lived virtual state, which is a distortion of the electron cloud and not one of the molecule's own levels. If the molecule returns to the level it started from, the photon leaves unchanged. If it returns one vibrational level higher, the photon leaves with less energy: Stokes scattering. If it started in an excited vibrational level and returns to the ground level, the photon leaves with more: anti-Stokes scattering.
+$$
+p = \alpha E
+$$
+
+The constant $\alpha$ is the polarizability. It measures how easily the electron cloud can be distorted. Every molecule has it, polar or not. Large atoms with loosely held electrons have a large $\alpha$; small, tightly held clouds have a small one.
 
 <figure>
-<img src="/images/writing/raman-effect.svg" alt="Left, an energy level diagram of Rayleigh, Stokes and anti-Stokes scattering through a virtual state. Right, a calculated spectrum with three Stokes bands at 218, 314 and 459 wavenumbers and three weaker anti-Stokes bands mirrored on the other side of the laser line." loading="lazy" />
-<figcaption><strong>Figure 1.</strong> (a) Rayleigh, Stokes and anti-Stokes scattering. Upward arrows are the laser photon and downward arrows the scattered photon. (b) The three low-frequency bands of carbon tetrachloride on both sides of a 532 nm laser line, calculated for 295 K. Band positions are the known ones; the Stokes heights are illustrative. The number above each anti-Stokes band is its calculated intensity relative to its Stokes partner.</figcaption>
+<img src="/images/writing/polarity-polarizability.svg" alt="Animation. Left, hydrogen chloride with a fixed permanent dipole. Right, an oscillating electric field pushes the electron clouds of two molecules back and forth, slightly for a tightly held cloud and strongly for a loosely held one, creating an induced dipole that flips with the field." />
+<figcaption>
+
+<strong>Figure 1.</strong> (a) Polarity: charge is shared unevenly even with no field. (b) Polarizability: the oscillating field of light pushes the electrons back and forth. A loosely held cloud moves farther and makes a larger induced dipole. Motion is exaggerated and slowed enormously.
+
+</figcaption>
 </figure>
 
-## The Raman shift
+The two properties are independent. Water is strongly polar (1.85 D) yet hard to polarize, about 1.5 Å<sup>3</sup>. Carbon tetrachloride has no dipole moment at all and a polarizability of about 11 Å<sup>3</sup>.[^crc]
 
-A Raman spectrum is plotted against the Raman shift, the difference in wavenumber between the laser and the scattered light:
+## Light makes the electrons oscillate
 
-<p class="eq">Δ<em>ν̃</em> = 1/<em>λ</em><sub>laser</sub> − 1/<em>λ</em><sub>scattered</sub></p>
+Light is an electric field that reverses hundreds of trillions of times per second. The induced dipole reverses with it, and an oscillating dipole radiates. If $\alpha$ stayed constant, the radiated light would have exactly the frequency of the incoming light. That is Rayleigh scattering, and it is almost all of what you get.
 
-The shift belongs to the molecule and does not depend on the laser. A band at 1000 cm<sup>−1</sup> appears at 561.9 nm with a 532 nm laser and at 851.9 nm with a 785 nm laser, and it is the same band. This is why spectra from different instruments can be compared, and it is the property that shifted-excitation methods use in part 5.
+Now let the molecule vibrate. As a bond stretches and shortens, the electrons become easier and then harder to push, so $\alpha$ rises and falls at the vibrational frequency. The induced dipole is a fast oscillation whose strength swells and shrinks slowly (Figure 2a). A wave like that is the sum of three pure frequencies: the laser frequency $\nu_0$, and two weak sidebands at $\nu_0 - \nu_v$ and $\nu_0 + \nu_v$, where $\nu_v$ is the frequency of the vibration (Figure 2b).[^long] Those sidebands are the Raman light. Radio engineers will recognise amplitude modulation.
 
-## Why anti-Stokes is weaker
+<figure>
+<img src="/images/writing/modulation.svg" alt="Three waveforms: the fast oscillating field of light, a slowly oscillating polarizability, and their product, a fast wave whose height swells and shrinks. Beside them, a spectrum with a tall central line and two short lines on either side." loading="lazy" />
+<figcaption>
 
-Anti-Stokes scattering needs a molecule that is already vibrating. Part 1 showed that at room temperature nearly all molecules sit in the lowest vibrational level, so few can take part. The ratio of the two intensities for a band at shift *ν̃* is[^long]
+<strong>Figure 2.</strong> (a) A vibration changes $\alpha$ slowly compared with the light, so the induced dipole $\alpha E$ is amplitude modulated. (b) The frequencies in that wave. Frequencies and depth of modulation are illustrative.
 
-<p class="eq"><em>I</em><sub>anti-Stokes</sub>/<em>I</em><sub>Stokes</sub> = [(<em>ν̃</em><sub>0</sub> + <em>ν̃</em>)/(<em>ν̃</em><sub>0</sub> − <em>ν̃</em>)]<sup>4</sup> exp(−<em>hcν̃</em>/<em>kT</em>)</p>
+</figcaption>
+</figure>
 
-where *ν̃*<sub>0</sub> is the laser wavenumber. For the three carbon tetrachloride bands in Figure 1b the ratio is 0.38 at 218 cm<sup>−1</sup>, 0.25 at 314 cm<sup>−1</sup> and 0.13 at 459 cm<sup>−1</sup>. By 1600 cm<sup>−1</sup> it has fallen below one in a thousand. Most instruments therefore record only the Stokes side. The ratio is still useful, because it depends on temperature and little else, so a pair of bands can act as a thermometer for the spot under the laser.
+## Which vibrations you can see
 
-## Which vibrations appear
+The rule follows directly. A vibration shows in the Raman spectrum if it *changes* the polarizability. It shows in the infrared spectrum if it *changes* the dipole moment.[^hollas] Whether the molecule is polar to begin with does not decide it.
 
-A vibration appears in the Raman spectrum if it changes the polarizability. It appears in the infrared spectrum if it changes the dipole moment. The two rules pick out different vibrations, so the two spectra complement each other.[^hollas]
+Carbon dioxide is the clearest case. It has no permanent dipole, and it has three kinds of vibration. Watch what each one does.
 
-Carbon dioxide shows it cleanly. In the symmetric stretch both oxygen atoms move outward together. The dipole stays zero while the electron cloud swells and shrinks, and the vibration appears near 1388 cm<sup>−1</sup> in the Raman spectrum only. In the antisymmetric stretch one bond shortens as the other lengthens. Now the dipole changes and the polarizability, to first order, does not, and the band appears at 2349 cm<sup>−1</sup> in the infrared only. For any molecule with a centre of symmetry, no vibration is active in both.
+<figure>
+<img src="/images/writing/co2-vibrations.svg" alt="Animation of carbon dioxide. In the symmetric stretch both oxygen atoms move out and in, the polarizability oscillates and the dipole moment stays zero. In the bend and the antisymmetric stretch the dipole moment oscillates and the polarizability stays constant to first order." />
+<figcaption>
 
-Two practical consequences follow. Symmetric, electron-rich bonds such as C=C, S–S and aromatic rings scatter strongly, which is why Raman suits carbon materials, polymers and minerals. Water has a large dipole and a small polarizability change, so it absorbs infrared strongly and scatters weakly. A Raman spectrum of a solute in water is mostly a spectrum of the solute.
+<strong>Figure 3.</strong> The vibrations of CO<sub>2</sub>. The traces show how $\mu$ and $\alpha$ change over one vibration. The bend can happen in two perpendicular planes, both at the same wavenumber; one is shown.
 
-Most of the bands that identify a compound fall between about 400 and 1800 cm<sup>−1</sup>, the fingerprint region, with C–H, N–H and O–H stretches higher up, from about 2800 to 3600 cm<sup>−1</sup>. Published tables list the assignments for common materials.[^butler]
+</figcaption>
+</figure>
 
-## The price
+In the symmetric stretch the molecule grows and shrinks, so its electrons get easier and harder to push. The two ends stay mirror images, so the dipole stays zero: Raman only. It appears as a pair of bands at 1285 and 1388 cm<sup>−1</sup>, because the stretch mixes with an overtone of the bend, an effect called Fermi resonance.
 
-Raman scattering is weak. The differential cross-section of a typical band of a common liquid, excited with visible light, is of the order of 10<sup>−30</sup> to 10<sup>−29</sup> cm<sup>2</sup> per molecule per steradian.[^mccreery] An absorption band in the infrared, or a fluorescence transition, is stronger by many orders of magnitude.
+In the antisymmetric stretch and the bend, the charge becomes lopsided first one way and then the other, so $\mu$ oscillates: infrared only. The polarizability changes equally for either direction of the motion, which cancels to first order. A molecule with a centre of symmetry like this never has a vibration that is active in both.
 
-The scattered power also depends steeply on colour: it grows with the fourth power of the scattered light's frequency.[^long] Moving the laser from 532 to 785 nm makes the same band about 4.7 times weaker, and moving to 1064 nm makes it 16 times weaker. That trade, against the advantages of longer wavelengths, shapes most choices about instruments, which is the subject of the next part.
+Two habits of Raman spectra follow. Electron-rich, symmetric bonds such as C=C, S–S and aromatic rings are strong, which suits carbon materials, polymers and minerals. Water barely shows, so you can measure things dissolved in it, which infrared spectroscopy finds hard.
+
+## Stokes, anti-Stokes and the shift
+
+In the quantum description the photon briefly distorts the molecule into a "virtual state" (Figure 4a). If the molecule ends up one vibrational level higher than it started, the photon leaves with less energy: Stokes scattering. If the molecule was already vibrating and drops back, the photon leaves with more: anti-Stokes.
+
+<figure>
+<img src="/images/writing/raman-effect.svg" alt="Left, an energy level diagram of Rayleigh, Stokes and anti-Stokes scattering through a virtual state. Right, a calculated spectrum with three Stokes bands and three weaker anti-Stokes bands mirrored on the other side of the laser line." loading="lazy" />
+<figcaption>
+
+<strong>Figure 4.</strong> (a) Rayleigh, Stokes and anti-Stokes scattering. Upward arrows are the laser photon. (b) Three bands of carbon tetrachloride around a 532 nm laser line, calculated for 295 K. Band positions are the known ones and the Stokes heights are illustrative. The number above each anti-Stokes band is its calculated intensity relative to its Stokes partner.
+
+</figcaption>
+</figure>
+
+A spectrum is plotted against the Raman shift, the difference between the laser and the scattered light:
+
+$$
+\Delta\tilde{\nu} = \frac{1}{\lambda_\text{laser}} - \frac{1}{\lambda_\text{scattered}}
+$$
+
+The shift belongs to the molecule. A 1000 cm<sup>−1</sup> band appears at 561.9 nm with a 532 nm laser and at 851.9 nm with a 785 nm laser, and it is the same band. Part 5 exploits exactly this.
+
+Anti-Stokes light is weaker because few molecules are vibrating before the laser arrives. The ratio is[^long]
+
+$$
+\frac{I_\text{anti-Stokes}}{I_\text{Stokes}} = \left(\frac{\tilde{\nu}_0 + \tilde{\nu}}{\tilde{\nu}_0 - \tilde{\nu}}\right)^{4} \exp\!\left(-\frac{hc\tilde{\nu}}{kT}\right)
+$$
+
+where $\tilde{\nu}_0$ is the laser wavenumber, $\tilde{\nu}$ the shift, $k$ the Boltzmann constant and $T$ the temperature. Because it depends on temperature and little else, a pair of bands can serve as a thermometer for the spot under the laser.
+
+## Why the signal is so faint
+
+A typical Raman cross-section for a common liquid in visible light is of the order of 10<sup>−30</sup> to 10<sup>−29</sup> cm<sup>2</sup> per molecule per steradian, many orders of magnitude below a strong absorption.[^mccreery] It also falls with the fourth power of the scattered frequency.[^long] Going from a 532 nm to a 785 nm laser makes the same band about 4.7 times weaker. Choosing a laser is a trade against that number, as the next part shows.
+
+## What to take away
+
+- Polarity is a permanent dipole. Polarizability is how easily a field can create one.
+- A vibration is Raman active when it changes the polarizability, and infrared active when it changes the dipole moment.
+- Most bands used to identify compounds fall at 400–1800 cm<sup>−1</sup>, with C–H, N–H and O–H stretches higher up.[^butler]
 
 *Next: [inside a Raman instrument](/writing/inside-a-raman-instrument/).*
 
@@ -64,3 +117,4 @@ The scattered power also depends steeply on colour: it grows with the fourth pow
 [^hollas]: Hollas, J. M. *Modern Spectroscopy*, 4th ed.; Wiley: Chichester, U.K., 2004.
 [^butler]: Butler, H. J.; Ashton, L.; Bird, B.; Cinque, G.; Curtis, K.; Dorney, J.; Esmonde-White, K.; Fullwood, N. J.; Gardner, B.; Martin-Hirsch, P. L.; Walsh, M. J.; McAinsh, M. R.; Stone, N.; Martin, F. L. Using Raman Spectroscopy to Characterize Biological Materials. *Nat. Protoc.* **2016**, *11*, 664–687. DOI: [10.1038/nprot.2016.036](https://doi.org/10.1038/nprot.2016.036)
 [^mccreery]: McCreery, R. L. *Raman Spectroscopy for Chemical Analysis*; Wiley: New York, 2000. DOI: [10.1002/0471721646](https://doi.org/10.1002/0471721646)
+[^crc]: *CRC Handbook of Chemistry and Physics*, 97th ed.; Haynes, W. M., Ed.; CRC Press: Boca Raton, FL, 2016.

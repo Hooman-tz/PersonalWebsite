@@ -1,55 +1,59 @@
 ---
-title: "Pump and probe: CARS and SRS microscopy"
-summary: "Two synchronized laser pulses can drive a vibration instead of waiting for it to scatter. That makes Raman imaging fast enough for living tissue. How CARS and SRS work, and how their signals differ."
+title: "CARS and SRS: two lasers that push molecules in step"
+summary: "Ordinary Raman imaging is slow. Driving a vibration with two synchronized pulses makes it fast enough for living tissue. Here is how the two main methods work and differ."
 date: 2027-01-01
 series: 8
 draft: false
 ---
 
-Everything so far has been spontaneous Raman scattering: one laser goes in, and a few photons happen to scatter with a shift. For a single spectrum that is fine. For an image it is slow, since a map of 256 by 256 points at one second each takes 18 hours.
+You want a chemical image of a piece of tissue, 256 by 256 points. At one second per point, ordinary Raman microscopy needs 18 hours, and your sample will not wait.
 
-Coherent Raman methods attack the speed. They use two laser beams to drive a chosen vibration, so that all the molecules in the focus scatter together.
+The problem is that spontaneous Raman scattering leaves it to chance. Coherent methods stop waiting and drive the vibration on purpose.
 
-## Driving a vibration with two colours
+## Push at the right rhythm
 
-Take two pulsed beams, a pump at frequency *ω*<sub>p</sub> and a second beam at a lower frequency *ω*<sub>S</sub>, called the Stokes beam because it sits where Stokes scattering would appear. Overlap them in time and focus them to the same spot. Their combined intensity beats at the difference frequency, *ω*<sub>p</sub> − *ω*<sub>S</sub>.
+Think of pushing a child on a swing. Push at the swing's own rhythm and the motion builds.
 
-When that difference matches a molecular vibration, the beat pushes the vibration in step with itself, and every molecule in the focus oscillates with the same phase. In spontaneous scattering each molecule acts alone, with random phase. The driven, in-phase vibration interacts with the light far more strongly, and the result can be read in two ways (Figure 1a).
+To do this to a bond you use two pulsed beams: a pump at frequency $\omega_\mathrm{p}$ and a lower-frequency "Stokes" beam at $\omega_\mathrm{S}$. Overlapped in time and focused on one spot, their combined intensity beats at the difference, $\omega_\mathrm{p} - \omega_\mathrm{S}$. Tune that difference to a molecular vibration and the beat pushes it. All the molecules in the focus now vibrate in step, and they interact with light far more strongly than molecules vibrating at random. You can read the result in two ways (Figure 1a).
 
 <figure>
-<img src="/images/writing/coherent-raman.svg" alt="Left, energy level diagrams for spontaneous Raman, stimulated Raman scattering and coherent anti-Stokes Raman scattering. Right, calculated line shapes: a symmetric SRS band, and CARS bands that become more lopsided, with a dip on one side, as the nonresonant background grows." loading="lazy" />
-<figcaption><strong>Figure 1.</strong> (a) Spontaneous Raman scattering, stimulated Raman scattering (SRS) and coherent anti-Stokes Raman scattering (CARS). Solid arrows are laser photons, and the dotted arrow is a spontaneously scattered one. (b) Calculated line shapes for one vibration with a half-width of 5 cm<sup>−1</sup>. The CARS curves are for a nonresonant background of 0, 0.5 and 1.5 times the peak resonant amplitude, lightest to darkest, each normalized to its own maximum.</figcaption>
+<img src="/images/writing/coherent-raman.svg" alt="Left, energy level diagrams for spontaneous Raman, stimulated Raman scattering and coherent anti-Stokes Raman scattering. Right, line shapes: a symmetric SRS band, and CARS bands that become lopsided with a dip on one side as the nonresonant background grows." loading="lazy" />
+<figcaption>
+
+<strong>Figure 1.</strong> (a) Spontaneous Raman, stimulated Raman scattering (SRS) and coherent anti-Stokes Raman scattering (CARS). Solid arrows are laser photons. (b) Calculated line shapes for a vibration with a half-width of 5 cm<sup>−1</sup>. The CARS curves have a nonresonant background of 0, 0.5 and 1.5 times the peak resonant amplitude, lightest to darkest.
+
+</figcaption>
 </figure>
 
-## CARS: new light at a new colour
+## CARS: look for a new colour
 
-In coherent anti-Stokes Raman scattering, a second pump photon scatters off the driven vibration and leaves with extra energy, at 2*ω*<sub>p</sub> − *ω*<sub>S</sub>. That is bluer than both input beams, so it is easy to separate with a filter, and bluer than any one-photon fluorescence, which always appears on the red side.
+In CARS a second pump photon scatters off the driven vibration and leaves at $2\omega_\mathrm{p} - \omega_\mathrm{S}$. That is bluer than both lasers, so a filter picks it out easily, and one-photon fluorescence, which is always redder than the excitation, stays out of the way.
 
-Maker and Terhune observed the effect in 1965.[^maker] Duncan, Reintjes and Manuccia built a microscope around it in 1982,[^duncan] and the method took off in 1999 when Zumbusch, Holtom and Xie showed three-dimensional imaging with tightly focused near-infrared beams.[^zumbusch]
+Maker and Terhune observed the effect in 1965,[^maker] Duncan, Reintjes and Manuccia built a microscope on it in 1982,[^duncan] and Zumbusch, Holtom and Xie made three-dimensional imaging practical in 1999.[^zumbusch]
 
-CARS has one built-in problem. The electrons of everything in the focus, including water, respond to the three fields and produce light at the same anti-Stokes frequency whether or not a vibration is in resonance. This nonresonant background interferes with the resonant signal. The measured line shape is the square of their sum, and it comes out lopsided, with its peak pulled to one side and a dip on the other (Figure 1b). In the calculated curves the peak moves by 2 cm<sup>−1</sup> when the background is half the resonant amplitude and by nearly 4 cm<sup>−1</sup> when it is one and a half times. CARS spectra therefore do not match spontaneous Raman spectra directly. The signal also grows with the square of concentration, which favours dense species such as lipid droplets and makes dilute ones hard to see.[^evans]
+The catch is a background that has nothing to do with your vibration. Electrons in everything at the focus, water included, produce light at the same colour. It mixes with the real signal and bends the peak: the maximum shifts and a dip appears beside it (Figure 1b). So a CARS spectrum does not match an ordinary Raman spectrum. The signal also grows with the square of concentration, which is good for dense things such as lipid droplets and poor for dilute ones.[^evans]
 
-## SRS: a small change in the beams themselves
+## SRS: look for a tiny change in the lasers
 
-Stimulated Raman scattering looks at the two input beams. Each time a molecule is driven into its vibration, one pump photon is lost and one Stokes photon is gained. At resonance the pump comes out slightly weaker and the Stokes beam slightly stronger. The effect was identified in 1962, soon after the laser, when organic liquids in an intense ruby laser beam emitted new lines shifted by their Raman frequencies.[^eckhardt]
+Every time a molecule is driven into its vibration, one pump photon disappears and one Stokes photon appears. SRS measures that loss or gain. The effect was identified in 1962, soon after the laser.[^eckhardt]
 
-In a microscope the change is tiny, often less than one part in ten thousand of the beam, and it sits under laser noise that is much larger. The solution is a pump–probe measurement. One beam is switched on and off at megahertz frequencies, where the laser is quiet, and a lock-in amplifier picks out the matching modulation that appears on the other beam. Ploetz and co-workers demonstrated SRS microscopy with femtosecond pulses in 2007,[^ploetz] and Freudiger and co-workers showed in 2008 that megahertz modulation made it sensitive enough for biological imaging.[^freudiger] Two years later the same group reached video rate on living skin.[^saar]
+The change is often smaller than one part in ten thousand and buried in laser noise. The fix is neat: switch one beam on and off millions of times a second and use a lock-in amplifier to find the same flicker appearing on the other. Ploetz and co-workers demonstrated SRS microscopy in 2007,[^ploetz] Freudiger and co-workers showed in 2008 that fast modulation made it sensitive enough for biology,[^freudiger] and two years later the same group imaged living skin at video rate.[^saar]
 
-The SRS signal has three convenient properties. No energy is exchanged away from a vibrational resonance, so there is no nonresonant background of the CARS kind, although other pump–probe effects such as two-photon absorption can add a background in some samples. The line shape is the same as in spontaneous Raman (Figure 1b), so existing spectra and assignments carry over. And the signal is proportional to concentration, which makes images straightforward to quantify.[^cheng]
+SRS behaves the way a chemist would hope. Its spectrum has the same shape as ordinary Raman, the signal is proportional to concentration and there is no CARS-type background,[^cheng] although effects such as two-photon absorption can add one in some samples.
 
-## What you give up
+## The price
 
-A coherent Raman microscope needs two picosecond or femtosecond lasers, synchronized and overlapped in space and time. It is more expensive and harder to keep aligned than a spontaneous Raman microscope.
+You need two synchronized picosecond or femtosecond lasers kept precisely overlapped. In the basic form you get one vibration at a time, often the CH<sub>2</sub> stretch of lipids near 2850 cm<sup>−1</sup>; a full spectrum means retuning or a broadband setup.[^camp] And it is not a trace method: it images abundant things such as lipids, proteins and water.
 
-In its basic form it also measures one vibration at a time. Where a spontaneous spectrum gives every band at once, an SRS image is a map of one band, often the CH<sub>2</sub> stretch of lipids near 2850 cm<sup>−1</sup>. Recording a spectrum means tuning a laser and imaging again, or using broadband pulses and more elaborate detection.[^camp]
+Where it shines is fresh tissue. Stimulated Raman histology images surgical specimens in two bands and colours them to look like stained slides, within minutes and with no dyes.[^orringer] Combined with a neural network, it has been tested for diagnosing brain tumours during surgery.[^hollon]
 
-And it is not a trace method. The molecules that coherent Raman images well are the abundant ones: lipids, proteins, water, and drugs or labelled molecules at high local concentration.
+You may also meet "pump–probe Raman" meaning something else: femtosecond stimulated Raman spectroscopy, where a first pulse starts a reaction and a Raman measurement follows at a chosen delay.[^kukura] That experiment resolves time, and the microscope resolves space.
 
-## What it is used for
+## What to take away
 
-Speed and the absence of labels suit fresh tissue. Stimulated Raman histology images unprocessed surgical specimens in two bands and colours them to resemble the stained sections that pathologists read, within minutes and without freezing, sectioning or dyes.[^orringer] Combined with a neural network, it has been tested for diagnosing brain tumours during an operation.[^hollon]
-
-"Pump–probe Raman" also has a second meaning. In femtosecond stimulated Raman spectroscopy a first pulse starts a photochemical reaction and a stimulated Raman measurement follows at a chosen delay, giving vibrational spectra of molecules as they react.[^kukura] The optics are related and the purpose differs: that experiment resolves time, and the microscope resolves space.
+- Coherent Raman drives a vibration with two lasers, which makes imaging much faster.
+- CARS gives a new colour with a distorting background. SRS gives ordinary Raman line shapes.
+- Both suit abundant molecules and one or a few bands at a time.
 
 *Next: [Raman imaging, and how to choose a method](/writing/raman-imaging-and-choosing-a-method/).*
 
