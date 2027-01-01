@@ -11,7 +11,7 @@
   --accent: #c6f432;
   --accent-ink: #4a6300; /* accent text on paper, AA contrast */
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --max: 80rem;
+  --max: max(80rem, 84vw); /* on a wide window the content fills 84% of it */
   --display: "Anybody Variable", "Arial Narrow", system-ui, sans-serif;
   --font: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -279,6 +279,7 @@ ul.plain li { margin-bottom: 0.35rem; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 1.5rem 0; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--line); }
 .prose th { font-weight: 650; border-bottom-color: var(--ink-soft); }
+@media (max-width: 640px) { .prose table { display: block; overflow-x: auto; font-size: 0.85rem; } }
 .prose sup { line-height: 0; font-size: 0.72em; }
 .prose sup a { text-decoration: none; color: var(--accent-ink); padding: 0 0.05em; }
 .prose .footnotes { margin-top: 3rem; border-top: 1px solid var(--line); }
@@ -290,6 +291,8 @@ ul.plain li { margin-bottom: 0.35rem; }
 .post-nav div:last-child { text-align: right; }
 .post-nav span { display: block; font-size: 0.95rem; color: var(--ink-soft); }
 .post-note { color: var(--ink-soft); max-width: 68ch; margin: 0 0 1rem; }
+/* In rem, so the column grows with the text on a large window and the line stays near 85 characters. */
+.post { max-width: 50rem; }
 .post-list + .post-group { margin-top: 3.5rem; }
 .post-meta { color: var(--ink-soft); }
 
