@@ -11,13 +11,15 @@
   --accent: #c6f432;
   --accent-ink: #4a6300; /* accent text on paper, AA contrast */
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --max: 1280px;
+  --max: 80rem;
   --display: "Anybody Variable", "Arial Narrow", system-ui, sans-serif;
   --font: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* Past 1600 px wide, everything grows with the window, up to three quarters larger. */
+@media screen and (min-width: 1600px) { html { font-size: clamp(100%, min(100% + (100vw - 1600px) * 0.007, 2.3vh), 175%); } }
 @view-transition { navigation: auto; }
 
 body {
@@ -127,7 +129,7 @@ section { padding: clamp(4rem, 9vw, 8rem) 0; }
 .lens-head .lens-hint { margin-top: 0.5rem; color: var(--cream); font-weight: 600; }
 .lens-kit { display: grid; gap: 0.6rem; width: min(100%, 25rem); }
 .lens-kit[hidden] { display: none; }
-.lens-kit fieldset { display: grid; grid-template-columns: 1fr 1.25fr 1.4fr; margin: 0; padding: 0; border: 1.5px solid #8b9670; border-radius: 6px; }
+.lens-kit fieldset { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border: 1.5px solid #8b9670; border-radius: 6px; }
 .lens-kit fieldset label { position: relative; cursor: pointer; text-align: center; }
 .lens-kit fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .lens-kit fieldset span { display: block; padding: 0.6rem 0.4rem; border-radius: 4px; font-size: 1rem; line-height: 1.5; white-space: nowrap; }
@@ -137,7 +139,7 @@ section { padding: clamp(4rem, 9vw, 8rem) 0; }
 .lens-focal input { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--accent); }
 .lens-focal output { width: 4.2rem; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 .lens-kit p { font-size: 1rem; line-height: 1.4; min-height: 2.8em; }
-.beam--lens .bench { width: 100%; height: clamp(450px, 65svh, 640px); }
+.beam--lens .bench { width: 100%; height: clamp(28rem, 65svh, 40rem); }
 .targets { position: relative; padding-inline: var(--gutter); }
 .targets a { display: block; padding: 0.4rem 0; text-decoration: none; line-height: 1.25; }
 .targets b { display: block; text-wrap: balance; font-size: 1.2rem; font-weight: 650; }

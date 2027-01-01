@@ -8,7 +8,7 @@
 // (research.fs.usda.gov/treesearch/54403), with heights set from its very strong to weak ratings.
 // Milk uses main fat, protein and lactose band positions from the literature, with
 // heights chosen by eye. The noise is simulated and averages down as scans add up.
-import { CREAM, fit, loop, rgb, still } from "./light";
+import { CREAM, fit, loop, rem, rgb, still } from "./light";
 
 const root = document.querySelector<HTMLElement>("[data-raman]");
 if (root) start(root);
@@ -71,7 +71,7 @@ function start(root: HTMLElement) {
   const chip = [GX + ends[0] * F.camera, GX + ends[1] * F.camera];
 
   let w = 0, h = 0, dpr = 1, small = false;
-  let scale = 1, ox = 0, oy = 0;
+  let scale = 1, ox = 0, oy = 0, em = 1;
   let plot = { x: 0, y: 0, w: 0, h: 0 };
 
   // Visitor state. "part" is the optic being touched, "pick" the sample wanted.
@@ -315,7 +315,7 @@ function start(root: HTMLElement) {
 
     // Part names stay out of the way until someone points at the optics.
     if (small || !near) return;
-    ctx.font = `500 ${14 / scale}px "Instrument Sans Variable", system-ui, sans-serif`;
+    ctx.font = `500 ${(14 * em) / scale}px "Instrument Sans Variable", system-ui, sans-serif`;
     const name = (text: string, x: number, y: number, align: CanvasTextAlign, live = false) => {
       ctx.textAlign = align;
       ctx.fillStyle = live ? "#c6f432" : "#d3dcbc";
@@ -362,18 +362,19 @@ function start(root: HTMLElement) {
     path([[x, y + ph], [x + pw, y + ph]]); ctx.stroke();
     ctx.fillStyle = "#d3dcbc";
     ctx.textAlign = "center";
-    ctx.font = `500 ${small ? 12 : 13}px "Instrument Sans Variable", system-ui, sans-serif`;
-    for (let shift = pw < 330 ? 1000 : 500; shift <= 3000; shift += pw < 330 ? 1000 : 500) {
+    ctx.font = `500 ${(small ? 12 : 13) * em}px "Instrument Sans Variable", system-ui, sans-serif`;
+    const tight = pw < 370 * em, step = !small && tight ? 1000 : 500;
+    for (let shift = step; shift <= 3000; shift += step) {
       const tx = x + pw * across(shift);
       path([[tx, y + ph], [tx, y + ph + 5]]); ctx.stroke();
-      ctx.fillText(String(shift), tx, y + ph + 18);
+      ctx.fillText(String(shift), tx, y + ph + 18 * em);
     }
     // Phones have no caption, so the note goes in the gap between the two arms.
     if (small) return ctx.fillText("Simulated", ox + scale * 840, oy + scale * 200);
     ctx.textAlign = "right";
-    ctx.fillText("Raman shift (cm\u207b\u00b9)", x + pw, y + ph + (pw < 330 ? 58 : 40));
+    ctx.fillText("Raman shift (cm\u207b\u00b9)", x + pw, y + ph + (tight ? 58 : 40) * em);
     ctx.textAlign = "left";
-    ctx.fillText(`${SAMPLES[current].name}, simulated, ${Math.min(scans, 90)} exposures`, x, y + ph + 40);
+    ctx.fillText(`${SAMPLES[current].name}, simulated, ${Math.min(scans, 90)} exposures`, x, y + ph + 40 * em);
   };
 
   // Easing runs on elapsed time, so it feels the same on 60 and 120 Hz screens. The
@@ -451,6 +452,7 @@ function start(root: HTMLElement) {
     root.style.setProperty("--beam-top", `${header?.offsetHeight ?? 0}px`);
     intro = matchMedia("(max-width: 640px)").matches ? pin.querySelector<HTMLElement>(".beam-top")?.offsetHeight ?? 0 : 0;
     root.style.setProperty("--intro", `${intro}px`);
+    em = rem();
     w = bench.clientWidth;
     h = bench.clientHeight;
     small = matchMedia("(max-width: 900px)").matches;

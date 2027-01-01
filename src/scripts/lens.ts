@@ -1,14 +1,14 @@
-// One lens at a time. The light is a point source, traced element by element to a
-// screen beside the results. Each ring marks the spot whose image falls on one result,
+// One lens at a time. The light is a point source, traced through the lens to a screen
+// beside the results. Each ring marks the spot whose image falls on one result,
 // upside down as a real lens would have it.
 //
 // The aberrations are simplified and exaggerated enough to see: the single lens focuses
-// blue before red and its edge rays early, the achromatic doublet corrects most of the
-// colour, and the three-element lens (positive, negative, positive) corrects both.
+// blue before red and its edge rays early, and the achromatic doublet corrects most of
+// the colour.
 //
 // Everything is worked out as (along the axis, across it). Wide screens run the axis
 // left to right; phones run it top to bottom, with the results listed underneath.
-import { CREAM, fit, loop, rgb, still } from "./light";
+import { CREAM, fit, loop, rem, rgb, still } from "./light";
 
 const root = document.querySelector<HTMLElement>("[data-lens]");
 if (root) start(root);
@@ -28,13 +28,10 @@ function start(root: HTMLElement) {
   const about = kit.querySelector<HTMLElement>("[data-about]")!;
   kit.hidden = false;
 
-  // at: position along the axis in lens radii. power: share of the total. size: radius.
-  interface Element { at: number; power: number; size: number }
-  interface Lens { about: string; colour: (nm: number) => number; edge: number; elements: Element[] }
+  interface Lens { about: string; colour: (nm: number) => number; edge: number }
   const LENSES: Record<string, Lens> = {
-    single: { about: "Blue focuses before red (chromatic aberration), and edge rays focus short (spherical).", colour: (nm) => (550 - nm) * 0.0006, edge: 0.05, elements: [{ at: 0, power: 1, size: 1 }] },
-    doublet: { about: "Crown and flint glass cemented together, so red and blue share a focus.", colour: (nm) => -(((nm - 550) / 100) ** 2) * 0.004, edge: 0.022, elements: [{ at: 0, power: 1, size: 1 }] },
-    triplet: { about: "A Cooke triplet: a negative element between two positive ones reduces both errors.", colour: () => 0, edge: 0, elements: [{ at: -0.2, power: 1, size: 1 }, { at: 0, power: -0.75, size: 0.86 }, { at: 0.2, power: 0.95, size: 0.94 }] },
+    single: { about: "Blue focuses before red (chromatic aberration), and edge rays focus short (spherical).", colour: (nm) => (550 - nm) * 0.0006, edge: 0.05 },
+    doublet: { about: "Crown and flint glass cemented together, so red and blue share a focus.", colour: (nm) => -(((nm - 550) / 100) ** 2) * 0.004, edge: 0.022 },
   };
   let type = "single";
 
@@ -47,51 +44,26 @@ function start(root: HTMLElement) {
   const goal = { x: 0, y: 0 }, now = { x: 0, y: 0 };
   let focused = -1, touched = false;
 
-  // Half the thickness of an element at height v. Negative elements are thin in the middle.
-  const thick = (e: Element, v: number) => {
-    const u = Math.min(1, (v / (r * e.size)) ** 2);
-    const alone = LENSES[type].elements.length === 1;
-    return 2 + bulge * (alone ? 1 : 0.42) * (e.power > 0 ? 1 - u : u);
-  };
-  const depth = () => bulge * 1.1 + (LENSES[type].elements.length > 1 ? 0.2 * r : 0);
+  // Half the thickness of the glass at height v.
+  const thick = (v: number) => 2 + bulge * (1 - Math.min(1, (v / r) ** 2));
 
   type Path = [number, number][];
-  // From a source through height v on the first element to the screen. "ideal" leaves
-  // out the aberrations, which is what decides whether a result counts as in focus.
+  // From a source through height v on the lens to the screen. "ideal" leaves out the
+  // aberrations, which is what decides whether a result counts as in focus.
   const trace = (x: number, y: number, v: number, nm = 550, ideal = false) => {
-    const lens = LENSES[type], path: Path = [[x, y]];
-    let px = x, height = v, slope = 0;
-    for (const [i, e] of lens.elements.entries()) {
-      const plane = glass + e.at * r;
-      if (i === 0) slope = (v - y) / (plane - x);
-      else height += slope * (plane - px);
-      if (!ideal && Math.abs(height) > r * e.size) { path.push([plane, height]); return { path, land: NaN, slope }; } // stopped by the mount
-      const t = thick(e, height);
-      const wrong = ideal ? 0 : lens.colour(nm) + lens.edge * (height / r) ** 2;
-      const after = slope - height * strength * e.power * (1 + wrong);
-      path.push([plane - t, height - slope * t], [plane + t, height + after * t]);
-      slope = after;
-      px = plane;
-    }
-    const land = height + slope * (screen - px);
-    path.push([screen, land]);
-    return { path, land, slope };
+    const lens = LENSES[type], t = thick(v), slope = (v - y) / (glass - x);
+    const wrong = ideal ? 0 : lens.colour(nm) + lens.edge * (v / r) ** 2;
+    const after = slope - v * strength * (1 + wrong), land = v + after * (screen - glass);
+    const path: Path = [[x, y], [glass - t, v - slope * t], [glass + t, v + after * t], [screen, land]];
+    return { path, land };
   };
-  // Finds the strength that images the ring plane onto the screen.
+  // The thin-lens equation: the strength that images the ring plane onto the screen.
   const solve = () => {
-    const past = () => trace(rings, 0, 1, 550, true).land < 0;
-    // Walk up to the first focus: a much stronger lens would focus twice on the way.
-    strength = 1e-4;
-    while (!past() && strength < 1) strength *= 1.05;
-    let weak = strength / 1.05, strong = strength;
-    for (let i = 0; i < 30; i++) {
-      strength = (weak + strong) / 2;
-      if (past()) strong = strength; else weak = strength;
-    }
-    scale = trace(rings, 1, 0, 550, true).land;
-    const focal = 1 / Math.abs(trace(-1e7, 0, 1, 550, true).slope);
-    bulge = Math.min(0.34 * r, (phone ? 0.075 : 0.14) * r * (r / focal));
-    readout.textContent = `${Math.round(focal)} mm`;
+    const before = glass - rings, behind = screen - glass;
+    strength = 1 / before + 1 / behind;
+    scale = -behind / before;
+    bulge = Math.min(0.34 * r, (phone ? 0.075 : 0.14) * r * r * strength);
+    readout.textContent = `${Math.round(1 / strength)} mm`;
   };
 
   const image = (i: number) => (i - (items.length - 1) / 2) * pitch;
@@ -150,7 +122,7 @@ function start(root: HTMLElement) {
       path.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
       ctx.stroke();
     };
-    // White light in; after the first element each colour goes its own way.
+    // White light in; after the lens each colour goes its own way.
     heights.forEach((v) => line(trace(now.x, now.y, v).path.slice(0, 2)));
     WAVES.forEach((nm) => {
       ctx.strokeStyle = `rgba(${rgb(nm).join(",")},.15)`;
@@ -173,36 +145,34 @@ function start(root: HTMLElement) {
     dot(screen, land, 40, sharp);
     ctx.globalCompositeOperation = "source-over";
 
-    LENSES[type].elements.forEach((e) => {
-      const plane = glass + e.at * r, size = r * e.size, steps = 40;
-      const v = (i: number) => -size + (2 * size * i) / steps;
-      const T = thick(e, 0);
-      const face = (x: (v: number) => number, down: boolean) => { for (let i = 0; i <= steps; i++) { const u = v(down ? i : steps - i); ctx.lineTo(plane + x(u), u); } };
-      const g = ctx.createLinearGradient(plane - T, 0, plane + T, 0);
-      g.addColorStop(0, "rgba(241,244,230,.34)");
-      g.addColorStop(0.3, "rgba(241,244,230,.07)");
-      g.addColorStop(0.75, "rgba(241,244,230,.05)");
-      g.addColorStop(1, "rgba(241,244,230,.26)");
-      ctx.strokeStyle = CREAM;
-      ctx.lineWidth = 1.75;
-      ctx.lineJoin = "round";
-      ctx.beginPath();
-      face((u) => thick(e, u), true);
-      face((u) => -thick(e, u), false);
-      ctx.closePath();
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.stroke();
-      if (type !== "doublet") return;
+    const steps = 40, T = thick(0);
+    const v = (i: number) => -r + (2 * r * i) / steps;
+    const face = (x: (v: number) => number, down: boolean) => { for (let i = 0; i <= steps; i++) { const u = v(down ? i : steps - i); ctx.lineTo(glass + x(u), u); } };
+    const g = ctx.createLinearGradient(glass - T, 0, glass + T, 0);
+    g.addColorStop(0, "rgba(241,244,230,.34)");
+    g.addColorStop(0.3, "rgba(241,244,230,.07)");
+    g.addColorStop(0.75, "rgba(241,244,230,.05)");
+    g.addColorStop(1, "rgba(241,244,230,.26)");
+    ctx.strokeStyle = CREAM;
+    ctx.lineWidth = 1.75;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    face((u) => thick(u), true);
+    face((u) => -thick(u), false);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.stroke();
+    if (type === "doublet") {
       // The second glass, cemented to the back: hollow in front, flat behind.
       ctx.beginPath();
-      face((u) => thick(e, u), true);
+      face((u) => thick(u), true);
       face(() => T + r * 0.035, false);
       ctx.closePath();
       ctx.fillStyle = "rgba(198,244,50,.16)";
       ctx.fill();
       ctx.stroke();
-    });
+    }
 
     mark(sharp > 0.55 ? items.findIndex((_, i) => Math.abs(land - image(i)) < pitch * 0.3) : -1);
   };
@@ -222,7 +192,7 @@ function start(root: HTMLElement) {
       goal.x = rings;
       goal.y = Math.max(ring(items.length - 1), Math.min(ring(0), p.y));
     } else {
-      if (p.x > glass - depth() - 10) return; // past the lens the light stays put, so the results can be reached
+      if (p.x > glass - bulge * 1.1 - 10) return; // past the lens the light stays put, so the results can be reached
       const i = nearest(p.y);
       if (Math.hypot(p.x - rings, p.y - ring(i)) < 34) return aim(i);
       goal.x = p.x;
@@ -272,10 +242,10 @@ function start(root: HTMLElement) {
     } else {
       middle = h / 2;
       screen = list.offsetLeft - 28;
-      const left = Math.max(48, (w - 1236) / 2 + 60);
+      const em = rem(), left = Math.max(48, (w - 1236 * em) / 2 + 60 * em);
       glass = left + (screen - left) * 0.56;
-      r = Math.min(h * 0.46, 250);
-      pitch = Math.min(88, (h - 20) / items.length);
+      r = Math.min(h * 0.46, 250 * em);
+      pitch = Math.min(88 * em, (h - 20) / items.length);
       // At the longest focal length the outer rings still have to fit on the canvas.
       const reach = ((screen - glass) * (h / 2 - 34)) / (pitch * (items.length - 1) / 2);
       range = [glass - Math.max(150, r * 0.72), Math.max(left, glass - reach)];

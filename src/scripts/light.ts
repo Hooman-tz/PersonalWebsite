@@ -27,6 +27,9 @@ export function loop(root: Element, draw: (time: number) => void) {
   return queue;
 }
 
+// Text size relative to the usual 16 px: it grows on very large windows.
+export const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+
 // Sizes the canvas for the screen's pixel density and returns that density.
 export function fit(canvas: HTMLCanvasElement, w: number, h: number) {
   const dpr = Math.min(devicePixelRatio || 1, 2);

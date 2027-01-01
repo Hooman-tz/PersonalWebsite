@@ -18,7 +18,7 @@ const results = [
     <div class="lens-kit" data-kit hidden>
       <fieldset>
         <legend class="sr-only">Lens</legend>
-        {[["single", "Single"], ["doublet", "Achromatic"], ["triplet", "Multi-element"]].map(([value, label], i) => (
+        {[["single", "Single"], ["doublet", "Achromatic"]].map(([value, label], i) => (
           <label><input type="radio" name="lens" value={value} checked={i === 0} /><span>{label}</span></label>
         ))}
       </fieldset>
