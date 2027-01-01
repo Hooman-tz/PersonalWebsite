@@ -46,6 +46,21 @@ Figure 2 uses simulated data, where the right answer is known, so you can check 
 
 The rebuilt peaks come out a little lower and broader, because taking copies 10 cm<sup>−1</sup> apart and integrating smooths over that width. The baseline also wanders slightly, since integration adds up noise from left to right. Some analyses skip the rebuilding and give the difference spectrum straight to a model.
 
+## The same trick on other real samples
+
+One good example can be luck, so Figure 3 shows four samples from our lab. In every conventional spectrum the fluorescence sets the overall shape, and the Raman bands are small bumps or cannot be seen at all. The difference spectra are centred on zero, with up-down pairs where bands were hiding.
+
+<figure>
+<img src="/images/writing/serds-samples.svg" alt="Four measured samples: orange paper, oak leaf, wood pulp and red wine. On the left, each conventional spectrum is a broad fluorescence hill. On the right, each SERDS difference spectrum is flat around zero with sharp up and down features at the bands." loading="lazy" />
+<figcaption>
+
+<strong>Figure 3.</strong> Conventional spectra (left) and SERDS difference spectra (right) of four samples, measured. The orange paper is the sample in part 4. Each panel has its own vertical scale. Data: Grant Lab, serds.ca.
+
+</figcaption>
+</figure>
+
+The red wine is the honest case. Its fluorescence is so strong that the noise left after subtraction is large, and only the sharpest features stand clearly above it, such as the one near 880 cm<sup>−1</sup>, where ethanol has a strong band.
+
 ## Choosing the shift
 
 Too small a shift and the two copies of a peak nearly cancel. Too large and neighbouring pairs overlap. Zhao, Carrabba and Allen found the best shift to be comparable to the width of the main peaks,[^zhao] which for liquids and solids is typically around 10 cm<sup>−1</sup>.

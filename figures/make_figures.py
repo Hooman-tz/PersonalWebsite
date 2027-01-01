@@ -801,7 +801,67 @@ def fig_mapping():
     save(fig, "raman-mapping")
 
 
+def fig_mapping_measured():
+    """A real SERDS map of a rock: photo, four component maps and their recovered signatures."""
+    folder = Path(__file__).resolve().parent / "data" / "serds-ca-rock-map"
+    prof = json.loads((folder / "profiles.json").read_text())["components"]
+    # Colours follow the published maps, so each line matches its map.
+    parts = (("calcite", "calcite", "#1E9E5A"), ("brucite", "brucite", "#D9483B"),
+             ("ldh", "layered double\nhydroxide (tentative)", "#0F8F8F"), ("serpentine", "serpentine group", "#7A5BC9"))
+    fig = plt.figure(figsize=(W, 5.4))
+    names = ["hsi_large_rock_photo"] + [f"soft_{k}_map" for k, _, _ in parts]
+    titles = ["photograph"] + [lab for _, lab, _ in parts]
+    colors = [INK] + [c for _, _, c in parts]
+    for i, (n, title, col) in enumerate(zip(names, titles, colors)):
+        ax = fig.add_axes([0.005 + i * 0.199, 0.615, 0.192, 0.32])
+        ax.imshow(plt.imread(folder / f"{n}.webp"))
+        bare(ax)
+        ax.set_title(title, fontsize=7.5, color=col, pad=3)
+    b = fig.add_axes([0.04, 0.085, 0.76, 0.46])
+    for k, (key, lab, col) in enumerate(parts):
+        x, y = np.array(prof[key]["shift"]), np.array(prof[key]["intensity"])
+        off = (len(parts) - 1 - k) * 1.5
+        b.axhline(off, color=FRAME, lw=0.4, zorder=0)
+        b.plot(x, y / np.abs(y).max() * 0.68 + off, color=col, lw=0.9)
+        b.text(1312, off, lab, va="center", fontsize=7.5, color=col, clip_on=False)
+    b.set_xlim(250, 1300)
+    b.set_ylim(-0.85, 5.35)
+    b.set_yticks([])
+    b.spines["left"].set_visible(False)
+    b.set_ylabel("SERDS signature")
+    b.set_xlabel("Raman shift (cm$^{-1}$)")
+    fig.text(0.005, 0.99, "a", fontweight="bold", fontsize=9.5, va="top")
+    fig.text(0.005, 0.575, "b", fontweight="bold", fontsize=9.5, va="top")
+    save(fig, "raman-mapping-measured")
+
+
+def fig_serds_samples():
+    """Four real samples: the conventional spectrum and the SERDS difference."""
+    d = json.loads((Path(__file__).resolve().parent / "data" / "serds-ca-samples.json").read_text())["samples"]
+    order = ("orange", "oak", "pulp", "wine")
+    fig, axes = plt.subplots(len(order), 2, figsize=(W, 5.6))
+    fig.subplots_adjust(left=0.035, right=0.99, top=0.945, bottom=0.075, hspace=0.42, wspace=0.08)
+    for row, key in zip(axes, order):
+        for ax, kind, col in zip(row, ("conventional", "serds"), (FLUO, RAMAN)):
+            x, y = np.array(d[key][kind]["shift"]), np.array(d[key][kind]["intensity"])
+            if kind == "serds":
+                ax.axhline(0, color=FRAME, lw=0.4, zorder=0)
+            ax.plot(x, y, color=col, lw=0.8)
+            full = d[key]["conventional"]["shift"]
+            ax.set_xlim(full[0], full[-1])
+            ax.set_yticks([])
+            ax.spines["left"].set_visible(False)
+            ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, steps=[1, 2, 5, 10]))
+            ax.tick_params(labelsize=7.5)
+        row[0].set_title(d[key]["name"], loc="left", fontsize=8, pad=2)
+    axes[0, 0].text(0.99, 1.06, "conventional", transform=axes[0, 0].transAxes, ha="right", color=FLUO, fontsize=8)
+    axes[0, 1].text(0.99, 1.06, "SERDS difference", transform=axes[0, 1].transAxes, ha="right", color=RAMAN, fontsize=8)
+    for ax in axes[-1]:
+        ax.set_xlabel("Raman shift (cm$^{-1}$)")
+    save(fig, "serds-samples")
+
+
 if __name__ == "__main__":
     for f in (fig_spectrum_map, fig_raman_effect, fig_modulation, fig_instrument, fig_fluorescence_measured, fig_shot_noise, fig_serds_measured, fig_serds, fig_sers_distance,
-              fig_time_gate, fig_gate_setups, fig_coherent, fig_mapping, fig_imaging):
+              fig_time_gate, fig_gate_setups, fig_coherent, fig_mapping, fig_imaging, fig_mapping_measured, fig_serds_samples):
         f()

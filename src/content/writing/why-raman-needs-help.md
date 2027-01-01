@@ -20,6 +20,8 @@ Figure 1 is a real measurement of orange paper from our lab, published on [serds
 </figcaption>
 </figure>
 
+Part 5 shows this same sample after the laser-shifting method called SERDS, next to three other real samples.
+
 ## Where the light comes from
 
 Fluorescence begins with absorption. A molecule takes up the laser photon, moves to an excited electronic state, loses a little energy to its surroundings and then emits a photon of longer wavelength a few nanoseconds later.[^lakowicz] That emission is broad, tens to hundreds of nanometres, and it lands on the same side of the laser as the Stokes Raman light. The spectrograph cannot tell the two apart. Both are just photons hitting the detector.

@@ -31,17 +31,32 @@ The words are often used loosely. "Mapping" usually means the sample or the beam
 
 To build the picture in Figure 1c, take one band that belongs to the compound you care about and colour each point by its height there. Two grains of compound A appear in a background of compound B.
 
+## A real one: a green rock
+
+Figure 1 uses a made-up sample. Figure 2 is a measurement from our lab: a green rock, mapped at 831 points with a full SERDS spectrum (part 5) at each one.
+
+<figure>
+<img src="/images/writing/raman-mapping-measured.svg" alt="A photograph of a green rock and four maps of the same rock, showing where calcite, brucite, a layered double hydroxide and a serpentine mineral were found. Below, the four spectral signatures, each with up and down features at different wavenumbers." loading="lazy" />
+<figcaption>
+
+<strong>Figure 2.</strong> (a) Photograph and component maps of one rock, measured. Brightness is each component's share of the spectral signal, which is different from its fraction by mass. (b) The signature recovered for each component, in the colour of its map. Names were assigned by comparison with the RRUFF mineral library, and the layered double hydroxide assignment is tentative. Data: Grant Lab, serds.ca.
+
+</figcaption>
+</figure>
+
+A curve resolution method (MCR-ALS) split the 831 spectra into a few recurring signatures and worked out each one's share of the signal at every point. The signatures were then matched to a reference library. The photograph shows pale and green patches, but not what they are made of. The maps put a name on each region.
+
 Two things decide whether a map is worth recording: how fine it can be and how long it takes.
 
 ## How fine
 
-A lens cannot focus light to a point. Two features closer than about $0.61\lambda/\mathrm{NA}$ blur together, where NA is the numerical aperture of the objective.[^opilik] With a 532 nm laser and an NA of 0.9 that is 361 nm. With 785 nm it is 532 nm (Figure 2a).
+A lens cannot focus light to a point. Two features closer than about $0.61\lambda/\mathrm{NA}$ blur together, where NA is the numerical aperture of the objective.[^opilik] With a 532 nm laser and an NA of 0.9 that is 361 nm. With 785 nm it is 532 nm (Figure 3a).
 
 <figure>
 <img src="/images/writing/raman-imaging.svg" alt="Left, smallest resolved distance against numerical aperture for 532 and 785 nanometre lasers. Right, time to record a map against the number of points, for one second, ten milliseconds and one microsecond per point." loading="lazy" />
 <figcaption>
 
-<strong>Figure 2.</strong> (a) Diffraction-limited lateral resolution for two lasers. (b) Recording time, the number of points multiplied by the time at each. Both axes in (b) are logarithmic.
+<strong>Figure 3.</strong> (a) Diffraction-limited lateral resolution for two lasers. (b) Recording time, the number of points multiplied by the time at each. Both axes in (b) are logarithmic.
 
 </figcaption>
 </figure>
@@ -50,7 +65,7 @@ Treat those as best cases for a thin, flat, clear sample. Depth resolution is se
 
 ## How long
 
-For point mapping, multiply the number of points by the time per point (Figure 2b). A 256 by 256 map takes 18 hours at one second per point and 11 minutes at 10 ms per point, with noisier spectra.
+For point mapping, multiply the number of points by the time per point (Figure 3b). A 256 by 256 map takes 18 hours at one second per point and 11 minutes at 10 ms per point, with noisier spectra.
 
 Line scanning and wide-field imaging cut that time, provided the sample can take the extra laser power spread over a larger area. Coherent methods (part 8) go further: an SRS microscope at about a microsecond per point records that 256 by 256 frame in under a tenth of a second, for one band.
 
