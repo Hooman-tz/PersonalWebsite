@@ -17,16 +17,16 @@ LASER, RAMAN, IR, CLOUD = "#009988", "#0077BB", "#EE7733", "#BFE3F3"
 N = 24  # keyframes per period
 
 
-def keyframes(name, fn):
+def keyframes(name, fn, n=N):
     """CSS keyframes following fn(phase), phase running over one period."""
-    rows = "".join(f"{100 * i / N:.2f}%{{transform:{fn(math.sin(2 * math.pi * i / N), i / N)}}}" for i in range(N + 1))
+    rows = "".join(f"{100 * i / n:.3f}%{{transform:{fn(math.sin(2 * math.pi * i / n), i / n)}}}" for i in range(n + 1))
     return f"@keyframes {name}{{{rows}}}"
 
 
-def anim(cls, name, fn, period, still=0.25):
+def anim(cls, name, fn, period, still=0.25, n=N):
     """A class that runs the keyframes, with a still frame at the phase `still`."""
     frozen = fn(math.sin(2 * math.pi * still), still)
-    return f".{cls}{{transform:{frozen};animation:{name} {period}s linear infinite}}" + keyframes(name, fn)
+    return f".{cls}{{transform:{frozen};animation:{name} {period}s linear infinite}}" + keyframes(name, fn, n)
 
 
 def text(x, y, s, size=12, fill=INK, anchor="middle", extra=""):
@@ -50,42 +50,75 @@ def svg(name, w, h, css, body, label):
 
 
 def polarity():
-    T = 2.4
+    """Two motions in panel b: nuclei vibrate slowly, electrons follow the light quickly."""
+    T, cycles, n = 4.8, 8, 192  # one vibration lasts T; the light completes `cycles` swings in it
     css, body = "", ""
-    # left: a permanent dipole, nothing moves
-    body += text(20, 22, "a", 14, anchor="start", extra='font-weight="bold"')
-    body += text(110, 22, "polarity", 13, extra='font-weight="bold"')
-    body += text(110, 40, "uneven charge, with no field", 11, SOFT)
-    body += f'<ellipse cx="122" cy="135" rx="66" ry="46" fill="{CLOUD}"/>'
-    body += f'<line x1="78" y1="135" x2="128" y2="135" stroke="{INK}" stroke-width="3"/>'
-    body += atom(78, 135, 11, "H") + atom(128, 135, 24, "Cl")
-    body += text(58, 112, "δ+", 14) + text(188, 112, "δ−", 14)
-    body += f'<line x1="150" y1="200" x2="70" y2="200" stroke="{INK}" stroke-width="2" marker-end="url(#tip)"/>'
-    body += text(110, 220, "permanent dipole moment, μ", 11)
-    body += f'<line x1="228" y1="14" x2="228" y2="262" stroke="{FRAME}" stroke-width="0.8"/>'
-    # right: induced dipoles in a field
-    body += text(244, 22, "b", 14, anchor="start", extra='font-weight="bold"')
-    body += text(450, 22, "polarizability", 13, extra='font-weight="bold"')
-    body += text(450, 40, "how far the field of light can push the electrons", 11, SOFT)
-    # the field arrow: up at phase 0.25
-    css += anim("field", "field", lambda s, p: f"scaleY({s:.3f})", T)
-    body += (f'<g transform="translate(290,135)"><g class="field"><line x1="0" y1="42" x2="0" y2="-42" stroke="{LASER}" '
+    # a: a permanent dipole, nothing moves
+    body += text(14, 22, "a", 14, anchor="start", extra='font-weight="bold"')
+    body += text(100, 22, "polarity", 13, extra='font-weight="bold"')
+    body += text(100, 40, "uneven charge, with no light", 11, SOFT)
+    body += f'<ellipse cx="112" cy="140" rx="66" ry="46" fill="{CLOUD}"/>'
+    body += f'<line x1="68" y1="140" x2="118" y2="140" stroke="{INK}" stroke-width="3"/>'
+    body += atom(68, 140, 11, "H") + atom(118, 140, 24, "Cl")
+    body += text(48, 117, "δ+", 14) + text(178, 117, "δ−", 14)
+    body += f'<line x1="140" y1="205" x2="60" y2="205" stroke="{INK}" stroke-width="2" marker-end="url(#tip)"/>'
+    body += text(100, 225, "permanent dipole moment, μ", 11)
+    body += f'<line x1="204" y1="14" x2="204" y2="392" stroke="{FRAME}" stroke-width="0.8"/>'
+    # b
+    body += text(218, 22, "b", 14, anchor="start", extra='font-weight="bold"')
+    body += text(436, 22, "polarizability, while the molecule vibrates", 13, extra='font-weight="bold"')
+    body += text(436, 40, "nuclei vibrate slowly; electrons follow the light quickly", 11, SOFT)
+
+    def light(p):
+        return math.cos(2 * math.pi * cycles * p)
+
+    css += anim("field", "field", lambda s, p: f"scaleY({light(p):.3f})", T, n=n)
+    body += (f'<g transform="translate(240,140)"><g class="field"><line x1="0" y1="40" x2="0" y2="-40" stroke="{LASER}" '
              f'stroke-width="3" marker-end="url(#tip)"/></g></g>')
-    body += text(290, 200, "field of", 11, LASER) + text(290, 214, "the light, E", 11, LASER)
-    for cx, amp, cls, title, sub in ((405, 7, "small", "held tightly", "small α"), (550, 22, "large", "held loosely", "large α")):
-        # electrons are negative, so the cloud moves against the field
-        css += anim(cls, cls, lambda s, p, a=amp: f"translateY({a * s:.2f}px)", T)
-        css += anim(cls + "i", cls + "i", lambda s, p, a=amp: f"scaleY({s * a / 22:.3f})", T)
-        body += f'<g class="{cls}"><ellipse cx="{cx}" cy="135" rx="52" ry="40" fill="{CLOUD}" opacity="0.9"/></g>'
-        body += f'<line x1="{cx - 17}" y1="135" x2="{cx + 17}" y2="135" stroke="{INK}" stroke-width="3"/>'
-        body += atom(cx - 20, 135, 11, "") + atom(cx + 20, 135, 11, "")
-        body += (f'<g transform="translate({cx + 62},135)"><g class="{cls}i"><line x1="0" y1="-26" x2="0" y2="26" stroke="{RAMAN}" '
-                 f'stroke-width="3" marker-start="url(#tip)"/></g></g>')
-        body += text(cx, 214, title, 12) + text(cx, 232, sub, 12)
-    body += text(450, 258, "blue arrow: the induced dipole, αE, which flips with the field and radiates light", 11, RAMAN)
-    svg("polarity-polarizability", 660, 270, css, body,
-        "Left: hydrogen chloride has a permanent dipole. Right: an oscillating field pushes electron clouds back and "
-        "forth, a little for a tightly held cloud and far for a loosely held one.")
+    body += text(240, 205, "field of", 11, LASER) + text(240, 219, "the light, E", 11, LASER)
+
+    # key, centre, electron swing (alpha), change of alpha over a vibration, bond half-length,
+    # bond stretch, atom radius, cloud half-axes, labels
+    mols = (
+        ("s", 338, 6, 0.15, 15, 3, 8, 34, 24, "N", "small, tightly held (N₂)", "small α, changes a little"),
+        ("l", 546, 20, 0.40, 30, 8, 19, 70, 46, "I", "large, loosely held (I₂)", "large α, changes a lot"),
+    )
+    for k, cx, a0, depth, half, stretch, r, rx, ry, sym, title, sub_ in mols:
+        def alpha(s, a0=a0, depth=depth):
+            return a0 * (1 + depth * s)
+
+        # electrons: the cloud grows with the bond (outer group) and swings against the field (inner group)
+        css += anim(k + "g", k + "g", lambda s, p, st=stretch, h=half, d=depth:
+                    f"scale({1 + st / h * s * 0.8:.3f},{1 + d * s * 0.4:.3f})", T, n=n)
+        css += anim(k + "e", k + "e", lambda s, p, al=alpha: f"translateY({al(s) * light(p):.2f}px)", T, n=n)
+        body += (f'<g class="{k}e"><g transform="translate({cx},140)"><g class="{k}g">'
+                 f'<ellipse rx="{rx}" ry="{ry}" fill="{CLOUD}"/></g></g></g>')
+        # nuclei: slow vibration only
+        css += anim(k + "L", k + "L", lambda s, p, st=stretch: f"translateX({-st * s:.2f}px)", T, n=n)
+        css += anim(k + "R", k + "R", lambda s, p, st=stretch: f"translateX({st * s:.2f}px)", T, n=n)
+        css += anim(k + "b", k + "b", lambda s, p, st=stretch, h=half: f"scaleX({1 + st / h * s:.3f})", T, n=n)
+        body += (f'<g transform="translate({cx},140)"><g class="{k}b"><line x1="{-half}" y1="0" x2="{half}" y2="0" '
+                 f'stroke="{INK}" stroke-width="3"/></g></g>')
+        body += atom(cx - half, 140, r, sym if r > 10 else "", k + "L") + atom(cx + half, 140, r, sym if r > 10 else "", k + "R")
+        body += text(cx, 240, title, 12) + text(cx, 256, sub_, 12)
+        # the induced dipole against time, same vertical scale for both molecules
+        x0, y0, w = cx - 88, 322, 176
+        m = 240
+        pts = " ".join(f"{x0 + w * j / m:.1f},{y0 - 1.5 * alpha(math.sin(2 * math.pi * j / m)) * light(j / m):.1f}"
+                       for j in range(m + 1))
+        for sign in (1, -1):
+            env = " ".join(f"{x0 + w * j / 60:.1f},{y0 - sign * 1.5 * alpha(math.sin(2 * math.pi * j / 60)):.1f}"
+                           for j in range(61))
+            body += f'<polyline points="{env}" fill="none" stroke="{FRAME}" stroke-width="0.8" stroke-dasharray="3 3"/>'
+        body += f'<polyline points="{pts}" fill="none" stroke="{RAMAN}" stroke-width="1.4"/>'
+        css += anim(k + "d", k + "d", lambda s, p, al=alpha, x0=x0, w=w, y0=y0:
+                    f"translate({x0 + w * p:.2f}px,{y0 - 1.5 * al(s) * light(p):.2f}px)", T, n=n)
+        body += f'<circle class="{k}d" r="4.5" fill="{INK}"/>'
+    body += text(436, 386, "induced dipole αE over one vibration (blue); its swing follows the bond length (dashed)", 11, RAMAN)
+    svg("polarity-polarizability", 660, 398, css, body,
+        "Left: hydrogen chloride has a permanent dipole. Right: nitrogen and iodine molecules vibrate while their "
+        "electron clouds swing quickly in the field of light. The large iodine cloud swings much farther, and its "
+        "swing changes much more as the bond stretches.")
 
 
 def co2():

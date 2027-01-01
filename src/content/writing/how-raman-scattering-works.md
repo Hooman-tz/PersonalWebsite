@@ -20,13 +20,15 @@ $$
 p = \alpha E
 $$
 
-The constant $\alpha$ is the polarizability. It measures how easily the electron cloud can be distorted. Every molecule has it, polar or not. Large atoms with loosely held electrons have a large $\alpha$; small, tightly held clouds have a small one.
+The constant $\alpha$ is the polarizability. It measures how easily the electron cloud can be distorted. Every molecule has it, polar or not, vibrating or not. Large atoms with loosely held electrons, as in I<sub>2</sub>, have a large $\alpha$; small, tightly held clouds, as in N<sub>2</sub>, have a small one.
+
+Figure 1b shows two motions at once. The electrons swing with the light, which is very fast. The nuclei vibrate, which is much slower. As a bond stretches, the electrons become easier to push and the swing gets bigger. Raman scattering comes from that change.
 
 <figure>
-<img src="/images/writing/polarity-polarizability.svg" alt="Animation. Left, hydrogen chloride with a fixed permanent dipole. Right, an oscillating electric field pushes the electron clouds of two molecules back and forth, slightly for a tightly held cloud and strongly for a loosely held one, creating an induced dipole that flips with the field." />
+<img src="/images/writing/polarity-polarizability.svg" alt="Animation. Left, hydrogen chloride with a fixed permanent dipole. Right, nitrogen and iodine molecules vibrate while their electron clouds swing quickly in the field of light. The iodine cloud swings much farther and its swing changes much more as the bond stretches. A trace under each shows the induced dipole." />
 <figcaption>
 
-<strong>Figure 1.</strong> (a) Polarity: charge is shared unevenly even with no field. (b) Polarizability: the oscillating field of light pushes the electrons back and forth. A loosely held cloud moves farther and makes a larger induced dipole. Motion is exaggerated and slowed enormously.
+<strong>Figure 1.</strong> (a) Polarity: charge is shared unevenly even with no light. (b) Polarizability of a small and a large molecule as each vibrates. The traces share one vertical scale. Sizes and amplitudes are illustrative, both molecules are drawn vibrating at the same speed, and real light swings more times per vibration than shown.
 
 </figcaption>
 </figure>
